@@ -15,6 +15,7 @@ class ConfiguracionMixin(object):
             self.tx_txt('DIG:PIN:DIR OUT,DIO1_N')
             self.tx_txt('DIG:PIN:DIR OUT,DIO2_N')
             self.tx_txt('DIG:PIN:DIR OUT,DIO3_N')
+
             tab_pines = {
                 0: (1, 0, 0, 1),  # 90.9 Ω (100 || 1k)
                 1: (1, 1, 0, 1),  # 100 Ω
@@ -32,6 +33,46 @@ class ConfiguracionMixin(object):
             self.tx_txt('DIG:PIN DIO2_N,' + str(pines[2]))
             self.tx_txt('DIG:PIN DIO3_N,' + str(pines[3]))
 
+    def _configurar_shunt_4p(self):
+        """Aplica la configuración de shunt para el modelo de 4 puntas (4P).
+        En 4P todos los switches son activos a nivel alto (1=ON, 0=OFF):
+        - DIO0 gobierna 100Ω
+        - DIO1 gobierna 500Ω
+        - DIO2 gobierna 1000Ω
+        - DIO3 gobierna 2000Ω
+        """
+        modo = int(self.sd.def_cfg.get('modo_shunt', {}).get('value', 0))
+        if modo == 1:
+            self.tx_txt('DIG:PIN:DIR OUT,DIO0_N')
+            self.tx_txt('DIG:PIN:DIR OUT,DIO1_N')
+            self.tx_txt('DIG:PIN:DIR OUT,DIO2_N')
+            self.tx_txt('DIG:PIN:DIR OUT,DIO3_N')
+
+            tab_pines_4p = {
+                0: (1, 0, 1, 0),  # 90.9 Ω (100 || 1k)
+                1: (1, 0, 0, 0),  # 100 Ω
+                2: (0, 1, 1, 1),  # 285.7 Ω (500 || 1k || 2k)
+                3: (0, 1, 1, 0),  # 333.3 Ω (500 || 1k)
+                4: (0, 1, 0, 0),  # 500 Ω (igual que 2P: (0, 1, 0, 0))
+                5: (0, 0, 1, 1),  # 666.7 Ω (1k || 2k)
+                6: (0, 0, 1, 0),  # 1000 Ω
+                7: (0, 0, 0, 1),  # 2000 Ω
+            }
+            idx = int(self.sd.def_cfg.get('shunt_fijo_idx', {}).get('value', 4))
+            pines = tab_pines_4p.get(idx, (0, 1, 0, 0))
+            self.tx_txt('DIG:PIN DIO0_N,' + str(pines[0]))
+            self.tx_txt('DIG:PIN DIO1_N,' + str(pines[1]))
+            self.tx_txt('DIG:PIN DIO2_N,' + str(pines[2]))
+            self.tx_txt('DIG:PIN DIO3_N,' + str(pines[3]))
+
+    def _configurar_shunt(self):
+        """Despacha la configuración del shunt según el modelo (2P o 4P)."""
+        modelo = int(self.sd.def_cfg.get('modelo', {}).get('value', 0))
+        if modelo == 1:
+            self._configurar_shunt_4p()
+        else:
+            self._configurar_shunt_2p()
+
     def config_measurement(self):
         # modo_barrido: 0 -> Single sweep (LED1=0), 1 -> Up-down sweep (LED1=1)
         if (self.sd.def_cfg['modo_barrido']['value']==1):
@@ -41,6 +82,8 @@ class ConfiguracionMixin(object):
             state = self.rx_txt()
             t0=pc()
             self.shunt=[90.9,100.0,285.71,500.0,1000.0,2000.0]
+            self.shunt_4p=[100,333.3,666.7,2000.0,2000.0,2000.0]
+            self.numero_decimales=[1,4,5,6,8,9]
 
             R_shunt_k = self.sd.def_cfg['shunt']['value'] #elijo 1000
 
@@ -185,7 +228,7 @@ class ConfiguracionMixin(object):
                 #activo a nivel bajo: desactivo
                 self.tx_txt('DIG:PIN DIO7_N,1')
 
-                self._configurar_shunt_2p()
+                self._configurar_shunt()
 
                 # #elegimos el cable amarillo , conector j3
                 # #activo a nivel bajo: desactivo
@@ -264,6 +307,8 @@ class ConfiguracionMixin(object):
             state = self.rx_txt()
             t0=pc()
             self.shunt=[90.9,100.0,285.71,500.0,1000.0,2000.0]
+            self.shunt_4p=[100,333.3,666.7,2000.0,2000.0,2000.0]
+            self.numero_decimales=[1,4,5,6,8,9]
 
 
             R_shunt_k = self.sd.def_cfg['shunt']['value'] #elijo 1000
@@ -384,7 +429,7 @@ class ConfiguracionMixin(object):
                 #activo a nivel bajo: desactivo
                 self.tx_txt('DIG:PIN DIO7_N,1')
 
-                self._configurar_shunt_2p()
+                self._configurar_shunt()
 
                 self.frecuencias=self.frecuencias[0:muestras]
                 muestras_ampliadas=muestras+1

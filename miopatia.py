@@ -84,19 +84,51 @@ class LogicPanel(QtWidgets.QWidget, Ui_PanelPrincipal):
             "1000 Ω (1k)",
             "2000 Ω (2k)"
         ])
+        self.comboBox_shunt_fijo_4p.addItems([
+            "90.9 Ω (100 || 1k)",
+            "100 Ω",
+            "285.7 Ω (500 || 1k || 2k)",
+            "333.3 Ω (500 || 1k)",
+            "500 Ω",
+            "666.7 Ω (1k || 2k)",
+            "1000 Ω (1k)",
+            "2000 Ω (2k)"
+        ])
         self.bg_xaxis      = Rbutton_group([self.radioButton_lineal, self.radioButton_log])
         self.bg_xaxis_2    = Rbutton_group([self.radioButton_lineal_2, self.radioButton_log_2])
+        self.bg_xaxis_4p   = Rbutton_group([self.radioButton_lineal_4p, self.radioButton_log_4p])
         self.bg_DC_2       = Rbutton_group([self.radioButton_DC_ON_2, self.radioButton_DC_OFF_2])
         self.bg_modo_barrido   = Rbutton_group([self.radioButton_single, self.radioButton_updown ])   
         # 4P usa el mismo modo de barrido: índice 0 = Single, 1 = Up-down
-        self.bg_modo_barrido_2 = Rbutton_group([self.radioButton_F_Corre_2, self.radioButton_Corre_2 ])  
+        self.bg_modo_barrido_2  = Rbutton_group([self.radioButton_F_Corre_2, self.radioButton_Corre_2 ])  
+        self.bg_modo_barrido_4p = Rbutton_group([self.radioButton_single_4p, self.radioButton_updown_4p ])  
         self.tipo_analisis = Rbutton_group([self.radioButton_tipoanalisis_3,self.radioButton_tipoanalisis_4 ])  
         self.sel_smooth    = Rbutton_group([self.SMOOTH_ON,self.SMOOTH_OFF ])  
         self.sel_smooth_2  = Rbutton_group([self.SMOOTH_ON_2,self.SMOOTH_OFF_2 ])     
         self.sel_RANGO     = Rbutton_group([self.RANGO_OBJETO,self.RANGO_MEDIDA ])
         self.bg_filtro     = Rbutton_group([self.radioButton_filtro_OFF, self.radioButton_filtro_ON])
+        self.bg_filtro_4p  = Rbutton_group([self.radioButton_filtro_OFF_4p, self.radioButton_filtro_ON_4p])
         self.bg_modo_shunt = Rbutton_group([self.radioButton_autoshunt, self.radioButton_shunt_fijo])
+        self.bg_modo_shunt_4p = Rbutton_group([self.radioButton_autoshunt_4p, self.radioButton_shunt_fijo_4p])
         self.radioButton_shunt_fijo.toggled.connect(self.comboBox_shunt_fijo.setEnabled)
+        self.radioButton_shunt_fijo_4p.toggled.connect(self.comboBox_shunt_fijo_4p.setEnabled)
+
+        # Selección de Modelo (2P / 4P) en conexión
+        self.bg_modelo = Rbutton_group([self.radioButton_modelo_2p, self.radioButton_modelo_4p])
+        def on_modelo_cambiado(btn):
+            idx = self.bg_modelo.id(btn)
+            if idx in (0, 1):
+                self.tab_config.setCurrentIndex(idx)
+                self.sd.def_cfg['modelo']['value'] = idx
+        self.bg_modelo.buttonClicked.connect(on_modelo_cambiado)
+
+        def on_tab_cambiado(idx):
+            if idx == 0:
+                self.radioButton_modelo_2p.setChecked(True)
+            elif idx == 1:
+                self.radioButton_modelo_4p.setChecked(True)
+            self.sd.def_cfg['modelo']['value'] = idx
+        self.tab_config.currentChanged.connect(on_tab_cambiado)
         
         self.bg_config_cal = Rbutton_group([self.radioButton_config_cal_1, self.radioButton_config_cal_2])
         self.bg_pto_cal    = Rbutton_group([self.radioButton_pto_cal_medidor, self.radioButton_pto_cal_usuario])
@@ -106,18 +138,21 @@ class LogicPanel(QtWidgets.QWidget, Ui_PanelPrincipal):
         # Autoshunt (2P) fixed frequency settings
         self.autoshunt_fijos = {'f_inicial': '10', 'f_final': '1000000', 'n_puntos': '50'}
         # Data Mirroring through GUI
-        self.mirror =  {'f_inicial':   {'array':['f_inicial', 'f_inicial_2'],'qt':'QLineEdit'},
-                        'f_final':     {'array':['f_final',   'f_final_2'],  'qt':'QLineEdit'},
-                        'n_puntos':    {'array':['n_puntos',  'n_puntos_2'],  'qt':'QLineEdit'},
-                        'n_ciclos':    {'array':['n_ciclos',  'n_ciclos_2'],  'qt':'QLineEdit'},
+        self.mirror =  {'f_inicial':   {'array':['f_inicial', 'f_inicial_2', 'f_inicial_4p'],'qt':'QLineEdit'},
+                        'f_final':     {'array':['f_final',   'f_final_2',   'f_final_4p'],  'qt':'QLineEdit'},
+                        'n_puntos':    {'array':['n_puntos',  'n_puntos_2',  'n_puntos_4p'],  'qt':'QLineEdit'},
+                        'n_ciclos':    {'array':['n_ciclos',  'n_ciclos_2',  'n_ciclos_4p'],  'qt':'QLineEdit'},
                         'shunt':       {'array':['shunt', 'shunt_2'],  'qt':'QLineEdit'},
                         'smooth':      {'array':['sel_smooth','sel_smooth_2'], 'qt':'QButtonGroup'},
                         'k_factor':    {'array':['k_factor','k_factor_2'],  'qt':'QLineEdit'},                         
-                        'vosc':        {'array':['vosc',        'vosc_2'],   'qt':'QLineEdit'},
-                        'tipo_barrido':{'array':['bg_xaxis', 'bg_xaxis_2'],  'qt':'QButtonGroup'},
+                        'vosc':        {'array':['vosc',        'vosc_2',        'vosc_4p'],   'qt':'QLineEdit'},
+                        'tipo_barrido':{'array':['bg_xaxis', 'bg_xaxis_2', 'bg_xaxis_4p'],  'qt':'QButtonGroup'},
                         'DC_bias':     {'array':['bg_DC_2'],          'qt':'QButtonGroup'},
                         'nivel_DC':    {'array':['nivel_DC_2'],       'qt':'QLineEdit'},
-                        'modo_barrido':{'array':['bg_modo_barrido', 'bg_modo_barrido_2'],  'qt':'QButtonGroup'}}
+                        'modo_barrido':{'array':['bg_modo_barrido', 'bg_modo_barrido_2', 'bg_modo_barrido_4p'],  'qt':'QButtonGroup'},
+                        'filtro_senales':{'array':['bg_filtro', 'bg_filtro_4p'], 'qt':'QButtonGroup'},
+                        'modo_shunt':{'array':['bg_modo_shunt', 'bg_modo_shunt_4p'], 'qt':'QButtonGroup'},
+                        'shunt_fijo_idx':{'array':['comboBox_shunt_fijo', 'comboBox_shunt_fijo_4p'], 'qt':'QComboBox'}}
         # Paths
         self.paths = {'load_mfile_name':'load_path',
                       'save_mfile_name':'save_path',
@@ -133,9 +168,7 @@ class LogicPanel(QtWidgets.QWidget, Ui_PanelPrincipal):
                        'g_load':{'array':'g_load', 'qt':'QLineEdit'},
                        'pto_cal':{'array':'bg_pto_cal', 'qt':'QButtonGroup'},
                        'RANGO':{'array':'sel_RANGO', 'qt':'QButtonGroup'},                    
-                       'filtro_senales':{'array':'bg_filtro', 'qt':'QButtonGroup'},
-                       'modo_shunt':{'array':'bg_modo_shunt', 'qt':'QButtonGroup'},
-                       'shunt_fijo_idx':{'array':'comboBox_shunt_fijo', 'qt':'QComboBox'},
+                       'modelo':{'array':'bg_modelo', 'qt':'QButtonGroup'},
                     #    'smooth':{'array':'sel_filtrado', 'qt':'QButtonGroup'},
                     #    'k_factor':{'array':'k_factor',  'qt':'QLineEdit'},                       
                        'pto_tip':{'array':'tipo_analisis', 'qt':'QButtonGroup'}
@@ -209,6 +242,7 @@ class LogicPanel(QtWidgets.QWidget, Ui_PanelPrincipal):
                     {'wdg':self.VER_ANALISIS,      'func':self.be.load_h5_analisis_selector},  
                     {'wdg':self.CONEXION_1,        'func':self.vi.conectar},    
                     {'wdg':self.CONFIGURAR,        'func':self.be.configurar},
+                    {'wdg':self.CONFIGURAR_4P,     'func':self.be.configurar},
                     {'wdg':self.GUARDAR_EXCEL,      'func':self.be.load_h5_to_excel},
                     {'wdg':self.SAVE_fit,          'func':self.be.save_fit},
                     {'wdg':self.SAVE_DB,           'func':self.be.save_measure_to_DB}]
@@ -236,6 +270,8 @@ class LogicPanel(QtWidgets.QWidget, Ui_PanelPrincipal):
                     widget.buttonClicked.connect(self.be.store_data)
                 elif cfg['qt'] == 'QCheckBox':
                     widget.stateChanged.connect(self.be.store_data)
+                elif cfg['qt'] == 'QComboBox':
+                    widget.currentIndexChanged.connect(self.be.store_data)
 
         # Other widgets calls
         for cfg in self.others.values():

@@ -27,6 +27,8 @@ class VISA(ConfiguracionMixin, CalibracionMixin):
         self.dv = dataview
         self.muestras=None
         self.shunt=None
+        self.shunt_4p=None
+        self.numero_decimales=None
 
         # Visa initializationg
         # self.rm = visa.ResourceManager()
@@ -96,8 +98,13 @@ class VISA(ConfiguracionMixin, CalibracionMixin):
                  self._socket.settimeout(timeout)
 
             self._socket.connect((host, port))
-            #bitstream="/root/nuevas_imagenes_fpga/idea3.bin"
-            bitstream="/root/nuevas_imagenes_fpga/ciaico_2p_version4.bin"
+            modelo = int(self.sd.def_cfg.get('modelo', {}).get('value', 0))
+            if modelo == 1:
+                bitstream = "/root/nuevas_imagenes_fpga/ciaico_4p_version6.bin"
+                self.dv.append_plus("Cargando bitstream 4 Puntas (4P)...")
+            else:
+                bitstream = "/root/nuevas_imagenes_fpga/ciaico_2p_version5.bin"
+                self.dv.append_plus("Cargando bitstream 2 Puntas (2P)...")
             veamos = self._get_ssh()
             veamos.cwd.chdir("/opt/redpitaya/bin")
             comando="./fpgautil -b " + bitstream
@@ -541,7 +548,7 @@ class VISA(ConfiguracionMixin, CalibracionMixin):
         idx = int(self.sd.def_cfg.get('shunt_fijo_idx', {}).get('value', 4))
         return valores[idx]
 
-    def _compensar_autoshunt(self, my_array, muestras):
+    def _compensar_autoshunt_2p(self, my_array, muestras):
         """Z por tramos con la compensacion de autoshunt: la FPGA cambia de resistencia en las muestras 20, 70, 120 y 170."""
         idea1=(my_array[20]*self.shunt[4])/16  -(my_array[19]*self.shunt[5])/16
         idea2=(my_array[70]*self.shunt[3])/16  -(my_array[69]*self.shunt[4])/16
@@ -557,6 +564,118 @@ class VISA(ConfiguracionMixin, CalibracionMixin):
                          else (val*self.shunt[4])/16 -idea1 if 370 <= i < 420
                          else (val*self.shunt[5])/16
                          for i, val in enumerate(my_array[0:muestras])])
+
+    def _compensar_autoshunt_4p(self, my_array, muestras):
+        """Z por tramos con la compensacion de autoshunt: la FPGA cambia de resistencia en las muestras 20, 70, 120 y 170."""
+        idea1= (my_array[20]* self.shunt_4p[4]/(1<<self.numero_decimales[4])  -(my_array[19]*self.shunt_4p[5])/(1<<self.numero_decimales[5]))
+        idea2=(my_array[70]*self.shunt_4p[3])/(1<<self.numero_decimales[3])  -(my_array[69]*self.shunt_4p[4])/(1<<self.numero_decimales[4])
+        idea3=(my_array[120]*self.shunt_4p[2])/(1<<self.numero_decimales[2])  -(my_array[119]*self.shunt_4p[3])/(1<<self.numero_decimales[3])
+        idea4=(my_array[170]*self.shunt_4p[1])/(1<<self.numero_decimales[1])  -(my_array[169]*self.shunt_4p[2])/(1<<self.numero_decimales[2])
+        return np.array([(val*self.shunt_4p[5])/(1<<self.numero_decimales[5]) if i < 20
+                         else (val*self.shunt_4p[4])/(1<<self.numero_decimales[4]) -idea1 if 20 <= i < 70
+                         else (val*self.shunt_4p[3])/(1<<self.numero_decimales[3]) -idea2-idea1 if 70 <= i < 120
+                         else (val*self.shunt_4p[2])/(1<<self.numero_decimales[2])  -idea1-idea2-idea3 if 120 <= i < 170
+                         else (val*self.shunt_4p[1])/(1<<self.numero_decimales[1])  -idea1-idea2-idea3-idea4 if 170 <= i < 270
+                         else (val*self.shunt_4p[2])/(1<<self.numero_decimales[2]) -idea1-idea2-idea3 if 270 <= i < 320
+                         else (val*self.shunt_4p[3])/(1<<self.numero_decimales[3]) -idea1-idea2 if 320 <= i < 370
+                         else (val*self.shunt_4p[4])/(1<<self.numero_decimales[4]) -idea1 if 370 <= i < 420
+                         else (val*self.shunt_4p[5])/(1<<self.numero_decimales[5])
+                         for i, val in enumerate(my_array[0:muestras])])  
+    def _compensar_decimales_4p_old(self, my_array, muestras):
+        """Z por tramos con la compensacion de autoshunt: la FPGA cambia de resistencia en las muestras 20, 70, 120 y 170."""
+        idea1=(my_array[20]*self._resistencia_shunt_fija())/(1<<self.numero_decimales[4])  -(my_array[19]*self._resistencia_shunt_fija())/(1<<self.numero_decimales[5])
+        idea2=(my_array[70]*self._resistencia_shunt_fija())/(1<<self.numero_decimales[3])  -(my_array[69]*self._resistencia_shunt_fija())/(1<<self.numero_decimales[4])
+        idea3=(my_array[120]*self._resistencia_shunt_fija())/(1<<self.numero_decimales[2])  -(my_array[119]*self._resistencia_shunt_fija())/(1<<self.numero_decimales[3])
+        idea4=(my_array[170]*self._resistencia_shunt_fija())/(1<<self.numero_decimales[1])  -(my_array[169]*self._resistencia_shunt_fija())/(1<<self.numero_decimales[2])
+        return np.array([(val*self._resistencia_shunt_fija())/(1<<self.numero_decimales[5]) if i < 20
+                         else (val*self._resistencia_shunt_fija())/(1<<self.numero_decimales[4]) -idea1 if 20 <= i < 70
+                         else (val*self._resistencia_shunt_fija())/(1<<self.numero_decimales[3]) -idea2-idea1 if 70 <= i < 120
+                         else (val*self._resistencia_shunt_fija())/(1<<self.numero_decimales[2])  -idea1-idea2-idea3 if 120 <= i < 170
+                         else (val*self._resistencia_shunt_fija())/(1<<self.numero_decimales[1])  -idea1-idea2-idea3-idea4 if 170 <= i < 270
+                         else (val*self._resistencia_shunt_fija())/(1<<self.numero_decimales[2]) -idea1-idea2-idea3 if 270 <= i < 320
+                         else (val*self._resistencia_shunt_fija())/(1<<self.numero_decimales[3]) -idea1-idea2 if 320 <= i < 370
+                         else (val*self._resistencia_shunt_fija())/(1<<self.numero_decimales[4]) -idea1 if 370 <= i < 420
+                         else (val*self._resistencia_shunt_fija())/(1<<self.numero_decimales[5])
+                         for i, val in enumerate(my_array[0:muestras])])  
+
+    def _compensar_decimales_4p(self, my_array, muestras):
+        """Z por tramos con la compensacion de autoshunt: la FPGA cambia de resistencia en las muestras 20, 70, 120 y 170."""
+        idea1=(my_array[20]*self._resistencia_shunt_fija())/(1<<self.numero_decimales[4])  -(my_array[19]*self._resistencia_shunt_fija())/(1<<self.numero_decimales[5])
+        idea2=(my_array[70]*self._resistencia_shunt_fija())/(1<<self.numero_decimales[3])  -(my_array[69]*self._resistencia_shunt_fija())/(1<<self.numero_decimales[4])
+        idea3=(my_array[120]*self._resistencia_shunt_fija())/(1<<self.numero_decimales[2])  -(my_array[119]*self._resistencia_shunt_fija())/(1<<self.numero_decimales[3])
+        idea4=(my_array[170]*self._resistencia_shunt_fija())/(1<<self.numero_decimales[1])  -(my_array[169]*self._resistencia_shunt_fija())/(1<<self.numero_decimales[2])
+        return np.array([(val*self._resistencia_shunt_fija())/(1<<self.numero_decimales[5]) if i < 19
+                            else (val*self._resistencia_shunt_fija())/(1<<self.numero_decimales[4])  if 20 <= i < 70
+                            else (val*self._resistencia_shunt_fija())/(1<<self.numero_decimales[3])  if 70 <= i < 120
+                            else (val*self._resistencia_shunt_fija())/(1<<self.numero_decimales[2])  if 120 <= i < 170
+                            else (val*self._resistencia_shunt_fija())/(1<<self.numero_decimales[1])  if 170 <= i < 270
+                            else (val*self._resistencia_shunt_fija())/(1<<self.numero_decimales[2])  if 270 <= i < 320
+                            else (val*self._resistencia_shunt_fija())/(1<<self.numero_decimales[3])  if 320 <= i < 370
+                            else (val*self._resistencia_shunt_fija())/(1<<self.numero_decimales[4])  if 370 <= i < 420
+                            else (val*self._resistencia_shunt_fija())/(1<<self.numero_decimales[5])
+                            for i, val in enumerate(my_array[0:muestras])])      
+
+    def _procesar_modulo_2p(self, my_array, muestras):
+        """Cálculo de módulo Z para 2 puntas (2P)."""
+        modo_shunt = int(self.sd.def_cfg.get('modo_shunt', {}).get('value', 0))
+        if modo_shunt == 1:
+            return (my_array[0:muestras] * self._resistencia_shunt_fija()) / 16
+        else:
+            return self._compensar_autoshunt_2p(my_array, muestras)
+
+    def _procesar_modulo_4p(self, my_array, muestras):
+        """Cálculo de módulo Z para 4 puntas (4P).
+        Preparado para personalizar escalados o compensaciones específicas de 4P sin tocar 2P.
+        """
+        modo_shunt = int(self.sd.def_cfg.get('modo_shunt', {}).get('value', 0))
+        if modo_shunt == 1:
+            return self._compensar_decimales_4p(my_array, muestras)
+        else:
+            return self._compensar_autoshunt_4p(my_array, muestras)
+
+    def _procesar_modulo(self, my_array, muestras):
+        """Despacha el cálculo del módulo Z según el modelo seleccionado (2P o 4P)."""
+        modelo = int(self.sd.def_cfg.get('modelo', {}).get('value', 0))
+        if modelo == 1:
+            return self._procesar_modulo_4p(my_array, muestras)
+        return self._procesar_modulo_2p(my_array, muestras)
+
+    def _procesar_fase_2p(self, my_array2, muestras):
+        """Cálculo de fase (radianes) para 2 puntas (2P)."""
+        Phase_escalada = -my_array2[0:muestras] / 2
+        Phase_check = Phase_escalada
+        PHASE_sin_comprimir_grados = np.zeros(muestras)
+        for fases in range(len(Phase_check)):
+            if Phase_check[fases] <= -90:
+                PHASE_sin_comprimir_grados[fases] = Phase_check[fases] + 180
+            elif Phase_check[fases] >= 90:
+                PHASE_sin_comprimir_grados[fases] = Phase_check[fases] - 180
+            else:
+                PHASE_sin_comprimir_grados[fases] = Phase_check[fases]
+        return PHASE_sin_comprimir_grados * np.pi / 180
+
+    def _procesar_fase_4p(self, my_array2, muestras):
+        """Cálculo de fase (radianes) para 4 puntas (4P).
+        Preparado para personalizar desfasajes o correcciones específicas de 4P sin tocar 2P.
+        """
+        Phase_escalada = my_array2[0:muestras] / 8
+        Phase_check = Phase_escalada
+        PHASE_sin_comprimir_grados = np.zeros(muestras)
+        for fases in range(len(Phase_check)):
+            if Phase_check[fases] <= -90:
+                PHASE_sin_comprimir_grados[fases] = Phase_check[fases] + 180
+            elif Phase_check[fases] >= 90:
+                PHASE_sin_comprimir_grados[fases] = Phase_check[fases] - 180
+            else:
+                PHASE_sin_comprimir_grados[fases] = Phase_check[fases]
+        return Phase_escalada * np.pi / 180 #me he saltado todos los acondicionamientos software porque ya están hechos en hardware
+
+    def _procesar_fase(self, my_array2, muestras):
+        """Despacha el cálculo de la fase según el modelo seleccionado (2P o 4P)."""
+        modelo = int(self.sd.def_cfg.get('modelo', {}).get('value', 0))
+        if modelo == 1:
+            return self._procesar_fase_4p(my_array2, muestras)
+        return self._procesar_fase_2p(my_array2, muestras)
 
     def _vaciar_socket(self):
         """Descarta respuestas SCPI pendientes para que las lecturas de la medida no se desfasen."""
@@ -1160,51 +1279,13 @@ class VISA(ConfiguracionMixin, CalibracionMixin):
                 muestras=round(self.muestras/decimation)
                 t5=pc()
 
-
-
                 smooth=self.sd.def_cfg['smooth']['value']
                 k=self.sd.def_cfg['k_factor']['value']
 
-
-                #Enable output
+                # Enable output
                 iteracion=1
-                modo_shunt=int(self.sd.def_cfg.get('modo_shunt', {}).get('value', 0))
-                if modo_shunt==1:
-                    Z_sin_comprimir=(my_array[0:muestras]*self._resistencia_shunt_fija())/16
-                else:
-                    Z_sin_comprimir=self._compensar_autoshunt(my_array, muestras)
-
-                # en principio el calculo en verilog es suponiendo una resistencia de 1k. Con esto lo ajusto a la resistencia de shunt exacta
-
-
-                # PhaseA=interp1d(frecuencias[0:muestras],my_array2[0:muestras])
-                # Phase_check=PhaseA(frecuencias)*frecuencias*360/125e6
-                # Phase_radianes=PhaseA(frecuencias)*frecuencias*2*np.pi/125e6
-
-                    # tangentea=my_array2[0:muestras]/(1024*64)
-                    # tangenteb=my_array2[256:256+muestras]/(1024*64)
-                    # arcoa=np.arctan(tangentea) 
-                    # arcob=np.arctan(tangenteb) 
-                    # Phase_radianes=(arcoa-arcob)
-                # Phase_escalada=-my_array2[0:muestras]/(2**29) 
-                Phase_escalada=-my_array2[0:muestras]/2 # porque las fases las calculo multiplicads por 2
-                #Phase_radianes=Phase_escalada*np.pi           
-                #Phase_check=Phase_radianes*360/(2*np.pi)
-
-                Phase_radianes=Phase_escalada*np.pi/180           
-                Phase_check=Phase_escalada            
-                PHASE_sin_comprimir_grados=np.zeros(muestras)
-                for fases in range(len(Phase_check)):
-                    if (Phase_check[fases]<=-90):
-                        PHASE_sin_comprimir_grados[fases]=Phase_check[fases]+180
-                    else:
-                        if (Phase_check[fases] >=90):
-                            PHASE_sin_comprimir_grados[fases]=Phase_check[fases]-180
-                        else:
-                            PHASE_sin_comprimir_grados[fases]=Phase_check[fases]                
-                # PHASE=my_array[256: 256+225]*frecuencias*360/125e6
-                # PHASE= Phase_check
-                PHASE_sin_comprimir=PHASE_sin_comprimir_grados*np.pi/180
+                Z_sin_comprimir = self._procesar_modulo(my_array, muestras)
+                PHASE_sin_comprimir = self._procesar_fase(my_array2, muestras)
                 PHASE=np.ma.masked_where((Z_sin_comprimir==0.0),PHASE_sin_comprimir) 
                 self.sd.freq=np.ma.masked_where((Z_sin_comprimir==0.0),self.frecuencias) 
                 Z = np.ma.masked_where((Z_sin_comprimir==0.0),Z_sin_comprimir) 
@@ -1343,51 +1424,13 @@ class VISA(ConfiguracionMixin, CalibracionMixin):
                 muestras=round(self.muestras/decimation)
                 t5=pc()
 
-
-
                 smooth=self.sd.def_cfg['smooth']['value']
                 k=self.sd.def_cfg['k_factor']['value']
 
-
-                #Enable output
+                # Enable output
                 iteracion=1
-                modo_shunt=int(self.sd.def_cfg.get('modo_shunt', {}).get('value', 0))
-                if modo_shunt==1:
-                    Z_sin_comprimir=(my_array[0:muestras]*self._resistencia_shunt_fija())/16
-                else:
-                    Z_sin_comprimir=self._compensar_autoshunt(my_array, muestras)
-
-                # en principio el calculo en verilog es suponiendo una resistencia de 1k. Con esto lo ajusto a la resistencia de shunt exacta
-
-
-                # PhaseA=interp1d(frecuencias[0:muestras],my_array2[0:muestras])
-                # Phase_check=PhaseA(frecuencias)*frecuencias*360/125e6
-                # Phase_radianes=PhaseA(frecuencias)*frecuencias*2*np.pi/125e6
-
-                    # tangentea=my_array2[0:muestras]/(1024*64)
-                    # tangenteb=my_array2[256:256+muestras]/(1024*64)
-                    # arcoa=np.arctan(tangentea) 
-                    # arcob=np.arctan(tangenteb) 
-                    # Phase_radianes=(arcoa-arcob)
-                # Phase_escalada=-my_array2[0:muestras]/(2**29) 
-                Phase_escalada=-my_array2[0:muestras]/2 # porque las fases las calculo multiplicads por 2
-                #Phase_radianes=Phase_escalada*np.pi           
-                #Phase_check=Phase_radianes*360/(2*np.pi)
-
-                Phase_radianes=Phase_escalada*np.pi/180           
-                Phase_check=Phase_escalada            
-                PHASE_sin_comprimir_grados=np.zeros(muestras)
-                for fases in range(len(Phase_check)):
-                    if (Phase_check[fases]<=-90):
-                        PHASE_sin_comprimir_grados[fases]=Phase_check[fases]+180
-                    else:
-                        if (Phase_check[fases] >=90):
-                            PHASE_sin_comprimir_grados[fases]=Phase_check[fases]-180
-                        else:
-                            PHASE_sin_comprimir_grados[fases]=Phase_check[fases]                
-                # PHASE=my_array[256: 256+225]*frecuencias*360/125e6
-                # PHASE= Phase_check
-                PHASE_sin_comprimir=PHASE_sin_comprimir_grados*np.pi/180
+                Z_sin_comprimir = self._procesar_modulo(my_array, muestras)
+                PHASE_sin_comprimir = self._procesar_fase(my_array2, muestras)
                 PHASE=np.ma.masked_where((Z_sin_comprimir==0.0),PHASE_sin_comprimir) 
                 self.sd.freq=np.ma.masked_where((Z_sin_comprimir==0.0),self.frecuencias) 
                 Z = np.ma.masked_where((Z_sin_comprimir==0.0),Z_sin_comprimir) 

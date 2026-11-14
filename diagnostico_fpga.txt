@@ -1381,3 +1381,808 @@
 2026-11-07T18:36:18.697851 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '0', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
 2026-11-07T18:36:20.191514 | barrido | t1-t2=1.493s consultas=5 media=298.7ms max=307.3ms
 2026-11-07T18:36:20.925861 | tramos | barrido(t1-t2)=1.493 lecturaRES1(t3-t4)=0.351 lecturaRES2(t4-t5)=0.383 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.229
+2026-11-07T20:50:52.628719 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '0', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-07T20:50:54.291275 | barrido | t1-t2=1.654s consultas=6 media=275.6ms max=315.1ms
+2026-11-07T20:50:55.137375 | tramos | barrido(t1-t2)=1.654 lecturaRES1(t3-t4)=0.406 lecturaRES2(t4-t5)=0.438 calculo(t5-t10)=0.001 final(t10-t11)=0.001 total=2.501
+2026-11-07T20:51:06.065422 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '0', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-07T20:51:07.564849 | barrido | t1-t2=1.499s consultas=7 media=214.2ms max=308.1ms
+2026-11-07T20:51:08.329285 | tramos | barrido(t1-t2)=1.499 lecturaRES1(t3-t4)=0.366 lecturaRES2(t4-t5)=0.402 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.268
+2026-11-07T20:51:18.009073 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '0', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-07T20:51:19.541932 | barrido | t1-t2=1.532s consultas=8 media=191.5ms max=307.5ms
+2026-11-07T20:51:20.382541 | tramos | barrido(t1-t2)=1.532 lecturaRES1(t3-t4)=0.401 lecturaRES2(t4-t5)=0.439 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.373
+2026-11-07T20:51:28.737652 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '0', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-07T20:51:30.292977 | barrido | t1-t2=1.556s consultas=5 media=311.1ms max=326.5ms
+2026-11-07T20:51:31.001399 | tramos | barrido(t1-t2)=1.556 lecturaRES1(t3-t4)=0.337 lecturaRES2(t4-t5)=0.370 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.264
+2026-11-07T20:51:40.200942 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '0', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-07T20:51:41.966716 | barrido | t1-t2=1.766s consultas=5 media=353.2ms max=537.2ms
+2026-11-07T20:51:42.640769 | tramos | barrido(t1-t2)=1.766 lecturaRES1(t3-t4)=0.313 lecturaRES2(t4-t5)=0.360 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.441
+2026-11-07T20:51:54.547159 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '0', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-07T20:51:55.780287 | barrido | t1-t2=1.244s consultas=5 media=248.8ms max=322.3ms
+2026-11-07T20:51:56.510683 | tramos | barrido(t1-t2)=1.244 lecturaRES1(t3-t4)=0.338 lecturaRES2(t4-t5)=0.379 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=1.964
+2026-11-07T20:52:13.598772 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '0', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-07T20:52:16.368341 | barrido | t1-t2=2.769s consultas=11 media=251.8ms max=316.2ms
+2026-11-07T20:52:17.060777 | tramos | barrido(t1-t2)=2.769 lecturaRES1(t3-t4)=0.323 lecturaRES2(t4-t5)=0.368 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=3.462
+2026-11-07T20:52:34.176783 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-07T20:52:36.700669 | barrido | t1-t2=2.524s consultas=11 media=229.5ms max=360.4ms
+2026-11-07T20:52:38.083423 | tramos | barrido(t1-t2)=2.524 lecturaRES1(t3-t4)=0.643 lecturaRES2(t4-t5)=0.738 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=3.906
+2026-11-07T20:53:22.095454 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-07T20:53:24.574833 | barrido | t1-t2=2.478s consultas=11 media=225.3ms max=307.5ms
+2026-11-07T20:53:25.292994 | tramos | barrido(t1-t2)=2.478 lecturaRES1(t3-t4)=0.328 lecturaRES2(t4-t5)=0.390 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=3.197
+2026-11-07T20:53:34.737680 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-07T20:53:37.472526 | barrido | t1-t2=2.738s consultas=11 media=248.9ms max=308.1ms
+2026-11-07T20:53:38.653548 | tramos | barrido(t1-t2)=2.738 lecturaRES1(t3-t4)=0.615 lecturaRES2(t4-t5)=0.567 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=3.922
+2026-11-07T20:54:06.746001 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-07T20:54:09.425217 | barrido | t1-t2=2.679s consultas=11 media=243.5ms max=310.7ms
+2026-11-07T20:54:10.108164 | tramos | barrido(t1-t2)=2.679 lecturaRES1(t3-t4)=0.326 lecturaRES2(t4-t5)=0.359 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=3.365
+2026-11-07T21:13:50.685578 | fpgautil: 'Time taken to load BIN is 294.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-07T21:14:03.203213 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '0', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-07T21:14:04.430326 | barrido | t1-t2=1.231s consultas=6 media=205.1ms max=309.6ms
+2026-11-07T21:14:05.164934 | tramos | barrido(t1-t2)=1.231 lecturaRES1(t3-t4)=0.339 lecturaRES2(t4-t5)=0.394 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=1.965
+2026-11-07T21:14:19.483964 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '0', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-07T21:14:21.023506 | barrido | t1-t2=1.539s consultas=7 media=219.9ms max=307.3ms
+2026-11-07T21:14:21.726128 | tramos | barrido(t1-t2)=1.539 lecturaRES1(t3-t4)=0.325 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.244
+2026-11-09T18:35:50.993357 | fpgautil: 'Time taken to load BIN is 294.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-09T18:36:06.864816 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '0', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-09T18:36:08.387329 | barrido | t1-t2=1.534s consultas=5 media=306.8ms max=307.3ms
+2026-11-09T18:36:09.168280 | tramos | barrido(t1-t2)=1.534 lecturaRES1(t3-t4)=0.390 lecturaRES2(t4-t5)=0.381 calculo(t5-t10)=0.002 final(t10-t11)=0.001 total=2.309
+2026-11-10T09:17:42.062356 | fpgautil: 'Time taken to load BIN is 293.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-10T09:17:50.142017 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '0', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T09:17:51.681683 | barrido | t1-t2=1.539s consultas=5 media=307.8ms max=359.8ms
+2026-11-10T09:17:52.421621 | tramos | barrido(t1-t2)=1.539 lecturaRES1(t3-t4)=0.356 lecturaRES2(t4-t5)=0.382 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.278
+2026-11-10T09:19:19.215725 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T09:19:20.770330 | barrido | t1-t2=1.554s consultas=6 media=259.0ms max=324.9ms
+2026-11-10T09:19:21.490431 | tramos | barrido(t1-t2)=1.554 lecturaRES1(t3-t4)=0.338 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.274
+2026-11-10T09:19:59.167594 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T09:20:00.706373 | barrido | t1-t2=1.539s consultas=6 media=256.5ms max=310.4ms
+2026-11-10T09:20:01.452665 | tramos | barrido(t1-t2)=1.539 lecturaRES1(t3-t4)=0.347 lecturaRES2(t4-t5)=0.398 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.285
+2026-11-10T09:20:32.357593 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T09:20:34.192396 | barrido | t1-t2=1.833s consultas=9 media=203.7ms max=308.2ms
+2026-11-10T09:20:34.922847 | tramos | barrido(t1-t2)=1.833 lecturaRES1(t3-t4)=0.337 lecturaRES2(t4-t5)=0.392 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.564
+2026-11-10T09:20:40.949468 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T09:20:42.706086 | barrido | t1-t2=1.756s consultas=6 media=292.7ms max=307.6ms
+2026-11-10T09:20:43.451062 | tramos | barrido(t1-t2)=1.756 lecturaRES1(t3-t4)=0.353 lecturaRES2(t4-t5)=0.390 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.501
+2026-11-10T16:08:19.198923 | fpgautil: 'Time taken to load BIN is 293.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-10T16:08:25.841494 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '0', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T16:08:27.371895 | barrido | t1-t2=1.530s consultas=7 media=218.6ms max=307.3ms
+2026-11-10T16:08:28.166275 | tramos | barrido(t1-t2)=1.530 lecturaRES1(t3-t4)=0.390 lecturaRES2(t4-t5)=0.403 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.325
+2026-11-10T16:08:36.191428 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '0', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T16:08:37.510090 | barrido | t1-t2=1.318s consultas=5 media=263.6ms max=396.1ms
+2026-11-10T16:08:38.228522 | tramos | barrido(t1-t2)=1.318 lecturaRES1(t3-t4)=0.338 lecturaRES2(t4-t5)=0.378 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.036
+2026-11-10T16:08:45.417595 | fpgautil: 'Time taken to load BIN is 294.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-10T16:09:03.311149 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '0', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T16:09:04.851112 | barrido | t1-t2=1.539s consultas=7 media=219.8ms max=310.1ms
+2026-11-10T16:12:10.191230 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '0', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T16:12:11.630623 | barrido | t1-t2=1.438s consultas=5 media=287.7ms max=307.4ms
+2026-11-10T16:15:00.273370 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '0', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T16:15:01.819773 | barrido | t1-t2=1.546s consultas=5 media=309.2ms max=317.1ms
+2026-11-10T16:15:57.123527 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '0', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T16:15:58.652226 | barrido | t1-t2=1.528s consultas=6 media=254.6ms max=312.5ms
+2026-11-10T17:08:03.550290 | fpgautil: 'Time taken to load BIN is 294.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-10T17:08:06.023393 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '0', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T17:08:07.214257 | barrido | t1-t2=1.190s consultas=22 media=54.1ms max=134.9ms
+2026-11-10T17:08:08.122305 | tramos | barrido(t1-t2)=1.190 lecturaRES1(t3-t4)=0.529 lecturaRES2(t4-t5)=0.378 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.098
+2026-11-10T17:08:13.051082 | fpgautil: 'Time taken to load BIN is 294.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-10T17:08:23.456155 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '0', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T17:08:25.009853 | barrido | t1-t2=1.552s consultas=7 media=221.8ms max=323.3ms
+2026-11-10T17:09:51.690513 | fpgautil: 'Time taken to load BIN is 292.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-10T17:09:56.033411 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '0', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T17:09:57.335251 | barrido | t1-t2=1.301s consultas=5 media=260.2ms max=332.8ms
+2026-11-10T17:10:56.208206 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T17:10:57.898800 | barrido | t1-t2=1.690s consultas=6 media=281.6ms max=307.3ms
+2026-11-10T17:15:44.973626 | fpgautil: 'Time taken to load BIN is 295.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-10T17:15:59.045816 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T17:16:00.896322 | barrido | t1-t2=1.850s consultas=7 media=264.3ms max=333.0ms
+2026-11-10T17:16:57.678517 | fpgautil: 'Time taken to load BIN is 293.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-10T17:17:10.943051 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T17:17:12.781681 | barrido | t1-t2=1.839s consultas=9 media=204.3ms max=307.3ms
+2026-11-10T17:17:23.904700 | tramos | barrido(t1-t2)=1.839 lecturaRES1(t3-t4)=0.365 lecturaRES2(t4-t5)=0.404 calculo(t5-t10)=10.352 final(t10-t11)=0.000 total=12.961
+2026-11-10T17:18:40.646522 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T17:18:42.334458 | barrido | t1-t2=1.687s consultas=9 media=187.5ms max=307.6ms
+2026-11-10T17:19:00.207933 | tramos | barrido(t1-t2)=1.687 lecturaRES1(t3-t4)=0.379 lecturaRES2(t4-t5)=0.397 calculo(t5-t10)=17.096 final(t10-t11)=0.000 total=19.561
+2026-11-10T17:21:00.511050 | fpgautil: 'Time taken to load BIN is 295.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-10T17:21:07.164221 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T17:21:08.712876 | barrido | t1-t2=1.548s consultas=7 media=221.1ms max=319.0ms
+2026-11-10T17:21:09.432291 | tramos | barrido(t1-t2)=1.548 lecturaRES1(t3-t4)=0.335 lecturaRES2(t4-t5)=0.382 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.267
+2026-11-10T17:21:37.680085 | fpgautil: 'Time taken to load BIN is 293.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-10T17:21:41.378004 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T17:21:42.892902 | barrido | t1-t2=1.515s consultas=32 media=47.3ms max=102.9ms
+2026-11-10T17:21:43.610834 | tramos | barrido(t1-t2)=1.515 lecturaRES1(t3-t4)=0.345 lecturaRES2(t4-t5)=0.370 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.233
+2026-11-10T17:22:07.180748 | fpgautil: 'Time taken to load BIN is 293.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-10T17:22:15.364307 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T17:22:16.911922 | barrido | t1-t2=1.547s consultas=6 media=257.8ms max=317.8ms
+2026-11-10T17:22:17.619769 | tramos | barrido(t1-t2)=1.547 lecturaRES1(t3-t4)=0.329 lecturaRES2(t4-t5)=0.379 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.255
+2026-11-10T17:22:54.181806 | fpgautil: 'Time taken to load BIN is 293.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-10T17:23:11.884835 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T17:23:13.744008 | barrido | t1-t2=1.859s consultas=8 media=232.3ms max=307.4ms
+2026-11-10T17:23:14.460544 | tramos | barrido(t1-t2)=1.859 lecturaRES1(t3-t4)=0.345 lecturaRES2(t4-t5)=0.370 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.575
+2026-11-10T17:40:09.338448 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T17:40:11.195249 | barrido | t1-t2=1.857s consultas=7 media=265.3ms max=320.4ms
+2026-11-10T17:40:11.942332 | tramos | barrido(t1-t2)=1.857 lecturaRES1(t3-t4)=0.354 lecturaRES2(t4-t5)=0.391 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.604
+2026-11-10T17:40:35.745729 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T17:40:37.615273 | barrido | t1-t2=1.868s consultas=7 media=266.9ms max=307.5ms
+2026-11-10T17:40:38.729917 | tramos | barrido(t1-t2)=1.868 lecturaRES1(t3-t4)=0.487 lecturaRES2(t4-t5)=0.626 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.984
+2026-11-10T17:40:48.975191 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T17:40:50.824638 | barrido | t1-t2=1.849s consultas=9 media=205.4ms max=312.8ms
+2026-11-10T17:40:51.560556 | tramos | barrido(t1-t2)=1.849 lecturaRES1(t3-t4)=0.354 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.585
+2026-11-10T17:40:59.716349 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T17:41:01.332979 | barrido | t1-t2=1.617s consultas=7 media=230.9ms max=307.3ms
+2026-11-10T17:41:02.050255 | tramos | barrido(t1-t2)=1.617 lecturaRES1(t3-t4)=0.335 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.334
+2026-11-10T17:41:20.605130 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T17:41:22.158816 | barrido | t1-t2=1.553s consultas=8 media=194.2ms max=324.4ms
+2026-11-10T17:41:22.860712 | tramos | barrido(t1-t2)=1.553 lecturaRES1(t3-t4)=0.330 lecturaRES2(t4-t5)=0.370 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.256
+2026-11-10T17:44:25.854868 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T17:44:27.708565 | barrido | t1-t2=1.853s consultas=9 media=205.9ms max=307.3ms
+2026-11-10T17:47:39.977483 | tramos | barrido(t1-t2)=1.853 lecturaRES1(t3-t4)=0.360 lecturaRES2(t4-t5)=0.402 calculo(t5-t10)=191.505 final(t10-t11)=0.000 total=194.122
+2026-11-10T17:47:49.322949 | fpgautil: 'Time taken to load BIN is 294.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-10T17:47:57.885631 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T17:47:59.371652 | barrido | t1-t2=1.485s consultas=7 media=212.1ms max=308.7ms
+2026-11-10T17:48:00.100140 | tramos | barrido(t1-t2)=1.485 lecturaRES1(t3-t4)=0.347 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.214
+2026-11-10T17:48:42.983602 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T17:48:44.222429 | barrido | t1-t2=1.238s consultas=6 media=206.3ms max=315.9ms
+2026-11-10T17:50:28.448268 | tramos | barrido(t1-t2)=1.238 lecturaRES1(t3-t4)=0.326 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=103.518 final(t10-t11)=0.000 total=105.464
+2026-11-10T18:00:41.952200 | fpgautil: 'Time taken to load BIN is 294.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-10T18:00:45.294171 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T18:00:46.805323 | barrido | t1-t2=1.510s consultas=32 media=47.2ms max=96.5ms
+2026-11-10T18:05:24.370979 | tramos | barrido(t1-t2)=1.510 lecturaRES1(t3-t4)=0.342 lecturaRES2(t4-t5)=0.400 calculo(t5-t10)=276.822 final(t10-t11)=0.000 total=279.075
+2026-11-10T18:05:36.557943 | fpgautil: 'Time taken to load BIN is 293.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-10T18:05:40.672961 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T18:05:41.981316 | barrido | t1-t2=1.308s consultas=5 media=261.7ms max=380.3ms
+2026-11-10T18:07:42.554315 | tramos | barrido(t1-t2)=1.308 lecturaRES1(t3-t4)=0.355 lecturaRES2(t4-t5)=0.390 calculo(t5-t10)=119.825 final(t10-t11)=0.000 total=121.880
+2026-11-10T18:30:25.246907 | fpgautil: 'Time taken to load BIN is 294.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-10T18:30:35.902490 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T18:30:37.747195 | barrido | t1-t2=1.843s consultas=8 media=230.4ms max=307.5ms
+2026-11-10T18:43:09.135341 | tramos | barrido(t1-t2)=1.843 lecturaRES1(t3-t4)=0.349 lecturaRES2(t4-t5)=738.820 calculo(t5-t10)=12.219 final(t10-t11)=0.000 total=753.231
+2026-11-10T18:43:22.631272 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T18:43:24.214778 | barrido | t1-t2=1.583s consultas=7 media=226.1ms max=354.1ms
+2026-11-10T18:44:47.797586 | tramos | barrido(t1-t2)=1.583 lecturaRES1(t3-t4)=0.340 lecturaRES2(t4-t5)=83.240 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=85.165
+2026-11-10T19:34:33.457416 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T19:34:35.315252 | barrido | t1-t2=1.857s consultas=8 media=232.1ms max=320.7ms
+2026-11-10T19:34:36.032701 | tramos | barrido(t1-t2)=1.857 lecturaRES1(t3-t4)=0.334 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.002 final(t10-t11)=0.000 total=2.575
+2026-11-10T19:34:49.228528 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T19:34:50.981282 | barrido | t1-t2=1.753s consultas=6 media=292.2ms max=307.3ms
+2026-11-10T19:34:51.690704 | tramos | barrido(t1-t2)=1.753 lecturaRES1(t3-t4)=0.337 lecturaRES2(t4-t5)=0.370 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.462
+2026-11-10T19:34:58.236730 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T19:34:59.993035 | barrido | t1-t2=1.756s consultas=7 media=250.9ms max=307.3ms
+2026-11-10T19:35:00.701155 | tramos | barrido(t1-t2)=1.756 lecturaRES1(t3-t4)=0.326 lecturaRES2(t4-t5)=0.381 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.464
+2026-11-10T19:35:03.766354 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T19:35:05.727924 | barrido | t1-t2=1.961s consultas=9 media=217.9ms max=339.9ms
+2026-11-10T19:35:06.440836 | tramos | barrido(t1-t2)=1.961 lecturaRES1(t3-t4)=0.332 lecturaRES2(t4-t5)=0.379 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.674
+2026-11-10T19:35:10.626682 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T19:35:12.178975 | barrido | t1-t2=1.552s consultas=7 media=221.7ms max=323.3ms
+2026-11-10T19:35:12.871702 | tramos | barrido(t1-t2)=1.552 lecturaRES1(t3-t4)=0.320 lecturaRES2(t4-t5)=0.370 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.245
+2026-11-10T19:49:09.926093 | fpgautil: 'Time taken to load BIN is 293.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-10T19:49:29.079134 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T19:49:30.510900 | barrido | t1-t2=1.431s consultas=7 media=204.4ms max=307.2ms
+2026-11-10T19:49:31.257529 | tramos | barrido(t1-t2)=1.431 lecturaRES1(t3-t4)=0.353 lecturaRES2(t4-t5)=0.392 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.178
+2026-11-10T19:50:12.901817 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T19:50:14.133436 | barrido | t1-t2=1.231s consultas=6 media=205.1ms max=309.1ms
+2026-11-10T19:51:45.935965 | fpgautil: 'Time taken to load BIN is 295.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-10T19:51:52.182360 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T19:51:53.667033 | barrido | t1-t2=1.485s consultas=5 media=296.9ms max=307.3ms
+2026-11-10T19:51:54.407919 | tramos | barrido(t1-t2)=1.485 lecturaRES1(t3-t4)=0.345 lecturaRES2(t4-t5)=0.393 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.225
+2026-11-10T19:52:14.645859 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '0', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T19:52:16.319983 | barrido | t1-t2=1.674s consultas=8 media=209.3ms max=309.4ms
+2026-11-10T19:54:30.737232 | fpgautil: 'Time taken to load BIN is 293.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-10T19:54:34.329685 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '0', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T19:54:35.870863 | barrido | t1-t2=1.540s consultas=5 media=308.1ms max=317.4ms
+2026-11-10T19:54:36.696988 | tramos | barrido(t1-t2)=1.540 lecturaRES1(t3-t4)=0.451 lecturaRES2(t4-t5)=0.373 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.367
+2026-11-10T19:54:56.742992 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-10T19:54:58.604090 | barrido | t1-t2=1.860s consultas=7 media=265.7ms max=323.9ms
+2026-11-10T19:55:22.094861 | tramos | barrido(t1-t2)=1.860 lecturaRES1(t3-t4)=0.332 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=22.778 final(t10-t11)=0.000 total=25.351
+2026-11-11T10:01:33.752009 | fpgautil: 'Time taken to load BIN is 292.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-11T10:01:51.130939 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-11T10:01:52.986090 | barrido | t1-t2=1.855s consultas=6 media=309.1ms max=342.0ms
+2026-11-11T10:01:53.729916 | tramos | barrido(t1-t2)=1.855 lecturaRES1(t3-t4)=0.368 lecturaRES2(t4-t5)=0.374 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.598
+2026-11-11T10:02:08.025326 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-11T10:02:09.845409 | barrido | t1-t2=1.820s consultas=7 media=259.9ms max=320.2ms
+2026-11-11T10:02:10.578403 | tramos | barrido(t1-t2)=1.820 lecturaRES1(t3-t4)=0.342 lecturaRES2(t4-t5)=0.390 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.553
+2026-11-11T10:02:19.087265 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-11T10:02:20.941870 | barrido | t1-t2=1.854s consultas=9 media=206.0ms max=317.9ms
+2026-11-11T10:02:21.649020 | tramos | barrido(t1-t2)=1.854 lecturaRES1(t3-t4)=0.326 lecturaRES2(t4-t5)=0.379 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.561
+2026-11-11T11:07:51.265857 | fpgautil: 'Time taken to load BIN is 294.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-11T11:08:06.901803 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-11T11:08:08.533659 | barrido | t1-t2=1.631s consultas=6 media=271.8ms max=307.3ms
+2026-11-11T11:08:09.259141 | tramos | barrido(t1-t2)=1.631 lecturaRES1(t3-t4)=0.351 lecturaRES2(t4-t5)=0.373 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.357
+2026-11-11T11:08:38.705142 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-11T11:08:40.439210 | barrido | t1-t2=1.740s consultas=7 media=248.5ms max=307.3ms
+2026-11-11T11:08:41.155036 | tramos | barrido(t1-t2)=1.740 lecturaRES1(t3-t4)=0.345 lecturaRES2(t4-t5)=0.377 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.463
+2026-11-11T11:09:18.153447 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-11T11:09:21.534758 | barrido | t1-t2=3.391s consultas=16 media=211.9ms max=307.3ms
+2026-11-11T11:09:22.248765 | tramos | barrido(t1-t2)=3.391 lecturaRES1(t3-t4)=0.333 lecturaRES2(t4-t5)=0.370 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=4.095
+2026-11-11T11:09:37.823068 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-11T11:09:41.053235 | barrido | t1-t2=3.237s consultas=14 media=231.2ms max=309.9ms
+2026-11-11T11:09:41.760142 | tramos | barrido(t1-t2)=3.237 lecturaRES1(t3-t4)=0.337 lecturaRES2(t4-t5)=0.361 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=3.936
+2026-11-11T11:09:54.916161 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-11T11:09:56.873256 | barrido | t1-t2=1.956s consultas=7 media=279.5ms max=347.4ms
+2026-11-11T11:09:57.673369 | tramos | barrido(t1-t2)=1.956 lecturaRES1(t3-t4)=0.335 lecturaRES2(t4-t5)=0.475 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.768
+2026-11-11T11:16:49.024311 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-11T11:16:50.673078 | barrido | t1-t2=1.648s consultas=7 media=235.4ms max=419.0ms
+2026-11-11T11:51:53.649904 | tramos | barrido(t1-t2)=1.648 lecturaRES1(t3-t4)=0.335 lecturaRES2(t4-t5)=2102.600 calculo(t5-t10)=0.039 final(t10-t11)=0.000 total=2104.624
+2026-11-11T11:52:31.842296 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-11T11:52:33.703652 | barrido | t1-t2=1.860s consultas=8 media=232.6ms max=337.5ms
+2026-11-11T11:52:54.207044 | tramos | barrido(t1-t2)=1.860 lecturaRES1(t3-t4)=0.342 lecturaRES2(t4-t5)=20.159 calculo(t5-t10)=0.002 final(t10-t11)=0.000 total=22.365
+2026-11-11T11:54:15.642519 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-11T11:54:17.537089 | barrido | t1-t2=1.894s consultas=8 media=236.8ms max=357.9ms
+2026-11-11T14:59:42.436647 | fpgautil: 'Time taken to load BIN is 295.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-11T14:59:48.229043 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '0', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-11T14:59:50.076205 | barrido | t1-t2=1.847s consultas=4 media=461.6ms max=1172.7ms
+2026-11-11T15:00:12.536200 | tramos | barrido(t1-t2)=1.847 lecturaRES1(t3-t4)=0.363 lecturaRES2(t4-t5)=22.094 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=24.306
+2026-11-11T15:00:24.778384 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '0', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-11T15:00:26.633358 | barrido | t1-t2=1.855s consultas=8 media=231.8ms max=318.4ms
+2026-11-11T15:00:27.384794 | tramos | barrido(t1-t2)=1.855 lecturaRES1(t3-t4)=0.359 lecturaRES2(t4-t5)=0.391 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.607
+2026-11-11T15:00:35.458169 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '0', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-11T15:00:37.078111 | barrido | t1-t2=1.619s consultas=3 media=539.8ms max=1130.9ms
+2026-11-11T15:00:37.794565 | tramos | barrido(t1-t2)=1.619 lecturaRES1(t3-t4)=0.345 lecturaRES2(t4-t5)=0.371 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.336
+2026-11-11T15:00:50.579762 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '0', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-11T15:00:52.437772 | barrido | t1-t2=1.858s consultas=4 media=464.4ms max=1178.6ms
+2026-11-11T15:00:53.153753 | tramos | barrido(t1-t2)=1.858 lecturaRES1(t3-t4)=0.336 lecturaRES2(t4-t5)=0.379 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.574
+2026-11-11T15:00:58.573483 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '0', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-11T15:01:00.425221 | barrido | t1-t2=1.852s consultas=6 media=308.6ms max=342.9ms
+2026-11-11T15:01:01.134558 | tramos | barrido(t1-t2)=1.852 lecturaRES1(t3-t4)=0.317 lecturaRES2(t4-t5)=0.390 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.561
+2026-11-11T15:01:07.380008 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '0', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-11T15:01:09.160221 | barrido | t1-t2=1.780s consultas=8 media=222.5ms max=307.4ms
+2026-11-11T15:01:09.873703 | tramos | barrido(t1-t2)=1.780 lecturaRES1(t3-t4)=0.332 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.494
+2026-11-11T15:01:22.529327 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '0', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-11T15:01:24.386172 | barrido | t1-t2=1.857s consultas=8 media=232.1ms max=368.1ms
+2026-11-11T15:01:25.684371 | tramos | barrido(t1-t2)=1.857 lecturaRES1(t3-t4)=0.905 lecturaRES2(t4-t5)=0.391 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=3.155
+2026-11-11T15:01:30.378427 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-11T15:01:31.879249 | barrido | t1-t2=1.500s consultas=25 media=60.0ms max=132.0ms
+2026-11-11T15:01:32.733314 | tramos | barrido(t1-t2)=1.500 lecturaRES1(t3-t4)=0.376 lecturaRES2(t4-t5)=0.476 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.354
+2026-11-11T15:01:39.120737 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-11T15:01:40.975201 | barrido | t1-t2=1.855s consultas=8 media=231.8ms max=319.0ms
+2026-11-11T15:01:41.684511 | tramos | barrido(t1-t2)=1.855 lecturaRES1(t3-t4)=0.336 lecturaRES2(t4-t5)=0.371 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.563
+2026-11-11T15:01:47.418975 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-11T15:01:49.160802 | barrido | t1-t2=1.741s consultas=6 media=290.2ms max=314.7ms
+2026-11-11T15:01:49.873492 | tramos | barrido(t1-t2)=1.741 lecturaRES1(t3-t4)=0.321 lecturaRES2(t4-t5)=0.390 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.454
+2026-11-11T15:02:17.828418 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-11T15:02:19.375385 | barrido | t1-t2=1.547s consultas=7 media=220.9ms max=318.0ms
+2026-11-11T15:02:20.103818 | tramos | barrido(t1-t2)=1.547 lecturaRES1(t3-t4)=0.337 lecturaRES2(t4-t5)=0.390 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.275
+2026-11-11T15:08:33.692680 | fpgautil: 'Time taken to load BIN is 293.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-11T15:08:55.557683 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-11T15:08:57.507328 | barrido | t1-t2=1.950s consultas=8 media=243.7ms max=347.7ms
+2026-11-11T15:08:58.244642 | tramos | barrido(t1-t2)=1.950 lecturaRES1(t3-t4)=0.361 lecturaRES2(t4-t5)=0.373 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.686
+2026-11-11T15:45:13.728568 | fpgautil: 'Time taken to load BIN is 296.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-11T15:45:23.843418 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-11T15:45:25.389022 | barrido | t1-t2=1.546s consultas=7 media=220.9ms max=350.5ms
+2026-11-11T15:45:26.124200 | tramos | barrido(t1-t2)=1.546 lecturaRES1(t3-t4)=0.350 lecturaRES2(t4-t5)=0.382 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.280
+2026-11-11T15:45:58.246741 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-11T15:46:00.104301 | barrido | t1-t2=1.857s consultas=8 media=232.1ms max=320.4ms
+2026-11-11T15:46:00.819178 | tramos | barrido(t1-t2)=1.857 lecturaRES1(t3-t4)=0.326 lecturaRES2(t4-t5)=0.392 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.576
+2026-11-11T15:46:10.237508 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-11T15:46:12.084577 | barrido | t1-t2=1.847s consultas=8 media=230.8ms max=352.3ms
+2026-11-11T15:46:12.805594 | tramos | barrido(t1-t2)=1.847 lecturaRES1(t3-t4)=0.347 lecturaRES2(t4-t5)=0.377 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.574
+2026-11-11T16:29:20.436477 | fpgautil: 'Time taken to load BIN is 292.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-11T16:29:32.491621 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-11T16:29:34.113901 | barrido | t1-t2=1.615s consultas=6 media=269.1ms max=307.7ms
+2026-11-11T16:29:34.847534 | tramos | barrido(t1-t2)=1.615 lecturaRES1(t3-t4)=0.350 lecturaRES2(t4-t5)=0.382 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.348
+2026-11-11T16:29:49.334097 | fpgautil: 'Time taken to load BIN is 293.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-11T16:30:01.833652 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-11T16:30:03.663872 | barrido | t1-t2=1.837s consultas=8 media=229.6ms max=307.5ms
+2026-11-11T16:30:04.741720 | tramos | barrido(t1-t2)=1.837 lecturaRES1(t3-t4)=0.566 lecturaRES2(t4-t5)=0.503 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.907
+2026-11-11T16:32:19.505284 | fpgautil: 'Time taken to load BIN is 295.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-11T16:32:32.343611 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-11T16:32:34.113582 | barrido | t1-t2=1.763s consultas=7 media=251.8ms max=312.3ms
+2026-11-11T16:32:34.839804 | tramos | barrido(t1-t2)=1.763 lecturaRES1(t3-t4)=0.348 lecturaRES2(t4-t5)=0.376 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.489
+2026-11-11T16:32:44.932406 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-11T16:32:46.483269 | barrido | t1-t2=1.555s consultas=8 media=194.4ms max=326.0ms
+2026-11-11T16:32:47.211806 | tramos | barrido(t1-t2)=1.555 lecturaRES1(t3-t4)=0.338 lecturaRES2(t4-t5)=0.390 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.285
+2026-11-11T16:33:10.025555 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-11T16:33:11.981792 | barrido | t1-t2=1.959s consultas=9 media=217.7ms max=307.5ms
+2026-11-11T16:33:12.728489 | tramos | barrido(t1-t2)=1.959 lecturaRES1(t3-t4)=0.363 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.703
+2026-11-11T16:33:47.032627 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-11T16:33:48.846527 | barrido | t1-t2=1.816s consultas=6 media=302.7ms max=348.4ms
+2026-11-11T16:33:49.578600 | tramos | barrido(t1-t2)=1.816 lecturaRES1(t3-t4)=0.338 lecturaRES2(t4-t5)=0.399 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.555
+2026-11-11T16:34:40.402224 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-11T16:34:42.114165 | barrido | t1-t2=1.711s consultas=6 media=285.1ms max=363.7ms
+2026-11-11T16:34:42.843061 | tramos | barrido(t1-t2)=1.711 lecturaRES1(t3-t4)=0.342 lecturaRES2(t4-t5)=0.390 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.444
+2026-11-11T16:51:49.581183 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-11T16:51:52.960307 | barrido | t1-t2=3.380s consultas=14 media=241.4ms max=307.5ms
+2026-11-11T16:51:53.662278 | tramos | barrido(t1-t2)=3.380 lecturaRES1(t3-t4)=0.323 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=4.085
+2026-11-11T16:52:20.602035 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-11T16:52:23.986340 | barrido | t1-t2=3.387s consultas=12 media=282.2ms max=314.3ms
+2026-11-11T16:52:25.003983 | tramos | barrido(t1-t2)=3.387 lecturaRES1(t3-t4)=0.405 lecturaRES2(t4-t5)=0.608 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=4.401
+2026-11-11T16:52:48.860346 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-11T16:52:52.192089 | barrido | t1-t2=3.331s consultas=13 media=256.2ms max=317.6ms
+2026-11-11T16:52:52.915678 | tramos | barrido(t1-t2)=3.331 lecturaRES1(t3-t4)=0.342 lecturaRES2(t4-t5)=0.381 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=4.055
+2026-11-11T16:53:02.584489 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-11T16:53:05.768179 | barrido | t1-t2=3.184s consultas=12 media=265.3ms max=307.6ms
+2026-11-11T16:53:06.466432 | tramos | barrido(t1-t2)=3.184 lecturaRES1(t3-t4)=0.326 lecturaRES2(t4-t5)=0.370 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=3.882
+2026-11-11T17:38:41.995767 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-11T17:38:45.385264 | barrido | t1-t2=3.394s consultas=16 media=212.1ms max=307.7ms
+2026-11-11T17:38:46.131992 | tramos | barrido(t1-t2)=3.394 lecturaRES1(t3-t4)=0.348 lecturaRES2(t4-t5)=0.391 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=4.134
+2026-11-11T17:38:59.955191 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '0', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-11T17:39:03.204855 | barrido | t1-t2=3.254s consultas=17 media=191.4ms max=330.6ms
+2026-11-11T17:39:03.920562 | tramos | barrido(t1-t2)=3.254 lecturaRES1(t3-t4)=0.330 lecturaRES2(t4-t5)=0.379 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=3.965
+2026-11-11T17:39:28.595684 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '0', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-11T17:39:31.778638 | barrido | t1-t2=3.182s consultas=13 media=244.8ms max=308.4ms
+2026-11-11T17:39:32.509635 | tramos | barrido(t1-t2)=3.182 lecturaRES1(t3-t4)=0.342 lecturaRES2(t4-t5)=0.387 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=3.913
+2026-11-11T17:39:50.815544 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '0', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-11T17:39:54.185363 | barrido | t1-t2=3.371s consultas=13 media=259.3ms max=316.4ms
+2026-11-11T17:39:54.919751 | tramos | barrido(t1-t2)=3.371 lecturaRES1(t3-t4)=0.342 lecturaRES2(t4-t5)=0.390 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=4.104
+2026-11-12T15:49:21.250286 | fpgautil: 'Time taken to load BIN is 294.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-12T15:49:31.699050 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T15:49:36.926244 | barrido | t1-t2=5.227s consultas=23 media=227.2ms max=311.0ms
+2026-11-12T15:49:37.719043 | tramos | barrido(t1-t2)=5.227 lecturaRES1(t3-t4)=0.389 lecturaRES2(t4-t5)=0.402 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=6.019
+2026-11-12T15:50:04.663162 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T15:50:09.796976 | barrido | t1-t2=5.133s consultas=20 media=256.6ms max=348.0ms
+2026-11-12T15:50:10.525766 | tramos | barrido(t1-t2)=5.133 lecturaRES1(t3-t4)=0.338 lecturaRES2(t4-t5)=0.389 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=5.862
+2026-11-12T15:50:25.144342 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T15:50:30.071846 | barrido | t1-t2=4.927s consultas=20 media=246.4ms max=318.8ms
+2026-11-12T15:50:30.763420 | tramos | barrido(t1-t2)=4.927 lecturaRES1(t3-t4)=0.329 lecturaRES2(t4-t5)=0.361 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=5.618
+2026-11-12T15:50:47.673934 | fpgautil: 'Time taken to load BIN is 292.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-12T15:50:54.258400 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T15:50:55.877463 | barrido | t1-t2=1.618s consultas=6 media=269.6ms max=307.3ms
+2026-11-12T15:50:56.584757 | tramos | barrido(t1-t2)=1.618 lecturaRES1(t3-t4)=0.335 lecturaRES2(t4-t5)=0.371 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.325
+2026-11-12T15:51:26.437582 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T15:51:28.086026 | barrido | t1-t2=1.648s consultas=6 media=274.7ms max=311.3ms
+2026-11-12T15:51:28.958469 | tramos | barrido(t1-t2)=1.648 lecturaRES1(t3-t4)=0.400 lecturaRES2(t4-t5)=0.471 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.520
+2026-11-12T15:51:36.169532 | fpgautil: 'Time taken to load BIN is 296.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-12T15:51:55.792879 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T15:52:00.994745 | barrido | t1-t2=5.213s consultas=23 media=226.7ms max=309.4ms
+2026-11-12T15:52:01.758345 | tramos | barrido(t1-t2)=5.213 lecturaRES1(t3-t4)=0.349 lecturaRES2(t4-t5)=0.401 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=5.965
+2026-11-12T15:52:36.900449 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T15:52:41.860756 | barrido | t1-t2=4.961s consultas=21 media=236.2ms max=352.8ms
+2026-11-12T15:52:43.724456 | tramos | barrido(t1-t2)=4.961 lecturaRES1(t3-t4)=1.470 lecturaRES2(t4-t5)=0.390 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=6.823
+2026-11-12T15:53:11.334714 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T15:53:16.058018 | barrido | t1-t2=4.731s consultas=20 media=236.5ms max=324.9ms
+2026-11-12T15:53:16.827725 | tramos | barrido(t1-t2)=4.731 lecturaRES1(t3-t4)=0.341 lecturaRES2(t4-t5)=0.420 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=5.493
+2026-11-12T15:53:58.663101 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T15:54:03.884399 | barrido | t1-t2=5.221s consultas=21 media=248.6ms max=307.8ms
+2026-11-12T15:54:04.606780 | tramos | barrido(t1-t2)=5.221 lecturaRES1(t3-t4)=0.341 lecturaRES2(t4-t5)=0.379 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=5.943
+2026-11-12T15:54:09.702120 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T15:54:14.633695 | barrido | t1-t2=4.934s consultas=23 media=214.5ms max=307.5ms
+2026-11-12T15:54:15.366006 | tramos | barrido(t1-t2)=4.934 lecturaRES1(t3-t4)=0.330 lecturaRES2(t4-t5)=0.400 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=5.665
+2026-11-12T15:54:23.217260 | fpgautil: 'Time taken to load BIN is 293.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-12T15:54:30.360179 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T15:54:31.839882 | barrido | t1-t2=1.480s consultas=5 media=295.9ms max=307.6ms
+2026-11-12T15:54:32.613573 | tramos | barrido(t1-t2)=1.480 lecturaRES1(t3-t4)=0.358 lecturaRES2(t4-t5)=0.426 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.265
+2026-11-12T15:54:37.401176 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T15:54:38.652699 | barrido | t1-t2=1.251s consultas=5 media=250.2ms max=307.4ms
+2026-11-12T15:54:39.902627 | tramos | barrido(t1-t2)=1.251 lecturaRES1(t3-t4)=0.351 lecturaRES2(t4-t5)=0.901 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.504
+2026-11-12T15:54:45.152085 | fpgautil: 'Time taken to load BIN is 294.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-12T15:54:53.018073 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T15:54:57.947095 | barrido | t1-t2=4.933s consultas=18 media=274.1ms max=357.0ms
+2026-11-12T15:54:58.691916 | tramos | barrido(t1-t2)=4.933 lecturaRES1(t3-t4)=0.359 lecturaRES2(t4-t5)=0.379 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=5.673
+2026-11-12T15:55:06.436867 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T15:55:11.461843 | barrido | t1-t2=5.032s consultas=21 media=239.6ms max=307.9ms
+2026-11-12T15:55:12.169651 | tramos | barrido(t1-t2)=5.032 lecturaRES1(t3-t4)=0.329 lecturaRES2(t4-t5)=0.369 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=5.732
+2026-11-12T16:00:39.298961 | fpgautil: 'Time taken to load BIN is 294.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-12T16:00:52.330460 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T16:00:57.377944 | barrido | t1-t2=5.047s consultas=20 media=252.3ms max=307.8ms
+2026-11-12T16:00:58.108716 | tramos | barrido(t1-t2)=5.047 lecturaRES1(t3-t4)=0.347 lecturaRES2(t4-t5)=0.382 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=5.778
+2026-11-12T16:01:38.830624 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T16:01:43.762036 | barrido | t1-t2=4.934s consultas=19 media=259.7ms max=326.0ms
+2026-11-12T16:01:44.477399 | tramos | barrido(t1-t2)=4.934 lecturaRES1(t3-t4)=0.329 lecturaRES2(t4-t5)=0.381 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=5.646
+2026-11-12T17:36:12.494408 | fpgautil: 'Time taken to load BIN is 294.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-12T17:36:29.131969 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T17:36:33.997957 | barrido | t1-t2=4.874s consultas=19 media=256.5ms max=316.6ms
+2026-11-12T17:36:34.751079 | tramos | barrido(t1-t2)=4.874 lecturaRES1(t3-t4)=0.349 lecturaRES2(t4-t5)=0.393 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=5.618
+2026-11-12T17:37:08.657981 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T17:37:13.685976 | barrido | t1-t2=5.028s consultas=20 media=251.4ms max=307.5ms
+2026-11-12T17:37:14.388987 | tramos | barrido(t1-t2)=5.028 lecturaRES1(t3-t4)=0.334 lecturaRES2(t4-t5)=0.368 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=5.731
+2026-11-12T17:37:18.898156 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T17:37:23.824087 | barrido | t1-t2=4.925s consultas=20 media=246.2ms max=316.3ms
+2026-11-12T17:37:24.519895 | tramos | barrido(t1-t2)=4.925 lecturaRES1(t3-t4)=0.324 lecturaRES2(t4-t5)=0.370 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=5.621
+2026-11-12T17:38:09.587105 | fpgautil: 'Time taken to load BIN is 294.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-12T17:38:19.422805 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T17:38:24.240674 | barrido | t1-t2=4.817s consultas=21 media=229.4ms max=311.7ms
+2026-11-12T17:38:24.970290 | tramos | barrido(t1-t2)=4.817 lecturaRES1(t3-t4)=0.355 lecturaRES2(t4-t5)=0.373 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=5.547
+2026-11-12T17:38:30.375861 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T17:38:35.402670 | barrido | t1-t2=5.026s consultas=21 media=239.3ms max=307.5ms
+2026-11-12T17:38:36.139637 | tramos | barrido(t1-t2)=5.026 lecturaRES1(t3-t4)=0.345 lecturaRES2(t4-t5)=0.391 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=5.763
+2026-11-12T17:38:47.065810 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T17:38:52.093643 | barrido | t1-t2=5.028s consultas=20 media=251.4ms max=317.0ms
+2026-11-12T17:38:52.799921 | tramos | barrido(t1-t2)=5.028 lecturaRES1(t3-t4)=0.325 lecturaRES2(t4-t5)=0.379 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=5.733
+2026-11-12T17:39:15.014074 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-12T17:39:18.101097 | barrido | t1-t2=3.089s consultas=13 media=237.6ms max=323.8ms
+2026-11-12T17:39:18.830040 | tramos | barrido(t1-t2)=3.089 lecturaRES1(t3-t4)=0.355 lecturaRES2(t4-t5)=0.381 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=3.826
+2026-11-12T17:39:24.434903 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-12T17:39:27.622202 | barrido | t1-t2=3.192s consultas=12 media=266.0ms max=307.5ms
+2026-11-12T17:39:28.345199 | tramos | barrido(t1-t2)=3.192 lecturaRES1(t3-t4)=0.351 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=3.925
+2026-11-12T17:39:32.524182 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-12T17:39:35.913158 | barrido | t1-t2=3.396s consultas=12 media=283.0ms max=324.2ms
+2026-11-12T17:39:36.646398 | tramos | barrido(t1-t2)=3.396 lecturaRES1(t3-t4)=0.348 lecturaRES2(t4-t5)=0.379 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=4.125
+2026-11-12T17:39:40.415211 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-12T17:39:43.600700 | barrido | t1-t2=3.185s consultas=12 media=265.4ms max=307.5ms
+2026-11-12T17:39:44.321069 | tramos | barrido(t1-t2)=3.185 lecturaRES1(t3-t4)=0.327 lecturaRES2(t4-t5)=0.391 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=3.905
+2026-11-12T17:39:56.303697 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T17:40:01.414323 | barrido | t1-t2=5.115s consultas=21 media=243.6ms max=307.4ms
+2026-11-12T17:40:02.129519 | tramos | barrido(t1-t2)=5.115 lecturaRES1(t3-t4)=0.339 lecturaRES2(t4-t5)=0.370 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=5.825
+2026-11-12T17:40:05.704160 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T17:40:10.633478 | barrido | t1-t2=4.930s consultas=23 media=214.4ms max=307.6ms
+2026-11-12T17:40:11.337509 | tramos | barrido(t1-t2)=4.930 lecturaRES1(t3-t4)=0.322 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=5.634
+2026-11-12T17:44:22.482993 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-12T17:44:25.393577 | barrido | t1-t2=2.911s consultas=62 media=47.0ms max=101.8ms
+2026-11-12T17:44:26.098163 | tramos | barrido(t1-t2)=2.911 lecturaRES1(t3-t4)=0.323 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=3.615
+2026-11-12T17:44:47.413143 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-12T17:44:50.791456 | barrido | t1-t2=3.390s consultas=15 media=226.0ms max=317.2ms
+2026-11-12T17:44:51.971867 | tramos | barrido(t1-t2)=3.390 lecturaRES1(t3-t4)=0.793 lecturaRES2(t4-t5)=0.381 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=4.565
+2026-11-12T17:44:57.041864 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-12T17:45:00.121524 | barrido | t1-t2=3.078s consultas=13 media=236.8ms max=307.4ms
+2026-11-12T17:45:00.828535 | tramos | barrido(t1-t2)=3.078 lecturaRES1(t3-t4)=0.326 lecturaRES2(t4-t5)=0.379 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=3.785
+2026-11-12T17:45:03.753389 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-12T17:45:07.084430 | barrido | t1-t2=3.330s consultas=18 media=185.0ms max=307.4ms
+2026-11-12T17:45:07.792799 | tramos | barrido(t1-t2)=3.330 lecturaRES1(t3-t4)=0.343 lecturaRES2(t4-t5)=0.371 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=4.045
+2026-11-12T17:45:18.752358 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T17:45:23.663902 | barrido | t1-t2=4.921s consultas=19 media=259.0ms max=312.3ms
+2026-11-12T17:45:24.389216 | tramos | barrido(t1-t2)=4.921 lecturaRES1(t3-t4)=0.334 lecturaRES2(t4-t5)=0.379 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=5.636
+2026-11-12T17:45:28.884990 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T17:45:33.811179 | barrido | t1-t2=4.925s consultas=19 media=259.2ms max=316.8ms
+2026-11-12T17:45:34.557342 | tramos | barrido(t1-t2)=4.925 lecturaRES1(t3-t4)=0.356 lecturaRES2(t4-t5)=0.401 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=5.683
+2026-11-12T17:45:41.213456 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T17:45:45.908136 | barrido | t1-t2=4.696s consultas=99 media=47.4ms max=115.7ms
+2026-11-12T17:45:46.618162 | tramos | barrido(t1-t2)=4.696 lecturaRES1(t3-t4)=0.336 lecturaRES2(t4-t5)=0.370 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=5.404
+2026-11-12T17:54:39.109141 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T17:54:44.099500 | barrido | t1-t2=5.001s consultas=21 media=238.2ms max=308.2ms
+2026-11-12T17:54:44.852391 | tramos | barrido(t1-t2)=5.001 lecturaRES1(t3-t4)=0.350 lecturaRES2(t4-t5)=0.391 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=5.744
+2026-11-12T17:54:58.802339 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-12T17:55:02.240093 | barrido | t1-t2=3.436s consultas=13 media=264.3ms max=413.2ms
+2026-11-12T17:55:03.070510 | tramos | barrido(t1-t2)=3.436 lecturaRES1(t3-t4)=0.445 lecturaRES2(t4-t5)=0.390 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=4.273
+2026-11-12T17:55:15.027143 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-12T17:55:18.110714 | barrido | t1-t2=3.083s consultas=14 media=220.2ms max=316.1ms
+2026-11-12T17:55:18.848227 | tramos | barrido(t1-t2)=3.083 lecturaRES1(t3-t4)=0.355 lecturaRES2(t4-t5)=0.381 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=3.821
+2026-11-12T17:55:21.702726 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-12T17:55:24.863035 | barrido | t1-t2=3.163s consultas=17 media=186.1ms max=351.5ms
+2026-11-12T17:55:25.609619 | tramos | barrido(t1-t2)=3.163 lecturaRES1(t3-t4)=0.360 lecturaRES2(t4-t5)=0.382 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=3.907
+2026-11-12T17:55:36.421956 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T17:55:41.454558 | barrido | t1-t2=5.033s consultas=20 media=251.7ms max=308.0ms
+2026-11-12T17:55:42.174760 | tramos | barrido(t1-t2)=5.033 lecturaRES1(t3-t4)=0.340 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=5.755
+2026-11-12T17:56:27.965477 | fpgautil: 'BIN FILE loading through FPGA manager failed\n\r' | estado: 'firmware request error: 0xfffffffe'
+2026-11-12T17:56:33.632633 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T17:56:38.592099 | barrido | t1-t2=4.961s consultas=27 media=183.8ms max=333.7ms
+2026-11-12T17:56:39.316198 | tramos | barrido(t1-t2)=4.961 lecturaRES1(t3-t4)=0.350 lecturaRES2(t4-t5)=0.370 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=5.683
+2026-11-12T17:56:45.664035 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T17:56:50.882334 | barrido | t1-t2=5.217s consultas=23 media=226.8ms max=308.2ms
+2026-11-12T17:56:51.593790 | tramos | barrido(t1-t2)=5.217 lecturaRES1(t3-t4)=0.335 lecturaRES2(t4-t5)=0.379 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=5.933
+2026-11-12T17:56:57.963089 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T17:57:03.169906 | barrido | t1-t2=5.207s consultas=21 media=247.9ms max=344.3ms
+2026-11-12T17:57:04.268148 | tramos | barrido(t1-t2)=5.207 lecturaRES1(t3-t4)=0.395 lecturaRES2(t4-t5)=0.701 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=6.305
+2026-11-12T17:57:05.835852 | fpgautil: 'BIN FILE loading through FPGA manager failed\n\r' | estado: 'firmware request error: 0xfffffffe'
+2026-11-12T17:57:13.912349 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T17:57:18.831962 | barrido | t1-t2=4.926s consultas=21 media=234.6ms max=308.1ms
+2026-11-12T17:57:19.569223 | tramos | barrido(t1-t2)=4.926 lecturaRES1(t3-t4)=0.346 lecturaRES2(t4-t5)=0.390 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=5.663
+2026-11-12T17:57:30.192591 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-12T17:57:33.573723 | barrido | t1-t2=3.391s consultas=11 media=308.2ms max=352.0ms
+2026-11-12T17:57:34.316427 | tramos | barrido(t1-t2)=3.391 lecturaRES1(t3-t4)=0.332 lecturaRES2(t4-t5)=0.399 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=4.123
+2026-11-12T17:58:42.042552 | fpgautil: 'BIN FILE loading through FPGA manager failed\n\r' | estado: 'firmware request error: 0xfffffffe'
+2026-11-12T17:58:46.637714 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '0', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T17:58:51.612981 | barrido | t1-t2=4.974s consultas=20 media=248.7ms max=308.0ms
+2026-11-12T17:58:52.375933 | tramos | barrido(t1-t2)=4.974 lecturaRES1(t3-t4)=0.379 lecturaRES2(t4-t5)=0.384 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=5.738
+2026-11-12T17:59:06.313055 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '0', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T17:59:11.267519 | barrido | t1-t2=4.960s consultas=20 media=248.0ms max=352.3ms
+2026-11-12T17:59:11.999106 | tramos | barrido(t1-t2)=4.960 lecturaRES1(t3-t4)=0.344 lecturaRES2(t4-t5)=0.388 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=5.693
+2026-11-12T17:59:17.402242 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '0', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T17:59:22.231096 | barrido | t1-t2=4.828s consultas=22 media=219.5ms max=321.8ms
+2026-11-12T17:59:22.967905 | tramos | barrido(t1-t2)=4.828 lecturaRES1(t3-t4)=0.354 lecturaRES2(t4-t5)=0.382 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=5.566
+2026-11-12T17:59:32.761860 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '0', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T17:59:37.683335 | barrido | t1-t2=4.931s consultas=19 media=259.5ms max=322.1ms
+2026-11-12T17:59:38.434997 | tramos | barrido(t1-t2)=4.931 lecturaRES1(t3-t4)=0.352 lecturaRES2(t4-t5)=0.389 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=5.674
+2026-11-12T17:59:44.416352 | fpgautil: 'BIN FILE loading through FPGA manager failed\n\r' | estado: 'firmware request error: 0xfffffffe'
+2026-11-12T18:01:10.816232 | fpgautil: 'Time taken to load BIN is 293.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-12T18:01:24.495151 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T18:01:46.722872 | TIMEOUT | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T18:01:49.899251 | fpgautil: 'Time taken to load BIN is 294.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-12T18:02:03.807800 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T18:02:05.458432 | barrido | t1-t2=1.651s consultas=8 media=206.3ms max=308.6ms
+2026-11-12T18:02:06.802876 | tramos | barrido(t1-t2)=1.651 lecturaRES1(t3-t4)=0.556 lecturaRES2(t4-t5)=0.787 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.995
+2026-11-12T18:02:14.962145 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T18:02:16.209482 | barrido | t1-t2=1.238s consultas=6 media=206.3ms max=315.9ms
+2026-11-12T18:02:16.947147 | tramos | barrido(t1-t2)=1.238 lecturaRES1(t3-t4)=0.355 lecturaRES2(t4-t5)=0.382 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=1.976
+2026-11-12T18:02:35.265247 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-12T18:02:37.999549 | barrido | t1-t2=2.736s consultas=11 media=248.8ms max=308.2ms
+2026-11-12T18:02:38.726614 | tramos | barrido(t1-t2)=2.736 lecturaRES1(t3-t4)=0.352 lecturaRES2(t4-t5)=0.371 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=3.460
+2026-11-12T18:02:41.662285 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-12T18:02:44.163239 | barrido | t1-t2=2.500s consultas=14 media=178.6ms max=307.3ms
+2026-11-12T18:02:44.887547 | tramos | barrido(t1-t2)=2.500 lecturaRES1(t3-t4)=0.341 lecturaRES2(t4-t5)=0.382 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=3.223
+2026-11-12T18:02:49.618409 | fpgautil: 'Time taken to load BIN is 294.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-12T18:02:58.637021 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-12T18:03:19.313002 | TIMEOUT | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-12T18:03:31.772371 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T18:06:02.918813 | fpgautil: 'Time taken to load BIN is 293.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-12T18:06:16.747277 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T18:06:21.959076 | barrido | t1-t2=5.222s consultas=22 media=237.4ms max=307.6ms
+2026-11-12T18:06:22.734901 | tramos | barrido(t1-t2)=5.222 lecturaRES1(t3-t4)=0.359 lecturaRES2(t4-t5)=0.403 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=5.987
+2026-11-12T18:06:30.690480 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-12T18:06:33.602825 | barrido | t1-t2=2.912s consultas=63 media=46.2ms max=93.8ms
+2026-11-12T18:06:34.305347 | tramos | barrido(t1-t2)=2.912 lecturaRES1(t3-t4)=0.330 lecturaRES2(t4-t5)=0.370 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=3.614
+2026-11-12T18:06:46.301046 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-12T18:06:49.618459 | barrido | t1-t2=3.317s consultas=12 media=276.5ms max=307.3ms
+2026-11-12T18:06:50.344891 | tramos | barrido(t1-t2)=3.317 lecturaRES1(t3-t4)=0.346 lecturaRES2(t4-t5)=0.379 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=4.044
+2026-11-12T18:06:54.210429 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-12T18:06:57.606082 | barrido | t1-t2=3.395s consultas=12 media=282.9ms max=322.7ms
+2026-11-12T18:06:58.334821 | tramos | barrido(t1-t2)=3.395 lecturaRES1(t3-t4)=0.338 lecturaRES2(t4-t5)=0.390 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=4.125
+2026-11-12T18:07:02.344783 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-12T18:07:05.593844 | barrido | t1-t2=3.248s consultas=11 media=295.3ms max=363.3ms
+2026-11-12T18:07:06.792375 | tramos | barrido(t1-t2)=3.248 lecturaRES1(t3-t4)=0.613 lecturaRES2(t4-t5)=0.583 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=4.447
+2026-11-12T18:07:10.423585 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-12T18:07:13.580134 | barrido | t1-t2=3.157s consultas=10 media=315.7ms max=391.5ms
+2026-11-12T18:07:14.305623 | tramos | barrido(t1-t2)=3.157 lecturaRES1(t3-t4)=0.343 lecturaRES2(t4-t5)=0.381 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=3.882
+2026-11-12T18:07:20.767994 | fpgautil: 'Time taken to load BIN is 294.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-12T18:07:27.091482 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-12T18:07:29.862344 | barrido | t1-t2=2.771s consultas=10 media=277.1ms max=620.5ms
+2026-11-12T18:07:30.625863 | tramos | barrido(t1-t2)=2.771 lecturaRES1(t3-t4)=0.352 lecturaRES2(t4-t5)=0.411 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=3.534
+2026-11-12T18:07:34.772869 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-12T18:07:37.542419 | barrido | t1-t2=2.770s consultas=11 media=251.8ms max=311.5ms
+2026-11-12T18:07:38.296612 | tramos | barrido(t1-t2)=2.770 lecturaRES1(t3-t4)=0.347 lecturaRES2(t4-t5)=0.406 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=3.523
+2026-11-12T18:07:42.764396 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-12T18:07:45.529734 | barrido | t1-t2=2.765s consultas=12 media=230.4ms max=312.3ms
+2026-11-12T18:07:46.264532 | tramos | barrido(t1-t2)=2.765 lecturaRES1(t3-t4)=0.354 lecturaRES2(t4-t5)=0.379 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=3.500
+2026-11-12T18:07:51.662698 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-12T18:07:54.131316 | barrido | t1-t2=2.468s consultas=13 media=189.8ms max=307.7ms
+2026-11-12T18:07:54.854631 | tramos | barrido(t1-t2)=2.468 lecturaRES1(t3-t4)=0.353 lecturaRES2(t4-t5)=0.370 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=3.191
+2026-11-12T18:07:57.449859 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-12T18:07:59.747786 | barrido | t1-t2=2.297s consultas=49 media=46.9ms max=97.6ms
+2026-11-12T18:08:00.462919 | tramos | barrido(t1-t2)=2.297 lecturaRES1(t3-t4)=0.337 lecturaRES2(t4-t5)=0.379 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=3.013
+2026-11-12T18:08:10.301143 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T18:08:11.948095 | barrido | t1-t2=1.647s consultas=5 media=329.4ms max=418.4ms
+2026-11-12T18:08:12.783391 | tramos | barrido(t1-t2)=1.647 lecturaRES1(t3-t4)=0.455 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.482
+2026-11-12T18:08:16.441021 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T18:08:18.001186 | barrido | t1-t2=1.560s consultas=6 media=259.9ms max=307.5ms
+2026-11-12T18:08:18.724211 | tramos | barrido(t1-t2)=1.560 lecturaRES1(t3-t4)=0.342 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.283
+2026-11-12T18:08:20.609869 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T18:08:21.808077 | barrido | t1-t2=1.197s consultas=25 media=47.9ms max=104.5ms
+2026-11-12T18:08:22.544240 | tramos | barrido(t1-t2)=1.197 lecturaRES1(t3-t4)=0.347 lecturaRES2(t4-t5)=0.388 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=1.934
+2026-11-12T18:08:26.370419 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T18:08:27.923104 | barrido | t1-t2=1.553s consultas=5 media=310.6ms max=324.0ms
+2026-11-12T18:08:28.674407 | tramos | barrido(t1-t2)=1.553 lecturaRES1(t3-t4)=0.350 lecturaRES2(t4-t5)=0.400 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.304
+2026-11-12T18:33:49.288989 | fpgautil: 'Time taken to load BIN is 293.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-12T18:59:11.066725 | fpgautil: 'Time taken to load BIN is 292.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-12T18:59:47.866822 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T18:59:49.764169 | barrido | t1-t2=1.897s consultas=6 media=316.1ms max=361.0ms
+2026-11-12T18:59:50.618796 | tramos | barrido(t1-t2)=1.897 lecturaRES1(t3-t4)=0.479 lecturaRES2(t4-t5)=0.373 calculo(t5-t10)=0.002 final(t10-t11)=0.000 total=2.751
+2026-11-12T19:02:07.219048 | fpgautil: 'Time taken to load BIN is 294.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-12T19:02:20.909502 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T19:02:22.750808 | barrido | t1-t2=1.841s consultas=7 media=262.9ms max=309.8ms
+2026-11-12T19:02:23.716667 | tramos | barrido(t1-t2)=1.841 lecturaRES1(t3-t4)=0.381 lecturaRES2(t4-t5)=0.584 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.807
+2026-11-12T19:02:42.724244 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-12T19:02:44.559060 | barrido | t1-t2=1.838s consultas=8 media=229.8ms max=308.3ms
+2026-11-12T19:02:45.429451 | tramos | barrido(t1-t2)=1.838 lecturaRES1(t3-t4)=0.348 lecturaRES2(t4-t5)=0.517 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.705
+2026-11-12T19:03:08.516034 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-12T19:03:11.900146 | barrido | t1-t2=3.386s consultas=12 media=282.2ms max=314.3ms
+2026-11-12T19:03:12.657877 | tramos | barrido(t1-t2)=3.386 lecturaRES1(t3-t4)=0.351 lecturaRES2(t4-t5)=0.402 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=4.141
+2026-11-13T09:15:54.743302 | fpgautil: 'Time taken to load BIN is 292.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-13T09:16:13.375706 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T09:16:14.915460 | barrido | t1-t2=1.542s consultas=7 media=220.3ms max=313.0ms
+2026-11-13T09:16:15.669199 | tramos | barrido(t1-t2)=1.542 lecturaRES1(t3-t4)=0.381 lecturaRES2(t4-t5)=0.372 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.296
+2026-11-13T09:16:37.945853 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T09:16:39.495052 | barrido | t1-t2=1.548s consultas=5 media=309.6ms max=318.8ms
+2026-11-13T09:16:40.217930 | tramos | barrido(t1-t2)=1.548 lecturaRES1(t3-t4)=0.334 lecturaRES2(t4-t5)=0.388 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.272
+2026-11-13T09:16:48.314393 | fpgautil: 'Time taken to load BIN is 292.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-13T09:16:56.166477 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T09:16:57.825551 | barrido | t1-t2=1.662s consultas=6 media=276.9ms max=307.3ms
+2026-11-13T09:16:58.560145 | tramos | barrido(t1-t2)=1.662 lecturaRES1(t3-t4)=0.332 lecturaRES2(t4-t5)=0.401 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.396
+2026-11-13T09:17:48.661510 | fpgautil: 'Time taken to load BIN is 292.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-13T09:17:54.243407 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T09:17:55.827923 | barrido | t1-t2=1.583s consultas=6 media=263.9ms max=514.0ms
+2026-11-13T09:17:56.560460 | tramos | barrido(t1-t2)=1.583 lecturaRES1(t3-t4)=0.360 lecturaRES2(t4-t5)=0.382 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.327
+2026-11-13T09:18:59.626363 | fpgautil: 'Time taken to load BIN is 293.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-13T09:19:07.564390 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T09:19:09.408719 | barrido | t1-t2=1.843s consultas=7 media=263.3ms max=351.5ms
+2026-11-13T09:19:10.143718 | tramos | barrido(t1-t2)=1.843 lecturaRES1(t3-t4)=0.348 lecturaRES2(t4-t5)=0.393 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.587
+2026-11-13T09:19:25.055674 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T09:19:26.917891 | barrido | t1-t2=1.862s consultas=8 media=232.8ms max=326.2ms
+2026-11-13T09:19:28.240313 | tramos | barrido(t1-t2)=1.862 lecturaRES1(t3-t4)=0.800 lecturaRES2(t4-t5)=0.520 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=3.185
+2026-11-13T09:19:53.327543 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T09:19:55.181168 | barrido | t1-t2=1.853s consultas=7 media=264.7ms max=317.1ms
+2026-11-13T09:19:55.914691 | tramos | barrido(t1-t2)=1.853 lecturaRES1(t3-t4)=0.350 lecturaRES2(t4-t5)=0.390 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.594
+2026-11-13T09:20:00.287184 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T09:20:01.939433 | barrido | t1-t2=1.652s consultas=7 media=236.0ms max=307.5ms
+2026-11-13T09:20:02.691288 | tramos | barrido(t1-t2)=1.652 lecturaRES1(t3-t4)=0.349 lecturaRES2(t4-t5)=0.402 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.405
+2026-11-13T09:20:11.960170 | fpgautil: 'Time taken to load BIN is 293.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-13T09:20:18.565555 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T09:20:19.826664 | barrido | t1-t2=1.261s consultas=5 media=252.2ms max=307.2ms
+2026-11-13T09:20:20.540079 | tramos | barrido(t1-t2)=1.261 lecturaRES1(t3-t4)=0.333 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=1.974
+2026-11-13T09:20:37.556446 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T09:20:39.109982 | barrido | t1-t2=1.553s consultas=6 media=258.9ms max=307.7ms
+2026-11-13T09:20:39.820093 | tramos | barrido(t1-t2)=1.553 lecturaRES1(t3-t4)=0.339 lecturaRES2(t4-t5)=0.370 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.263
+2026-11-13T09:20:45.350194 | fpgautil: 'Time taken to load BIN is 294.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-13T09:20:54.456734 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T09:20:56.006270 | barrido | t1-t2=1.549s consultas=7 media=221.3ms max=320.3ms
+2026-11-13T09:20:56.722588 | tramos | barrido(t1-t2)=1.549 lecturaRES1(t3-t4)=0.333 lecturaRES2(t4-t5)=0.390 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.274
+2026-11-13T09:21:41.546598 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T09:21:43.314924 | barrido | t1-t2=1.768s consultas=12 media=147.3ms max=307.4ms
+2026-11-13T09:21:44.020851 | tramos | barrido(t1-t2)=1.768 lecturaRES1(t3-t4)=0.334 lecturaRES2(t4-t5)=0.370 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.473
+2026-11-13T09:23:02.857613 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T09:23:04.722805 | barrido | t1-t2=1.858s consultas=8 media=232.3ms max=322.0ms
+2026-11-13T09:23:05.430564 | tramos | barrido(t1-t2)=1.858 lecturaRES1(t3-t4)=0.335 lecturaRES2(t4-t5)=0.370 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.565
+2026-11-13T09:24:44.243598 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T09:24:45.837708 | barrido | t1-t2=1.594s consultas=6 media=265.7ms max=318.6ms
+2026-11-13T09:24:46.568217 | tramos | barrido(t1-t2)=1.594 lecturaRES1(t3-t4)=0.349 lecturaRES2(t4-t5)=0.379 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.325
+2026-11-13T09:24:55.304907 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T09:24:57.157284 | barrido | t1-t2=1.852s consultas=7 media=264.6ms max=315.9ms
+2026-11-13T09:24:57.869357 | tramos | barrido(t1-t2)=1.852 lecturaRES1(t3-t4)=0.340 lecturaRES2(t4-t5)=0.371 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.564
+2026-11-13T09:25:15.390154 | fpgautil: 'Time taken to load BIN is 295.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-13T09:25:18.348484 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T09:25:19.563113 | barrido | t1-t2=1.214s consultas=25 media=48.5ms max=102.9ms
+2026-11-13T09:25:20.314871 | tramos | barrido(t1-t2)=1.214 lecturaRES1(t3-t4)=0.362 lecturaRES2(t4-t5)=0.389 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=1.965
+2026-11-13T09:28:57.376297 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T09:28:58.916551 | barrido | t1-t2=1.546s consultas=7 media=220.8ms max=317.0ms
+2026-11-13T09:28:59.634180 | tramos | barrido(t1-t2)=1.546 lecturaRES1(t3-t4)=0.338 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.265
+2026-11-13T09:29:25.274167 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T09:29:26.474171 | barrido | t1-t2=1.200s consultas=25 media=48.0ms max=104.3ms
+2026-11-13T09:29:27.198632 | tramos | barrido(t1-t2)=1.200 lecturaRES1(t3-t4)=0.333 lecturaRES2(t4-t5)=0.390 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=1.924
+2026-11-13T09:29:31.584834 | fpgautil: 'Time taken to load BIN is 294.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-13T09:29:43.453019 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T09:29:45.301358 | barrido | t1-t2=1.857s consultas=8 media=232.1ms max=320.9ms
+2026-11-13T09:29:46.030311 | tramos | barrido(t1-t2)=1.857 lecturaRES1(t3-t4)=0.335 lecturaRES2(t4-t5)=0.383 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.577
+2026-11-13T09:30:01.881185 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T09:30:03.742691 | barrido | t1-t2=1.861s consultas=7 media=265.8ms max=324.0ms
+2026-11-13T09:30:04.465440 | tramos | barrido(t1-t2)=1.861 lecturaRES1(t3-t4)=0.343 lecturaRES2(t4-t5)=0.379 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.583
+2026-11-13T09:39:41.063501 | fpgautil: 'Time taken to load BIN is 295.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-13T09:39:54.118165 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x0000000a', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T09:39:56.938658 | barrido | t1-t2=2.815s consultas=10 media=281.5ms max=664.6ms
+2026-11-13T09:39:58.086303 | tramos | barrido(t1-t2)=2.815 lecturaRES1(t3-t4)=0.550 lecturaRES2(t4-t5)=0.603 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=3.969
+2026-11-13T09:40:35.475442 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x0000000a', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T09:40:37.791949 | barrido | t1-t2=2.324s consultas=12 media=193.7ms max=314.4ms
+2026-11-13T09:40:38.552219 | tramos | barrido(t1-t2)=2.324 lecturaRES1(t3-t4)=0.359 lecturaRES2(t4-t5)=0.391 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=3.076
+2026-11-13T09:41:14.575257 | fpgautil: 'Time taken to load BIN is 294.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-13T09:41:17.136727 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x0000000a', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T09:41:19.435138 | barrido | t1-t2=2.298s consultas=49 media=46.9ms max=114.7ms
+2026-11-13T09:41:20.138802 | tramos | barrido(t1-t2)=2.298 lecturaRES1(t3-t4)=0.334 lecturaRES2(t4-t5)=0.369 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=3.002
+2026-11-13T09:41:45.564709 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T09:41:47.227677 | barrido | t1-t2=1.662s consultas=10 media=166.2ms max=307.4ms
+2026-11-13T09:41:47.950325 | tramos | barrido(t1-t2)=1.662 lecturaRES1(t3-t4)=0.341 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.385
+2026-11-13T09:41:58.207207 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000009', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T09:41:59.960865 | barrido | t1-t2=1.753s consultas=37 media=47.4ms max=103.5ms
+2026-11-13T09:42:00.682145 | tramos | barrido(t1-t2)=1.753 lecturaRES1(t3-t4)=0.338 lecturaRES2(t4-t5)=0.385 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.477
+2026-11-13T09:42:03.807993 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000009', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T09:42:05.726854 | barrido | t1-t2=1.918s consultas=7 media=274.0ms max=334.9ms
+2026-11-13T09:42:06.460550 | tramos | barrido(t1-t2)=1.918 lecturaRES1(t3-t4)=0.344 lecturaRES2(t4-t5)=0.389 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.652
+2026-11-13T09:42:14.148804 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000009', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T09:42:16.401077 | barrido | t1-t2=2.263s consultas=9 media=251.4ms max=307.6ms
+2026-11-13T09:42:17.139155 | tramos | barrido(t1-t2)=2.263 lecturaRES1(t3-t4)=0.337 lecturaRES2(t4-t5)=0.390 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.991
+2026-11-13T09:42:23.166050 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000009', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T09:42:25.311098 | barrido | t1-t2=2.154s consultas=8 media=269.2ms max=310.1ms
+2026-11-13T09:42:26.039196 | tramos | barrido(t1-t2)=2.154 lecturaRES1(t3-t4)=0.339 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.874
+2026-11-13T09:42:36.308607 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T09:42:37.494816 | barrido | t1-t2=1.188s consultas=21 media=56.6ms max=114.3ms
+2026-11-13T09:42:38.221255 | tramos | barrido(t1-t2)=1.188 lecturaRES1(t3-t4)=0.335 lecturaRES2(t4-t5)=0.399 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=1.922
+2026-11-13T09:42:42.115676 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T09:42:43.726849 | barrido | t1-t2=1.611s consultas=6 media=268.4ms max=307.6ms
+2026-11-13T09:42:44.487864 | tramos | barrido(t1-t2)=1.611 lecturaRES1(t3-t4)=0.378 lecturaRES2(t4-t5)=0.382 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.371
+2026-11-13T09:42:56.126847 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T09:42:57.573599 | barrido | t1-t2=1.448s consultas=5 media=289.7ms max=307.5ms
+2026-11-13T09:42:58.305122 | tramos | barrido(t1-t2)=1.448 lecturaRES1(t3-t4)=0.351 lecturaRES2(t4-t5)=0.389 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.190
+2026-11-13T09:43:02.477123 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T09:43:03.808683 | barrido | t1-t2=1.345s consultas=5 media=269.0ms max=320.9ms
+2026-11-13T09:43:04.544088 | tramos | barrido(t1-t2)=1.345 lecturaRES1(t3-t4)=0.337 lecturaRES2(t4-t5)=0.390 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.073
+2026-11-13T09:43:06.677247 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T09:43:07.854119 | barrido | t1-t2=1.176s consultas=24 media=49.0ms max=96.0ms
+2026-11-13T09:43:08.582184 | tramos | barrido(t1-t2)=1.176 lecturaRES1(t3-t4)=0.325 lecturaRES2(t4-t5)=0.400 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=1.903
+2026-11-13T09:43:10.677343 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T09:43:11.847549 | barrido | t1-t2=1.170s consultas=24 media=48.7ms max=117.9ms
+2026-11-13T09:43:12.573154 | tramos | barrido(t1-t2)=1.170 lecturaRES1(t3-t4)=0.333 lecturaRES2(t4-t5)=0.391 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=1.895
+2026-11-13T09:43:28.176663 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x0000000a', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T09:43:30.748556 | barrido | t1-t2=2.578s consultas=11 media=234.4ms max=308.7ms
+2026-11-13T09:43:31.471506 | tramos | barrido(t1-t2)=2.578 lecturaRES1(t3-t4)=0.345 lecturaRES2(t4-t5)=0.371 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=3.295
+2026-11-13T09:43:35.456906 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x0000000a', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T09:43:37.808643 | barrido | t1-t2=2.362s consultas=11 media=214.8ms max=307.5ms
+2026-11-13T09:43:38.553653 | tramos | barrido(t1-t2)=2.362 lecturaRES1(t3-t4)=0.351 lecturaRES2(t4-t5)=0.390 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=3.105
+2026-11-13T10:00:53.925197 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T10:00:55.529437 | barrido | t1-t2=1.611s consultas=6 media=268.5ms max=319.4ms
+2026-11-13T10:00:56.261048 | tramos | barrido(t1-t2)=1.611 lecturaRES1(t3-t4)=0.345 lecturaRES2(t4-t5)=0.377 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.335
+2026-11-13T10:01:00.457976 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T10:01:01.737797 | barrido | t1-t2=1.279s consultas=5 media=255.8ms max=307.7ms
+2026-11-13T10:01:02.456369 | tramos | barrido(t1-t2)=1.279 lecturaRES1(t3-t4)=0.353 lecturaRES2(t4-t5)=0.369 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.002
+2026-11-13T10:01:18.158916 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x0000000a', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T10:01:20.723686 | barrido | t1-t2=2.568s consultas=10 media=256.8ms max=308.1ms
+2026-11-13T10:01:21.439411 | tramos | barrido(t1-t2)=2.568 lecturaRES1(t3-t4)=0.355 lecturaRES2(t4-t5)=0.369 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=3.292
+2026-11-13T10:01:26.867639 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x0000000a', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T10:01:29.632661 | barrido | t1-t2=2.769s consultas=10 media=276.9ms max=310.8ms
+2026-11-13T10:01:30.355039 | tramos | barrido(t1-t2)=2.769 lecturaRES1(t3-t4)=0.346 lecturaRES2(t4-t5)=0.371 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=3.487
+2026-11-13T10:07:16.777690 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000007', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T10:07:38.880816 | TIMEOUT | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000007', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T10:08:19.124578 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000004', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T10:08:22.816117 | barrido | t1-t2=3.693s consultas=15 media=246.2ms max=314.2ms
+2026-11-13T10:08:23.534017 | tramos | barrido(t1-t2)=3.693 lecturaRES1(t3-t4)=0.340 lecturaRES2(t4-t5)=0.381 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=4.415
+2026-11-13T10:08:30.176096 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000004', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T10:08:33.736747 | barrido | t1-t2=3.570s consultas=14 media=255.0ms max=321.5ms
+2026-11-13T10:08:34.467136 | tramos | barrido(t1-t2)=3.570 lecturaRES1(t3-t4)=0.352 lecturaRES2(t4-t5)=0.379 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=4.303
+2026-11-13T10:09:51.435823 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000006', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T10:09:56.206497 | barrido | t1-t2=4.770s consultas=25 media=190.8ms max=312.4ms
+2026-11-13T10:09:56.949529 | tramos | barrido(t1-t2)=4.770 lecturaRES1(t3-t4)=0.345 lecturaRES2(t4-t5)=0.399 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=5.515
+2026-11-13T10:10:06.959899 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000006', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T10:10:11.746612 | barrido | t1-t2=4.787s consultas=19 media=251.9ms max=308.7ms
+2026-11-13T10:10:12.482536 | tramos | barrido(t1-t2)=4.787 lecturaRES1(t3-t4)=0.342 lecturaRES2(t4-t5)=0.391 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=5.521
+2026-11-13T20:43:58.174100 | fpgautil: 'Time taken to load BIN is 292.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-13T20:44:06.798198 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T20:44:08.243229 | barrido | t1-t2=1.445s consultas=30 media=48.2ms max=94.0ms
+2026-11-13T20:44:09.003422 | tramos | barrido(t1-t2)=1.445 lecturaRES1(t3-t4)=0.396 lecturaRES2(t4-t5)=0.374 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.216
+2026-11-13T20:45:35.181393 | fpgautil: 'Time taken to load BIN is 294.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-13T20:45:40.402531 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T20:45:42.246935 | barrido | t1-t2=1.853s consultas=4 media=463.1ms max=1101.2ms
+2026-11-13T20:45:42.999867 | tramos | barrido(t1-t2)=1.853 lecturaRES1(t3-t4)=0.361 lecturaRES2(t4-t5)=0.384 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.599
+2026-11-13T20:46:15.335761 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T20:46:17.046997 | barrido | t1-t2=1.710s consultas=6 media=285.1ms max=403.6ms
+2026-11-13T20:46:17.771881 | tramos | barrido(t1-t2)=1.710 lecturaRES1(t3-t4)=0.362 lecturaRES2(t4-t5)=0.372 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.446
+2026-11-13T21:15:42.802721 | fpgautil: 'Time taken to load BIN is 293.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-13T21:15:48.550495 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T21:15:50.389554 | barrido | t1-t2=1.853s consultas=8 media=231.6ms max=317.1ms
+2026-11-13T21:15:51.092220 | tramos | barrido(t1-t2)=1.853 lecturaRES1(t3-t4)=0.330 lecturaRES2(t4-t5)=0.370 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.555
+2026-11-13T21:16:33.687294 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T21:16:35.143680 | barrido | t1-t2=1.456s consultas=30 media=48.5ms max=113.7ms
+2026-11-13T21:16:35.843784 | tramos | barrido(t1-t2)=1.456 lecturaRES1(t3-t4)=0.328 lecturaRES2(t4-t5)=0.369 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.155
+2026-11-13T21:16:46.525796 | fpgautil: 'Time taken to load BIN is 294.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-13T21:16:51.777766 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T21:16:53.070326 | barrido | t1-t2=1.292s consultas=5 media=258.4ms max=371.4ms
+2026-11-13T21:16:53.791979 | tramos | barrido(t1-t2)=1.292 lecturaRES1(t3-t4)=0.330 lecturaRES2(t4-t5)=0.390 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.013
+2026-11-13T21:17:04.534080 | fpgautil: 'Time taken to load BIN is 294.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-13T21:17:12.148753 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-13T21:17:13.960888 | barrido | t1-t2=1.811s consultas=8 media=226.4ms max=307.9ms
+2026-11-13T21:17:15.383735 | tramos | barrido(t1-t2)=1.811 lecturaRES1(t3-t4)=0.563 lecturaRES2(t4-t5)=0.861 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=3.238
+2026-11-14T20:08:53.666672 | fpgautil: 'Time taken to load BIN is 294.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-14T20:09:00.439525 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-14T20:09:02.184129 | barrido | t1-t2=1.747s consultas=6 media=291.1ms max=313.0ms
+2026-11-14T20:09:03.153213 | tramos | barrido(t1-t2)=1.747 lecturaRES1(t3-t4)=0.576 lecturaRES2(t4-t5)=0.393 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.717
+2026-11-14T20:09:25.210718 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-14T20:09:26.750434 | barrido | t1-t2=1.549s consultas=7 media=221.3ms max=320.2ms
+2026-11-14T20:09:27.474740 | tramos | barrido(t1-t2)=1.549 lecturaRES1(t3-t4)=0.333 lecturaRES2(t4-t5)=0.379 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.263
+2026-11-14T20:09:42.928061 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-14T20:09:44.678582 | barrido | t1-t2=1.750s consultas=7 media=250.0ms max=307.4ms
+2026-11-14T20:09:45.416439 | tramos | barrido(t1-t2)=1.750 lecturaRES1(t3-t4)=0.342 lecturaRES2(t4-t5)=0.400 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.494
+2026-11-14T20:09:51.784679 | fpgautil: 'Time taken to load BIN is 293.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-14T20:10:02.204990 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-14T20:10:03.927673 | barrido | t1-t2=1.722s consultas=13 media=132.4ms max=307.5ms
+2026-11-14T20:10:04.659723 | tramos | barrido(t1-t2)=1.722 lecturaRES1(t3-t4)=0.351 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.454
+2026-11-14T20:10:12.514764 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-14T20:10:14.056701 | barrido | t1-t2=1.549s consultas=7 media=221.3ms max=307.4ms
+2026-11-14T20:10:14.778808 | tramos | barrido(t1-t2)=1.549 lecturaRES1(t3-t4)=0.332 lecturaRES2(t4-t5)=0.381 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.263
+2026-11-14T20:10:32.890703 | fpgautil: 'Time taken to load BIN is 293.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-14T20:10:44.764549 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-14T20:10:46.315132 | barrido | t1-t2=1.546s consultas=5 media=309.2ms max=317.0ms
+2026-11-14T20:10:47.041553 | tramos | barrido(t1-t2)=1.546 lecturaRES1(t3-t4)=0.336 lecturaRES2(t4-t5)=0.389 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.273
+2026-11-14T20:10:53.884396 | fpgautil: 'Time taken to load BIN is 295.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-14T20:11:04.938226 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-14T20:11:06.898004 | barrido | t1-t2=1.959s consultas=7 media=279.8ms max=359.1ms
+2026-11-14T20:11:07.608848 | tramos | barrido(t1-t2)=1.959 lecturaRES1(t3-t4)=0.333 lecturaRES2(t4-t5)=0.390 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.684
+2026-11-14T20:11:17.017227 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-14T20:11:18.673098 | barrido | t1-t2=1.655s consultas=6 media=275.9ms max=324.1ms
+2026-11-14T20:11:19.380425 | tramos | barrido(t1-t2)=1.655 lecturaRES1(t3-t4)=0.336 lecturaRES2(t4-t5)=0.370 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.364
+2026-11-14T20:11:26.216074 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-14T20:11:28.092900 | barrido | t1-t2=1.876s consultas=8 media=234.6ms max=320.0ms
+2026-11-14T20:11:28.812794 | tramos | barrido(t1-t2)=1.876 lecturaRES1(t3-t4)=0.326 lecturaRES2(t4-t5)=0.392 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.596
+2026-11-14T20:23:21.650730 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-14T20:23:23.511825 | barrido | t1-t2=1.860s consultas=7 media=265.8ms max=324.5ms
+2026-11-14T20:23:24.200120 | tramos | barrido(t1-t2)=1.860 lecturaRES1(t3-t4)=0.321 lecturaRES2(t4-t5)=0.370 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.553
+2026-11-14T20:23:33.937180 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-14T20:23:35.798981 | barrido | t1-t2=1.861s consultas=7 media=265.8ms max=335.0ms
+2026-11-14T20:23:36.494554 | tramos | barrido(t1-t2)=1.861 lecturaRES1(t3-t4)=0.322 lecturaRES2(t4-t5)=0.372 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.556
+2026-11-14T20:24:14.734304 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-14T20:24:17.883093 | barrido | t1-t2=3.148s consultas=13 media=242.2ms max=349.4ms
+2026-11-14T20:24:18.607887 | tramos | barrido(t1-t2)=3.148 lecturaRES1(t3-t4)=0.355 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=3.885
+2026-11-14T20:32:20.556913 | fpgautil: 'Time taken to load BIN is 295.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-14T20:32:28.849591 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-14T20:32:30.413009 | barrido | t1-t2=1.571s consultas=6 media=261.9ms max=307.4ms
+2026-11-14T20:32:31.142582 | tramos | barrido(t1-t2)=1.571 lecturaRES1(t3-t4)=0.342 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.296
+2026-11-14T20:32:40.115205 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-14T20:32:41.968760 | barrido | t1-t2=1.854s consultas=9 media=206.0ms max=308.4ms
+2026-11-14T20:32:58.541661 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-14T20:32:59.785404 | barrido | t1-t2=1.243s consultas=4 media=310.7ms max=321.2ms
+2026-11-14T20:33:01.057609 | tramos | barrido(t1-t2)=1.243 lecturaRES1(t3-t4)=0.654 lecturaRES2(t4-t5)=0.617 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.516
+2026-11-14T20:33:06.220580 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-14T20:33:07.465173 | barrido | t1-t2=1.244s consultas=5 media=248.8ms max=308.3ms
+2026-11-14T20:33:08.175855 | tramos | barrido(t1-t2)=1.244 lecturaRES1(t3-t4)=0.342 lecturaRES2(t4-t5)=0.367 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=1.954
+2026-11-14T20:33:23.729022 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-14T20:33:24.556431 | barrido | t1-t2=0.836s consultas=4 media=208.9ms max=323.5ms
+2026-11-14T20:33:25.305160 | tramos | barrido(t1-t2)=0.836 lecturaRES1(t3-t4)=0.348 lecturaRES2(t4-t5)=0.400 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=1.586
+2026-11-14T20:33:36.018239 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-14T20:33:37.261898 | barrido | t1-t2=1.243s consultas=6 media=207.1ms max=321.1ms
+2026-11-14T20:33:37.961645 | tramos | barrido(t1-t2)=1.243 lecturaRES1(t3-t4)=0.331 lecturaRES2(t4-t5)=0.369 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=1.943
+2026-11-14T20:33:48.338389 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-14T20:33:49.856973 | barrido | t1-t2=1.518s consultas=7 media=216.8ms max=339.9ms
+2026-11-14T20:33:50.542093 | tramos | barrido(t1-t2)=1.518 lecturaRES1(t3-t4)=0.315 lecturaRES2(t4-t5)=0.369 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.203
+2026-11-14T20:34:00.290529 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-14T20:34:02.142716 | barrido | t1-t2=1.853s consultas=8 media=231.6ms max=307.7ms
+2026-11-14T20:34:02.852076 | tramos | barrido(t1-t2)=1.853 lecturaRES1(t3-t4)=0.338 lecturaRES2(t4-t5)=0.381 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.573
+2026-11-14T20:34:17.185278 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-14T20:34:18.732274 | barrido | t1-t2=1.546s consultas=7 media=220.8ms max=317.0ms
+2026-11-14T20:34:19.440477 | tramos | barrido(t1-t2)=1.546 lecturaRES1(t3-t4)=0.317 lecturaRES2(t4-t5)=0.390 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.255
+2026-11-14T20:34:42.886995 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-14T20:34:44.520463 | barrido | t1-t2=1.647s consultas=7 media=235.4ms max=307.3ms
+2026-11-14T20:34:45.217211 | tramos | barrido(t1-t2)=1.647 lecturaRES1(t3-t4)=0.312 lecturaRES2(t4-t5)=0.379 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.341
+2026-11-14T20:35:16.163754 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-14T20:35:17.403981 | barrido | t1-t2=1.240s consultas=5 media=247.9ms max=307.3ms
+2026-11-14T20:35:18.124167 | tramos | barrido(t1-t2)=1.240 lecturaRES1(t3-t4)=0.340 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=1.961
+2026-11-14T20:35:24.150819 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-14T20:35:25.390637 | barrido | t1-t2=1.239s consultas=5 media=247.8ms max=307.3ms
+2026-11-14T20:35:26.082807 | tramos | barrido(t1-t2)=1.239 lecturaRES1(t3-t4)=0.324 lecturaRES2(t4-t5)=0.370 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=1.934

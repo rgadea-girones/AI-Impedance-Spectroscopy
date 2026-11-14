@@ -661,6 +661,8 @@ class BACK_END(object):
                         btn.setChecked(True)
                 elif self.pw.mirror[i]['qt'] == 'QCheckBox':
                     widget.setChecked(val)
+                elif self.pw.mirror[i]['qt'] == 'QComboBox':
+                    widget.setCurrentIndex(int(val))
 
         for i in self.pw.paths.keys():
             aux = self.pw.paths[i]
@@ -776,6 +778,8 @@ class BACK_END(object):
                         btn.setChecked(True)
                 elif self.pw.mirror[i]['qt'] == 'QCheckBox':
                     widget.setChecked(val)
+                elif self.pw.mirror[i]['qt'] == 'QComboBox':
+                    widget.setCurrentIndex(int(val))
 
     def save_measure_to_DB(self):
         file_name = self.sd.def_cfg['io_h5file_name']
