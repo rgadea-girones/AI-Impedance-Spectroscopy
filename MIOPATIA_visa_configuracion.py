@@ -262,7 +262,7 @@ class ConfiguracionMixin(object):
 
                 # muestras=10
                 self.frecuencias=self.frecuencias[0:muestras]
-                muestras_ampliadas=muestras+1
+                muestras_ampliadas=muestras
                 # configuraciones  varias
                 self.tx_txt('SOUR1:VOLT ' +str(self.sd.def_cfg['vosc']['value']))
                 self.tx_txt('SOUR1:VOLT:OFFS 0.00') # esto lo utilizo para cambiar el offset de canal b
@@ -432,7 +432,7 @@ class ConfiguracionMixin(object):
                 self._configurar_shunt()
 
                 self.frecuencias=self.frecuencias[0:muestras]
-                muestras_ampliadas=muestras+1
+                muestras_ampliadas=muestras
                 # configuraciones  varias
                 self.tx_txt('SOUR1:VOLT ' +str(self.sd.def_cfg['vosc']['value']))
                 self.tx_txt('SOUR1:VOLT:OFFS 0.00') # esto lo utilizo para cambiar el offset de canal b

@@ -100,7 +100,7 @@ class VISA(ConfiguracionMixin, CalibracionMixin):
             self._socket.connect((host, port))
             modelo = int(self.sd.def_cfg.get('modelo', {}).get('value', 0))
             if modelo == 1:
-                bitstream = "/root/nuevas_imagenes_fpga/ciaico_4p_version6.bin"
+                bitstream = "/root/nuevas_imagenes_fpga/ciaico_4p_version6r.bin"
                 self.dv.append_plus("Cargando bitstream 4 Puntas (4P)...")
             else:
                 bitstream = "/root/nuevas_imagenes_fpga/ciaico_2p_version5.bin"

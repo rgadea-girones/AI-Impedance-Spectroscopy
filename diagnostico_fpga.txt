@@ -2186,3 +2186,429 @@
 2026-11-14T20:35:24.150819 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
 2026-11-14T20:35:25.390637 | barrido | t1-t2=1.239s consultas=5 media=247.8ms max=307.3ms
 2026-11-14T20:35:26.082807 | tramos | barrido(t1-t2)=1.239 lecturaRES1(t3-t4)=0.324 lecturaRES2(t4-t5)=0.370 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=1.934
+2026-11-14T20:40:21.889270 | fpgautil: 'Time taken to load BIN is 292.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-14T20:40:27.046697 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-14T20:40:28.579392 | barrido | t1-t2=1.532s consultas=7 media=218.9ms max=307.7ms
+2026-11-14T20:40:29.296206 | tramos | barrido(t1-t2)=1.532 lecturaRES1(t3-t4)=0.347 lecturaRES2(t4-t5)=0.373 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.254
+2026-11-14T20:40:41.779448 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-14T20:40:45.167933 | barrido | t1-t2=3.389s consultas=16 media=211.8ms max=317.0ms
+2026-11-14T20:40:45.860205 | tramos | barrido(t1-t2)=3.389 lecturaRES1(t3-t4)=0.321 lecturaRES2(t4-t5)=0.370 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=4.082
+2026-11-14T20:41:16.884123 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-14T20:41:19.935485 | barrido | t1-t2=3.051s consultas=12 media=254.2ms max=538.8ms
+2026-11-14T20:41:20.754855 | tramos | barrido(t1-t2)=3.051 lecturaRES1(t3-t4)=0.342 lecturaRES2(t4-t5)=0.476 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=3.870
+2026-11-14T20:41:30.829640 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-14T20:41:32.475644 | barrido | t1-t2=1.646s consultas=8 media=205.8ms max=307.5ms
+2026-11-14T20:41:33.198105 | tramos | barrido(t1-t2)=1.646 lecturaRES1(t3-t4)=0.350 lecturaRES2(t4-t5)=0.370 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.368
+2026-11-15T13:33:47.452770 | fpgautil: 'Time taken to load BIN is 294.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-15T13:33:53.128548 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '0', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:33:54.709257 | barrido | t1-t2=1.582s consultas=7 media=226.0ms max=352.8ms
+2026-11-15T13:33:55.476623 | tramos | barrido(t1-t2)=1.582 lecturaRES1(t3-t4)=0.390 lecturaRES2(t4-t5)=0.373 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.348
+2026-11-15T13:34:09.441709 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:34:11.297705 | barrido | t1-t2=1.857s consultas=9 media=206.4ms max=321.3ms
+2026-11-15T13:34:12.024441 | tramos | barrido(t1-t2)=1.857 lecturaRES1(t3-t4)=0.325 lecturaRES2(t4-t5)=0.399 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.583
+2026-11-15T13:34:28.095929 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-15T13:34:31.266026 | barrido | t1-t2=3.171s consultas=14 media=226.5ms max=508.2ms
+2026-11-15T13:34:31.977454 | tramos | barrido(t1-t2)=3.171 lecturaRES1(t3-t4)=0.336 lecturaRES2(t4-t5)=0.382 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=3.891
+2026-11-15T13:34:45.691251 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-15T13:34:49.079419 | barrido | t1-t2=3.394s consultas=14 media=242.4ms max=321.1ms
+2026-11-15T13:34:49.771989 | tramos | barrido(t1-t2)=3.394 lecturaRES1(t3-t4)=0.328 lecturaRES2(t4-t5)=0.370 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=4.093
+2026-11-15T13:34:58.700082 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-15T13:35:01.981180 | barrido | t1-t2=3.288s consultas=12 media=274.0ms max=347.3ms
+2026-11-15T13:35:02.715452 | tramos | barrido(t1-t2)=3.288 lecturaRES1(t3-t4)=0.355 lecturaRES2(t4-t5)=0.370 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=4.015
+2026-11-15T13:35:13.029607 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:35:14.578590 | barrido | t1-t2=1.553s consultas=7 media=221.8ms max=323.7ms
+2026-11-15T13:35:15.289387 | tramos | barrido(t1-t2)=1.553 lecturaRES1(t3-t4)=0.331 lecturaRES2(t4-t5)=0.379 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.264
+2026-11-15T13:35:17.930499 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:35:19.409223 | barrido | t1-t2=1.478s consultas=31 media=47.7ms max=103.5ms
+2026-11-15T13:35:20.103815 | tramos | barrido(t1-t2)=1.478 lecturaRES1(t3-t4)=0.320 lecturaRES2(t4-t5)=0.373 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.173
+2026-11-15T13:35:24.699918 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:35:26.405511 | barrido | t1-t2=1.710s consultas=6 media=285.0ms max=326.4ms
+2026-11-15T13:35:27.109906 | tramos | barrido(t1-t2)=1.710 lecturaRES1(t3-t4)=0.322 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.413
+2026-11-15T13:35:29.600136 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:35:31.089102 | barrido | t1-t2=1.489s consultas=25 media=59.5ms max=144.7ms
+2026-11-15T13:35:31.865343 | tramos | barrido(t1-t2)=1.489 lecturaRES1(t3-t4)=0.340 lecturaRES2(t4-t5)=0.435 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.265
+2026-11-15T13:35:37.929075 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:35:39.773001 | barrido | t1-t2=1.843s consultas=7 media=263.4ms max=307.4ms
+2026-11-15T13:35:40.489404 | tramos | barrido(t1-t2)=1.843 lecturaRES1(t3-t4)=0.361 lecturaRES2(t4-t5)=0.368 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.574
+2026-11-15T13:35:42.588367 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:35:44.380424 | barrido | t1-t2=1.792s consultas=6 media=298.6ms max=350.7ms
+2026-11-15T13:35:45.083464 | tramos | barrido(t1-t2)=1.792 lecturaRES1(t3-t4)=0.331 lecturaRES2(t4-t5)=0.371 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.495
+2026-11-15T13:36:48.779749 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:36:50.524396 | barrido | t1-t2=1.751s consultas=7 media=250.1ms max=307.3ms
+2026-11-15T13:36:51.228155 | tramos | barrido(t1-t2)=1.751 lecturaRES1(t3-t4)=0.330 lecturaRES2(t4-t5)=0.369 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.452
+2026-11-15T13:36:53.766701 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:36:55.245196 | barrido | t1-t2=1.478s consultas=31 media=47.7ms max=94.9ms
+2026-11-15T13:36:55.971638 | tramos | barrido(t1-t2)=1.478 lecturaRES1(t3-t4)=0.344 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.205
+2026-11-15T13:36:58.228381 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:36:59.951844 | barrido | t1-t2=1.723s consultas=9 media=191.5ms max=307.3ms
+2026-11-15T13:37:00.681210 | tramos | barrido(t1-t2)=1.723 lecturaRES1(t3-t4)=0.348 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.453
+2026-11-15T13:37:03.926024 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:37:05.783502 | barrido | t1-t2=1.862s consultas=7 media=265.9ms max=338.7ms
+2026-11-15T13:37:06.522340 | tramos | barrido(t1-t2)=1.862 lecturaRES1(t3-t4)=0.350 lecturaRES2(t4-t5)=0.381 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.595
+2026-11-15T13:37:30.867094 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:37:32.515006 | barrido | t1-t2=1.648s consultas=7 media=235.4ms max=307.3ms
+2026-11-15T13:37:33.241705 | tramos | barrido(t1-t2)=1.648 lecturaRES1(t3-t4)=0.345 lecturaRES2(t4-t5)=0.379 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.374
+2026-11-15T13:37:35.906429 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:37:37.388592 | barrido | t1-t2=1.481s consultas=31 media=47.8ms max=94.8ms
+2026-11-15T13:37:38.120619 | tramos | barrido(t1-t2)=1.481 lecturaRES1(t3-t4)=0.341 lecturaRES2(t4-t5)=0.390 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.213
+2026-11-15T13:37:42.636134 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:37:44.408094 | barrido | t1-t2=1.770s consultas=7 media=252.9ms max=322.8ms
+2026-11-15T13:37:45.109857 | tramos | barrido(t1-t2)=1.770 lecturaRES1(t3-t4)=0.341 lecturaRES2(t4-t5)=0.370 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.483
+2026-11-15T13:37:47.075579 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:37:48.544762 | barrido | t1-t2=1.468s consultas=31 media=47.4ms max=99.5ms
+2026-11-15T13:37:49.270994 | tramos | barrido(t1-t2)=1.468 lecturaRES1(t3-t4)=0.361 lecturaRES2(t4-t5)=0.363 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.194
+2026-11-15T13:38:09.369067 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:38:11.214751 | barrido | t1-t2=1.853s consultas=9 media=205.8ms max=316.4ms
+2026-11-15T13:38:11.941745 | tramos | barrido(t1-t2)=1.853 lecturaRES1(t3-t4)=0.336 lecturaRES2(t4-t5)=0.382 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.573
+2026-11-15T13:38:18.276981 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:38:20.116951 | barrido | t1-t2=1.854s consultas=8 media=231.7ms max=307.4ms
+2026-11-15T13:38:20.841677 | tramos | barrido(t1-t2)=1.854 lecturaRES1(t3-t4)=0.329 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.565
+2026-11-15T13:39:52.793278 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:39:54.742650 | barrido | t1-t2=1.954s consultas=7 media=279.2ms max=343.9ms
+2026-11-15T13:39:55.441275 | tramos | barrido(t1-t2)=1.954 lecturaRES1(t3-t4)=0.317 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.653
+2026-11-15T13:39:58.012992 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:39:59.478170 | barrido | t1-t2=1.466s consultas=31 media=47.3ms max=93.5ms
+2026-11-15T13:40:00.197857 | tramos | barrido(t1-t2)=1.466 lecturaRES1(t3-t4)=0.338 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.185
+2026-11-15T13:40:02.725227 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:40:04.403841 | barrido | t1-t2=1.678s consultas=6 media=279.7ms max=334.7ms
+2026-11-15T13:40:05.108011 | tramos | barrido(t1-t2)=1.678 lecturaRES1(t3-t4)=0.321 lecturaRES2(t4-t5)=0.381 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.382
+2026-11-15T13:40:07.021772 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:40:08.507629 | barrido | t1-t2=1.485s consultas=31 media=47.9ms max=102.2ms
+2026-11-15T13:40:09.226746 | tramos | barrido(t1-t2)=1.485 lecturaRES1(t3-t4)=0.338 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.205
+2026-11-15T13:40:11.332563 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:40:12.785460 | barrido | t1-t2=1.452s consultas=30 media=48.4ms max=96.6ms
+2026-11-15T13:40:13.476470 | tramos | barrido(t1-t2)=1.452 lecturaRES1(t3-t4)=0.320 lecturaRES2(t4-t5)=0.370 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.143
+2026-11-15T13:40:15.582189 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:40:17.065182 | barrido | t1-t2=1.482s consultas=31 media=47.8ms max=101.9ms
+2026-11-15T13:40:17.756721 | tramos | barrido(t1-t2)=1.482 lecturaRES1(t3-t4)=0.320 lecturaRES2(t4-t5)=0.370 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.174
+2026-11-15T13:40:20.121498 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:40:22.089422 | barrido | t1-t2=1.967s consultas=12 media=163.9ms max=312.7ms
+2026-11-15T13:40:22.826401 | tramos | barrido(t1-t2)=1.967 lecturaRES1(t3-t4)=0.346 lecturaRES2(t4-t5)=0.390 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.704
+2026-11-15T13:40:26.372728 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:40:28.232141 | barrido | t1-t2=1.859s consultas=9 media=206.6ms max=307.3ms
+2026-11-15T13:40:29.473900 | tramos | barrido(t1-t2)=1.859 lecturaRES1(t3-t4)=0.592 lecturaRES2(t4-t5)=0.650 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=3.103
+2026-11-15T13:40:33.141265 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:40:34.683380 | barrido | t1-t2=1.542s consultas=8 media=192.8ms max=313.6ms
+2026-11-15T13:40:35.389280 | tramos | barrido(t1-t2)=1.542 lecturaRES1(t3-t4)=0.331 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.255
+2026-11-15T13:42:55.057448 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:42:56.606335 | barrido | t1-t2=1.551s consultas=7 media=221.6ms max=322.5ms
+2026-11-15T13:42:57.321467 | tramos | barrido(t1-t2)=1.551 lecturaRES1(t3-t4)=0.333 lecturaRES2(t4-t5)=0.379 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.265
+2026-11-15T13:42:59.777642 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:43:01.246489 | barrido | t1-t2=1.468s consultas=31 media=47.4ms max=102.2ms
+2026-11-15T13:43:01.943009 | tramos | barrido(t1-t2)=1.468 lecturaRES1(t3-t4)=0.324 lecturaRES2(t4-t5)=0.371 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.165
+2026-11-15T13:43:04.429494 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:43:06.133165 | barrido | t1-t2=1.703s consultas=8 media=212.8ms max=307.5ms
+2026-11-15T13:43:06.853836 | tramos | barrido(t1-t2)=1.703 lecturaRES1(t3-t4)=0.328 lecturaRES2(t4-t5)=0.390 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.423
+2026-11-15T13:43:50.707218 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:43:52.398362 | barrido | t1-t2=1.691s consultas=7 media=241.6ms max=307.4ms
+2026-11-15T13:43:53.121294 | tramos | barrido(t1-t2)=1.691 lecturaRES1(t3-t4)=0.362 lecturaRES2(t4-t5)=0.360 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.415
+2026-11-15T13:43:55.176609 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:43:56.655057 | barrido | t1-t2=1.478s consultas=31 media=47.7ms max=107.5ms
+2026-11-15T13:43:57.361299 | tramos | barrido(t1-t2)=1.478 lecturaRES1(t3-t4)=0.325 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.184
+2026-11-15T13:43:59.297361 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:44:00.741681 | barrido | t1-t2=1.444s consultas=30 media=48.1ms max=105.3ms
+2026-11-15T13:44:01.442712 | tramos | barrido(t1-t2)=1.444 lecturaRES1(t3-t4)=0.319 lecturaRES2(t4-t5)=0.381 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.145
+2026-11-15T13:44:03.096778 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:44:04.571808 | barrido | t1-t2=1.475s consultas=31 media=47.6ms max=105.8ms
+2026-11-15T13:44:05.291028 | tramos | barrido(t1-t2)=1.475 lecturaRES1(t3-t4)=0.339 lecturaRES2(t4-t5)=0.379 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.194
+2026-11-15T13:44:07.055725 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:44:08.523847 | barrido | t1-t2=1.468s consultas=31 media=47.3ms max=100.9ms
+2026-11-15T13:44:09.231754 | tramos | barrido(t1-t2)=1.468 lecturaRES1(t3-t4)=0.336 lecturaRES2(t4-t5)=0.371 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.176
+2026-11-15T13:44:11.217933 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:44:12.691697 | barrido | t1-t2=1.474s consultas=31 media=47.6ms max=101.3ms
+2026-11-15T13:44:13.390532 | tramos | barrido(t1-t2)=1.474 lecturaRES1(t3-t4)=0.328 lecturaRES2(t4-t5)=0.370 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.173
+2026-11-15T13:44:15.066650 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:44:16.544321 | barrido | t1-t2=1.477s consultas=31 media=47.7ms max=104.3ms
+2026-11-15T13:44:17.271858 | tramos | barrido(t1-t2)=1.477 lecturaRES1(t3-t4)=0.346 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.205
+2026-11-15T13:44:18.977365 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:44:20.434169 | barrido | t1-t2=1.456s consultas=31 media=47.0ms max=92.0ms
+2026-11-15T13:44:21.160734 | tramos | barrido(t1-t2)=1.456 lecturaRES1(t3-t4)=0.335 lecturaRES2(t4-t5)=0.390 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.182
+2026-11-15T13:44:22.888355 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:44:24.372368 | barrido | t1-t2=1.484s consultas=31 media=47.9ms max=113.7ms
+2026-11-15T13:44:25.092451 | tramos | barrido(t1-t2)=1.484 lecturaRES1(t3-t4)=0.348 lecturaRES2(t4-t5)=0.371 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.203
+2026-11-15T13:44:53.125895 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-15T13:44:56.387953 | barrido | t1-t2=3.271s consultas=14 media=233.6ms max=307.4ms
+2026-11-15T13:44:57.120792 | tramos | barrido(t1-t2)=3.271 lecturaRES1(t3-t4)=0.342 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=3.994
+2026-11-15T13:45:00.994753 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-15T13:45:04.394324 | barrido | t1-t2=3.402s consultas=13 media=261.7ms max=337.1ms
+2026-11-15T13:45:05.102266 | tramos | barrido(t1-t2)=3.402 lecturaRES1(t3-t4)=0.333 lecturaRES2(t4-t5)=0.378 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=4.114
+2026-11-15T13:45:07.285454 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-15T13:45:10.142296 | barrido | t1-t2=2.857s consultas=61 media=46.8ms max=104.9ms
+2026-11-15T13:45:10.868766 | tramos | barrido(t1-t2)=2.857 lecturaRES1(t3-t4)=0.345 lecturaRES2(t4-t5)=0.381 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=3.584
+2026-11-15T13:45:16.385302 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-15T13:45:19.749360 | barrido | t1-t2=3.378s consultas=13 media=259.8ms max=308.0ms
+2026-11-15T13:45:20.467658 | tramos | barrido(t1-t2)=3.378 lecturaRES1(t3-t4)=0.343 lecturaRES2(t4-t5)=0.370 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=4.093
+2026-11-15T13:45:22.493218 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-15T13:45:25.807186 | barrido | t1-t2=3.313s consultas=14 media=236.6ms max=346.4ms
+2026-11-15T13:45:26.533817 | tramos | barrido(t1-t2)=3.313 lecturaRES1(t3-t4)=0.349 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=4.044
+2026-11-15T13:45:31.114977 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-15T13:45:34.392927 | barrido | t1-t2=3.278s consultas=13 media=252.2ms max=320.5ms
+2026-11-15T13:45:35.116705 | tramos | barrido(t1-t2)=3.278 lecturaRES1(t3-t4)=0.346 lecturaRES2(t4-t5)=0.377 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=4.002
+2026-11-15T13:45:37.321260 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-15T13:45:40.178835 | barrido | t1-t2=2.859s consultas=61 media=46.9ms max=117.1ms
+2026-11-15T13:45:40.886571 | tramos | barrido(t1-t2)=2.859 lecturaRES1(t3-t4)=0.344 lecturaRES2(t4-t5)=0.371 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=3.576
+2026-11-15T13:45:47.798933 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-15T13:45:51.392187 | barrido | t1-t2=3.604s consultas=14 media=257.4ms max=531.4ms
+2026-11-15T13:45:52.118937 | tramos | barrido(t1-t2)=3.604 lecturaRES1(t3-t4)=0.352 lecturaRES2(t4-t5)=0.369 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=4.327
+2026-11-15T13:48:00.410608 | fpgautil: 'Time taken to load BIN is 435.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-15T13:48:09.653732 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-15T13:48:12.693057 | barrido | t1-t2=3.051s consultas=13 media=234.7ms max=328.2ms
+2026-11-15T13:48:14.635553 | tramos | barrido(t1-t2)=3.051 lecturaRES1(t3-t4)=1.550 lecturaRES2(t4-t5)=0.383 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=4.986
+2026-11-15T13:48:21.609801 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-15T13:48:24.684935 | barrido | t1-t2=3.076s consultas=13 media=236.6ms max=353.1ms
+2026-11-15T13:48:25.408048 | tramos | barrido(t1-t2)=3.076 lecturaRES1(t3-t4)=0.342 lecturaRES2(t4-t5)=0.379 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=3.799
+2026-11-15T13:48:38.804012 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:48:40.611172 | barrido | t1-t2=1.820s consultas=6 media=303.3ms max=318.7ms
+2026-11-15T13:48:41.353259 | tramos | barrido(t1-t2)=1.820 lecturaRES1(t3-t4)=0.331 lecturaRES2(t4-t5)=0.400 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.553
+2026-11-15T13:48:47.036575 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:48:48.748601 | barrido | t1-t2=1.711s consultas=7 media=244.4ms max=379.8ms
+2026-11-15T13:48:49.701997 | tramos | barrido(t1-t2)=1.711 lecturaRES1(t3-t4)=0.577 lecturaRES2(t4-t5)=0.390 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.679
+2026-11-15T13:48:51.885578 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:48:53.331395 | barrido | t1-t2=1.445s consultas=26 media=55.6ms max=93.1ms
+2026-11-15T13:48:54.153216 | tramos | barrido(t1-t2)=1.445 lecturaRES1(t3-t4)=0.334 lecturaRES2(t4-t5)=0.487 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.268
+2026-11-15T13:49:03.901949 | fpgautil: 'Time taken to load BIN is 292.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-15T13:49:09.113412 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:49:10.621824 | barrido | t1-t2=1.507s consultas=7 media=215.3ms max=307.3ms
+2026-11-15T13:49:11.334085 | tramos | barrido(t1-t2)=1.507 lecturaRES1(t3-t4)=0.333 lecturaRES2(t4-t5)=0.390 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.232
+2026-11-15T13:49:16.991115 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:49:18.434107 | barrido | t1-t2=1.451s consultas=5 media=290.1ms max=307.5ms
+2026-11-15T13:49:19.150516 | tramos | barrido(t1-t2)=1.451 lecturaRES1(t3-t4)=0.331 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.163
+2026-11-15T13:49:23.650466 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:49:24.882896 | barrido | t1-t2=1.242s consultas=7 media=177.5ms max=320.5ms
+2026-11-15T13:49:25.604034 | tramos | barrido(t1-t2)=1.242 lecturaRES1(t3-t4)=0.329 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=1.953
+2026-11-15T13:49:28.419670 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:49:30.729589 | barrido | t1-t2=2.309s consultas=10 media=230.9ms max=1168.7ms
+2026-11-15T13:49:31.458113 | tramos | barrido(t1-t2)=2.309 lecturaRES1(t3-t4)=0.333 lecturaRES2(t4-t5)=0.396 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=3.039
+2026-11-15T13:49:34.369271 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:49:35.791297 | barrido | t1-t2=1.421s consultas=10 media=142.1ms max=307.3ms
+2026-11-15T13:49:36.503208 | tramos | barrido(t1-t2)=1.421 lecturaRES1(t3-t4)=0.331 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.133
+2026-11-15T13:49:39.627969 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:49:40.810870 | barrido | t1-t2=1.182s consultas=6 media=197.0ms max=316.4ms
+2026-11-15T13:49:41.552744 | tramos | barrido(t1-t2)=1.182 lecturaRES1(t3-t4)=0.340 lecturaRES2(t4-t5)=0.401 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=1.924
+2026-11-15T13:49:48.919359 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:49:50.385628 | barrido | t1-t2=1.470s consultas=5 media=294.1ms max=307.5ms
+2026-11-15T13:49:51.123483 | tramos | barrido(t1-t2)=1.470 lecturaRES1(t3-t4)=0.341 lecturaRES2(t4-t5)=0.391 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.204
+2026-11-15T13:49:54.906859 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:49:56.531522 | barrido | t1-t2=1.625s consultas=5 media=325.1ms max=396.5ms
+2026-11-15T13:49:57.280477 | tramos | barrido(t1-t2)=1.625 lecturaRES1(t3-t4)=0.357 lecturaRES2(t4-t5)=0.391 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.374
+2026-11-15T13:49:59.337277 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:50:00.539383 | barrido | t1-t2=1.202s consultas=25 media=48.1ms max=104.8ms
+2026-11-15T13:50:02.352956 | tramos | barrido(t1-t2)=1.202 lecturaRES1(t3-t4)=0.340 lecturaRES2(t4-t5)=1.472 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=3.015
+2026-11-15T13:50:05.736532 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:50:07.284433 | barrido | t1-t2=1.547s consultas=6 media=257.8ms max=318.3ms
+2026-11-15T13:50:08.020664 | tramos | barrido(t1-t2)=1.547 lecturaRES1(t3-t4)=0.362 lecturaRES2(t4-t5)=0.373 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.283
+2026-11-15T13:50:30.005300 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-15T13:50:32.615844 | barrido | t1-t2=2.610s consultas=11 media=237.3ms max=316.4ms
+2026-11-15T13:50:34.493115 | tramos | barrido(t1-t2)=2.610 lecturaRES1(t3-t4)=1.492 lecturaRES2(t4-t5)=0.391 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=4.494
+2026-11-15T13:50:39.225989 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-15T13:50:41.986530 | barrido | t1-t2=2.769s consultas=10 media=276.9ms max=311.0ms
+2026-11-15T13:50:42.726879 | tramos | barrido(t1-t2)=2.769 lecturaRES1(t3-t4)=0.352 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=3.502
+2026-11-15T13:50:46.333413 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-15T13:50:49.357408 | barrido | t1-t2=3.036s consultas=11 media=276.0ms max=1173.4ms
+2026-11-15T13:50:50.490301 | tramos | barrido(t1-t2)=3.036 lecturaRES1(t3-t4)=0.626 lecturaRES2(t4-t5)=0.494 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=4.156
+2026-11-15T13:50:54.892280 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-15T13:50:57.654738 | barrido | t1-t2=2.769s consultas=10 media=276.9ms max=311.2ms
+2026-11-15T13:50:58.392320 | tramos | barrido(t1-t2)=2.769 lecturaRES1(t3-t4)=0.349 lecturaRES2(t4-t5)=0.384 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=3.503
+2026-11-15T13:51:10.863581 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-15T13:51:13.635487 | barrido | t1-t2=2.772s consultas=10 media=277.2ms max=313.6ms
+2026-11-15T13:51:14.348077 | tramos | barrido(t1-t2)=2.772 lecturaRES1(t3-t4)=0.339 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=3.491
+2026-11-15T13:51:16.530243 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-15T13:51:19.165337 | barrido | t1-t2=2.635s consultas=11 media=239.5ms max=342.1ms
+2026-11-15T13:51:19.875160 | tramos | barrido(t1-t2)=2.635 lecturaRES1(t3-t4)=0.338 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=3.355
+2026-11-15T13:51:22.020393 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-15T13:51:24.303990 | barrido | t1-t2=2.283s consultas=49 media=46.6ms max=97.3ms
+2026-11-15T13:51:25.024927 | tramos | barrido(t1-t2)=2.283 lecturaRES1(t3-t4)=0.340 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=3.004
+2026-11-15T13:51:29.900193 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-15T13:51:32.609333 | barrido | t1-t2=2.710s consultas=11 media=246.3ms max=321.9ms
+2026-11-15T13:51:33.339464 | tramos | barrido(t1-t2)=2.710 lecturaRES1(t3-t4)=0.342 lecturaRES2(t4-t5)=0.391 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=3.443
+2026-11-15T13:51:41.998711 | fpgautil: 'Time taken to load BIN is 295.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-15T13:51:49.589758 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-15T13:51:52.770568 | barrido | t1-t2=3.189s consultas=12 media=265.8ms max=307.9ms
+2026-11-15T13:51:54.284254 | tramos | barrido(t1-t2)=3.189 lecturaRES1(t3-t4)=0.524 lecturaRES2(t4-t5)=0.979 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=4.694
+2026-11-15T13:51:56.765937 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-15T13:52:00.019325 | barrido | t1-t2=3.253s consultas=14 media=232.4ms max=345.9ms
+2026-11-15T13:52:00.737993 | tramos | barrido(t1-t2)=3.253 lecturaRES1(t3-t4)=0.342 lecturaRES2(t4-t5)=0.390 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=3.986
+2026-11-15T13:52:04.616757 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-15T13:52:07.776697 | barrido | t1-t2=3.161s consultas=14 media=225.8ms max=308.2ms
+2026-11-15T13:52:08.520079 | tramos | barrido(t1-t2)=3.161 lecturaRES1(t3-t4)=0.340 lecturaRES2(t4-t5)=0.410 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=3.912
+2026-11-15T13:52:10.738157 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-15T13:52:13.838683 | barrido | t1-t2=3.104s consultas=13 media=238.8ms max=330.4ms
+2026-11-15T13:52:14.570132 | tramos | barrido(t1-t2)=3.104 lecturaRES1(t3-t4)=0.348 lecturaRES2(t4-t5)=0.389 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=3.842
+2026-11-15T13:52:17.828433 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-15T13:52:21.209730 | barrido | t1-t2=3.388s consultas=14 media=242.0ms max=314.3ms
+2026-11-15T13:52:21.969344 | tramos | barrido(t1-t2)=3.388 lecturaRES1(t3-t4)=0.352 lecturaRES2(t4-t5)=0.401 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=4.143
+2026-11-15T13:52:23.765424 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-15T13:52:26.652077 | barrido | t1-t2=2.888s consultas=62 media=46.6ms max=98.2ms
+2026-11-15T13:52:27.369163 | tramos | barrido(t1-t2)=2.888 lecturaRES1(t3-t4)=0.324 lecturaRES2(t4-t5)=0.391 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=3.604
+2026-11-15T13:52:29.448212 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-15T13:52:32.348428 | barrido | t1-t2=2.903s consultas=62 media=46.8ms max=95.1ms
+2026-11-15T13:52:33.069021 | tramos | barrido(t1-t2)=2.903 lecturaRES1(t3-t4)=0.347 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=3.632
+2026-11-15T13:52:45.076350 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:52:46.711342 | barrido | t1-t2=1.635s consultas=7 media=233.5ms max=405.3ms
+2026-11-15T13:52:47.437466 | tramos | barrido(t1-t2)=1.635 lecturaRES1(t3-t4)=0.335 lecturaRES2(t4-t5)=0.390 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.360
+2026-11-15T13:52:49.722648 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:52:51.194248 | barrido | t1-t2=1.471s consultas=31 media=47.5ms max=102.6ms
+2026-11-15T13:52:51.936688 | tramos | barrido(t1-t2)=1.471 lecturaRES1(t3-t4)=0.351 lecturaRES2(t4-t5)=0.390 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.213
+2026-11-15T13:52:56.533395 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:52:58.376671 | barrido | t1-t2=1.850s consultas=7 media=264.3ms max=307.5ms
+2026-11-15T13:52:59.116643 | tramos | barrido(t1-t2)=1.850 lecturaRES1(t3-t4)=0.342 lecturaRES2(t4-t5)=0.389 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.583
+2026-11-15T13:53:02.060538 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:53:03.913190 | barrido | t1-t2=1.852s consultas=8 media=231.5ms max=329.9ms
+2026-11-15T13:53:04.616483 | tramos | barrido(t1-t2)=1.852 lecturaRES1(t3-t4)=0.331 lecturaRES2(t4-t5)=0.371 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.556
+2026-11-15T13:53:08.204055 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:53:10.055861 | barrido | t1-t2=1.852s consultas=8 media=231.5ms max=316.9ms
+2026-11-15T13:53:10.776562 | tramos | barrido(t1-t2)=1.852 lecturaRES1(t3-t4)=0.338 lecturaRES2(t4-t5)=0.381 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.572
+2026-11-15T13:53:13.733493 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:53:15.580774 | barrido | t1-t2=1.852s consultas=7 media=264.6ms max=316.2ms
+2026-11-15T13:53:16.282979 | tramos | barrido(t1-t2)=1.852 lecturaRES1(t3-t4)=0.327 lecturaRES2(t4-t5)=0.370 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.551
+2026-11-15T13:54:27.044939 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:54:28.593335 | barrido | t1-t2=1.547s consultas=7 media=221.0ms max=307.7ms
+2026-11-15T13:54:29.326459 | tramos | barrido(t1-t2)=1.547 lecturaRES1(t3-t4)=0.355 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.284
+2026-11-15T13:54:31.307384 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:54:32.781617 | barrido | t1-t2=1.474s consultas=31 media=47.5ms max=98.3ms
+2026-11-15T13:54:33.489297 | tramos | barrido(t1-t2)=1.474 lecturaRES1(t3-t4)=0.336 lecturaRES2(t4-t5)=0.370 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.181
+2026-11-15T13:54:35.644857 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:54:37.107593 | barrido | t1-t2=1.463s consultas=31 media=47.2ms max=96.3ms
+2026-11-15T13:54:37.819030 | tramos | barrido(t1-t2)=1.463 lecturaRES1(t3-t4)=0.338 lecturaRES2(t4-t5)=0.371 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.174
+2026-11-15T13:54:39.734670 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:54:41.205348 | barrido | t1-t2=1.470s consultas=31 media=47.4ms max=96.7ms
+2026-11-15T13:54:41.918024 | tramos | barrido(t1-t2)=1.470 lecturaRES1(t3-t4)=0.321 lecturaRES2(t4-t5)=0.391 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.183
+2026-11-15T13:54:44.043140 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T13:54:45.495590 | barrido | t1-t2=1.451s consultas=28 media=51.8ms max=98.8ms
+2026-11-15T13:54:46.359559 | tramos | barrido(t1-t2)=1.451 lecturaRES1(t3-t4)=0.391 lecturaRES2(t4-t5)=0.472 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.316
+2026-11-15T15:24:13.170213 | fpgautil: 'Time taken to load BIN is 293.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-15T15:24:18.912875 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T15:24:20.187922 | barrido | t1-t2=1.274s consultas=5 media=254.8ms max=351.8ms
+2026-11-15T15:24:21.323904 | tramos | barrido(t1-t2)=1.274 lecturaRES1(t3-t4)=0.761 lecturaRES2(t4-t5)=0.381 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.418
+2026-11-15T15:24:24.094387 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T15:24:25.103145 | barrido | t1-t2=1.008s consultas=7 media=143.9ms max=307.2ms
+2026-11-15T15:24:25.880568 | tramos | barrido(t1-t2)=1.008 lecturaRES1(t3-t4)=0.397 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=1.785
+2026-11-15T15:24:31.237391 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T15:24:32.315592 | barrido | t1-t2=1.078s consultas=5 media=215.6ms max=307.2ms
+2026-11-15T15:24:33.023517 | tramos | barrido(t1-t2)=1.078 lecturaRES1(t3-t4)=0.333 lecturaRES2(t4-t5)=0.381 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=1.793
+2026-11-15T15:24:35.127051 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T15:24:35.867961 | barrido | t1-t2=0.741s consultas=15 media=49.4ms max=101.2ms
+2026-11-15T15:24:36.579453 | tramos | barrido(t1-t2)=0.741 lecturaRES1(t3-t4)=0.329 lecturaRES2(t4-t5)=0.381 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=1.452
+2026-11-15T15:24:42.310000 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T15:24:43.534183 | barrido | t1-t2=1.224s consultas=5 media=244.7ms max=307.5ms
+2026-11-15T15:24:44.280831 | tramos | barrido(t1-t2)=1.224 lecturaRES1(t3-t4)=0.354 lecturaRES2(t4-t5)=0.391 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=1.970
+2026-11-15T15:24:59.806970 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-15T15:25:01.659458 | barrido | t1-t2=1.851s consultas=8 media=231.3ms max=314.9ms
+2026-11-15T15:25:02.382621 | tramos | barrido(t1-t2)=1.851 lecturaRES1(t3-t4)=0.348 lecturaRES2(t4-t5)=0.373 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.574
+2026-11-15T15:25:05.644341 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-15T15:25:07.495480 | barrido | t1-t2=1.850s consultas=9 media=205.5ms max=313.5ms
+2026-11-15T15:25:08.358856 | tramos | barrido(t1-t2)=1.850 lecturaRES1(t3-t4)=0.343 lecturaRES2(t4-t5)=0.521 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.715
+2026-11-15T16:58:35.278854 | fpgautil: 'Time taken to load BIN is 294.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-15T16:58:41.363595 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-15T16:58:43.222028 | barrido | t1-t2=1.852s consultas=8 media=231.5ms max=315.9ms
+2026-11-15T16:58:44.162568 | tramos | barrido(t1-t2)=1.852 lecturaRES1(t3-t4)=0.561 lecturaRES2(t4-t5)=0.383 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.797
+2026-11-15T16:59:00.410188 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-15T16:59:02.091843 | barrido | t1-t2=1.681s consultas=6 media=280.1ms max=320.8ms
+2026-11-15T16:59:03.945668 | tramos | barrido(t1-t2)=1.681 lecturaRES1(t3-t4)=1.462 lecturaRES2(t4-t5)=0.389 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=3.534
+2026-11-15T16:59:16.076686 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T16:59:17.320121 | barrido | t1-t2=1.237s consultas=6 media=206.2ms max=307.5ms
+2026-11-15T16:59:19.203549 | tramos | barrido(t1-t2)=1.237 lecturaRES1(t3-t4)=1.492 lecturaRES2(t4-t5)=0.390 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=3.122
+2026-11-15T16:59:30.841678 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T16:59:32.058466 | barrido | t1-t2=1.225s consultas=4 media=306.2ms max=307.8ms
+2026-11-15T16:59:33.856354 | tramos | barrido(t1-t2)=1.225 lecturaRES1(t3-t4)=0.337 lecturaRES2(t4-t5)=1.460 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=3.023
+2026-11-15T16:59:36.660877 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T16:59:37.903745 | barrido | t1-t2=1.242s consultas=4 media=310.5ms max=320.2ms
+2026-11-15T16:59:38.655084 | tramos | barrido(t1-t2)=1.242 lecturaRES1(t3-t4)=0.359 lecturaRES2(t4-t5)=0.391 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=1.994
+2026-11-15T16:59:46.597517 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T16:59:47.734017 | barrido | t1-t2=1.135s consultas=4 media=283.8ms max=307.4ms
+2026-11-15T16:59:49.911493 | tramos | barrido(t1-t2)=1.135 lecturaRES1(t3-t4)=1.779 lecturaRES2(t4-t5)=0.401 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=3.317
+2026-11-15T16:59:51.840015 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T16:59:52.648670 | barrido | t1-t2=0.808s consultas=9 media=89.7ms max=248.2ms
+2026-11-15T16:59:53.375177 | tramos | barrido(t1-t2)=0.808 lecturaRES1(t3-t4)=0.325 lecturaRES2(t4-t5)=0.400 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=1.534
+2026-11-15T16:59:55.729160 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T16:59:56.641782 | barrido | t1-t2=0.912s consultas=11 media=82.9ms max=244.1ms
+2026-11-15T16:59:57.364521 | tramos | barrido(t1-t2)=0.912 lecturaRES1(t3-t4)=0.350 lecturaRES2(t4-t5)=0.370 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=1.634
+2026-11-15T16:59:59.419176 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T17:00:00.156568 | barrido | t1-t2=0.737s consultas=15 media=49.1ms max=98.0ms
+2026-11-15T17:00:00.874025 | tramos | barrido(t1-t2)=0.737 lecturaRES1(t3-t4)=0.336 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=1.454
+2026-11-15T17:00:04.182041 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-15T17:00:05.243467 | barrido | t1-t2=1.061s consultas=6 media=176.8ms max=314.7ms
+2026-11-15T17:00:05.994890 | tramos | barrido(t1-t2)=1.061 lecturaRES1(t3-t4)=0.360 lecturaRES2(t4-t5)=0.390 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=1.812
+2026-11-15T17:07:02.139658 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-15T17:07:03.943767 | barrido | t1-t2=1.816s consultas=7 media=259.4ms max=307.6ms
+2026-11-16T12:47:04.771837 | fpgautil: 'Time taken to load BIN is 293.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-16T12:47:30.768495 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '0', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dc', 'scpi_service': 'active'}
+2026-11-16T12:47:32.572515 | barrido | t1-t2=1.803s consultas=5 media=360.6ms max=761.3ms
+2026-11-16T12:47:33.358298 | tramos | barrido(t1-t2)=1.803 lecturaRES1(t3-t4)=0.391 lecturaRES2(t4-t5)=0.391 calculo(t5-t10)=0.002 final(t10-t11)=0.001 total=2.589
+2026-11-16T12:47:39.790488 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dc', 'scpi_service': 'active'}
+2026-11-16T12:47:40.546956 | barrido | t1-t2=0.756s consultas=15 media=50.4ms max=116.1ms
+2026-11-16T12:47:41.284921 | tramos | barrido(t1-t2)=0.756 lecturaRES1(t3-t4)=0.327 lecturaRES2(t4-t5)=0.409 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=1.495
+2026-11-16T12:47:49.158376 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dc', 'scpi_service': 'active'}
+2026-11-16T12:47:50.423261 | barrido | t1-t2=1.265s consultas=4 media=316.2ms max=343.2ms
+2026-11-16T12:47:51.398360 | tramos | barrido(t1-t2)=1.265 lecturaRES1(t3-t4)=0.569 lecturaRES2(t4-t5)=0.404 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.239
+2026-11-16T12:48:05.049149 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dc', 'scpi_service': 'active'}
+2026-11-16T12:48:06.089043 | barrido | t1-t2=1.040s consultas=4 media=260.1ms max=307.7ms
+2026-11-16T12:48:06.814787 | tramos | barrido(t1-t2)=1.040 lecturaRES1(t3-t4)=0.332 lecturaRES2(t4-t5)=0.400 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=1.774
+2026-11-16T12:48:27.576761 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b8', 'scpi_service': 'active'}
+2026-11-16T12:48:29.372770 | barrido | t1-t2=1.796s consultas=8 media=224.5ms max=321.8ms
+2026-11-16T12:48:48.229911 | tramos | barrido(t1-t2)=1.796 lecturaRES1(t3-t4)=0.325 lecturaRES2(t4-t5)=18.533 calculo(t5-t10)=0.002 final(t10-t11)=0.000 total=20.657
+2026-11-16T12:49:22.259060 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b8', 'scpi_service': 'active'}
+2026-11-16T12:49:24.110250 | barrido | t1-t2=1.852s consultas=8 media=231.5ms max=307.4ms
+2026-11-16T12:49:24.824393 | tramos | barrido(t1-t2)=1.852 lecturaRES1(t3-t4)=0.322 lecturaRES2(t4-t5)=0.390 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.565
+2026-11-16T12:49:31.779633 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b8', 'scpi_service': 'active'}
+2026-11-16T12:49:33.622743 | barrido | t1-t2=1.855s consultas=8 media=231.8ms max=318.4ms
+2026-11-16T12:49:34.344256 | tramos | barrido(t1-t2)=1.855 lecturaRES1(t3-t4)=0.337 lecturaRES2(t4-t5)=0.370 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.564
+2026-11-16T12:55:28.991687 | fpgautil: 'Time taken to load BIN is 297.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-16T12:55:32.710129 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dd', 'scpi_service': 'active'}
+2026-11-16T12:55:33.951194 | barrido | t1-t2=1.241s consultas=4 media=310.2ms max=332.5ms
+2026-11-16T12:55:34.690945 | tramos | barrido(t1-t2)=1.241 lecturaRES1(t3-t4)=0.352 lecturaRES2(t4-t5)=0.391 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=1.986
+2026-11-16T12:55:41.725097 | fpgautil: 'Time taken to load BIN is 293.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-16T12:55:47.139205 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b9', 'scpi_service': 'active'}
+2026-11-16T12:55:48.588842 | barrido | t1-t2=1.454s consultas=6 media=242.4ms max=327.7ms
+2026-11-16T12:55:49.304895 | tramos | barrido(t1-t2)=1.454 lecturaRES1(t3-t4)=0.341 lecturaRES2(t4-t5)=0.369 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.165
+2026-11-16T12:58:31.376903 | fpgautil: 'Time taken to load BIN is 292.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-16T12:58:38.608863 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dc', 'scpi_service': 'active'}
+2026-11-16T12:58:39.792352 | barrido | t1-t2=1.184s consultas=4 media=296.0ms max=307.5ms
+2026-11-16T12:58:40.528613 | tramos | barrido(t1-t2)=1.184 lecturaRES1(t3-t4)=0.362 lecturaRES2(t4-t5)=0.372 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=1.919
+2026-11-16T12:59:00.871060 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b8', 'scpi_service': 'active'}
+2026-11-16T12:59:02.501244 | barrido | t1-t2=1.631s consultas=6 media=271.8ms max=307.9ms
+2026-11-16T12:59:03.215749 | tramos | barrido(t1-t2)=1.631 lecturaRES1(t3-t4)=0.342 lecturaRES2(t4-t5)=0.370 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.345
+2026-11-16T12:59:13.879576 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b8', 'scpi_service': 'active'}
+2026-11-16T12:59:15.734564 | barrido | t1-t2=1.855s consultas=9 media=206.1ms max=318.2ms
+2026-11-16T12:59:16.465698 | tramos | barrido(t1-t2)=1.855 lecturaRES1(t3-t4)=0.339 lecturaRES2(t4-t5)=0.390 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.586
+2026-11-16T12:59:42.857341 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b8', 'scpi_service': 'active'}
+2026-11-16T12:59:44.487046 | barrido | t1-t2=1.641s consultas=6 media=273.5ms max=307.5ms
+2026-11-16T12:59:45.214593 | tramos | barrido(t1-t2)=1.641 lecturaRES1(t3-t4)=0.322 lecturaRES2(t4-t5)=0.390 calculo(t5-t10)=0.002 final(t10-t11)=0.001 total=2.357
+2026-11-16T13:00:13.774664 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b8', 'scpi_service': 'active'}
+2026-11-16T13:00:15.635490 | barrido | t1-t2=1.859s consultas=8 media=232.4ms max=323.0ms
+2026-11-16T13:00:16.359352 | tramos | barrido(t1-t2)=1.859 lecturaRES1(t3-t4)=0.333 lecturaRES2(t4-t5)=0.389 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.585
+2026-11-16T13:00:27.602877 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b8', 'scpi_service': 'active'}
+2026-11-16T13:00:29.458295 | barrido | t1-t2=1.855s consultas=7 media=265.0ms max=348.6ms
+2026-11-16T13:00:30.180019 | tramos | barrido(t1-t2)=1.855 lecturaRES1(t3-t4)=0.339 lecturaRES2(t4-t5)=0.381 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.576
+2026-11-16T13:01:12.859690 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b8', 'scpi_service': 'active'}
+2026-11-16T13:01:14.478560 | barrido | t1-t2=1.631s consultas=6 media=271.8ms max=307.5ms
+2026-11-16T13:01:15.224656 | tramos | barrido(t1-t2)=1.631 lecturaRES1(t3-t4)=0.342 lecturaRES2(t4-t5)=0.389 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.365
+2026-11-16T13:12:44.288386 | fpgautil: 'Time taken to load BIN is 293.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-16T14:17:37.036783 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dc', 'scpi_service': 'active'}
+2026-11-16T14:17:38.086615 | barrido | t1-t2=1.043s consultas=3 media=347.7ms max=516.3ms
+2026-11-16T14:17:38.936294 | tramos | barrido(t1-t2)=1.043 lecturaRES1(t3-t4)=0.425 lecturaRES2(t4-t5)=0.424 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=1.898
+2026-11-16T14:17:44.535837 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dc', 'scpi_service': 'active'}
+2026-11-16T14:17:45.546494 | barrido | t1-t2=1.010s consultas=3 media=336.8ms max=396.0ms
+2026-11-16T14:17:46.269819 | tramos | barrido(t1-t2)=1.010 lecturaRES1(t3-t4)=0.332 lecturaRES2(t4-t5)=0.391 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=1.736
+2026-11-16T14:17:48.125033 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dc', 'scpi_service': 'active'}
+2026-11-16T14:17:49.043295 | barrido | t1-t2=0.917s consultas=5 media=183.5ms max=330.1ms
+2026-11-16T14:17:49.743201 | tramos | barrido(t1-t2)=0.917 lecturaRES1(t3-t4)=0.328 lecturaRES2(t4-t5)=0.371 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=1.618
+2026-11-16T14:17:57.205768 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dc', 'scpi_service': 'active'}
+2026-11-16T14:17:58.236255 | barrido | t1-t2=1.030s consultas=4 media=257.6ms max=320.8ms
+2026-11-16T14:17:58.953347 | tramos | barrido(t1-t2)=1.030 lecturaRES1(t3-t4)=0.331 lecturaRES2(t4-t5)=0.393 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=1.757
+2026-11-16T14:18:01.736054 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dc', 'scpi_service': 'active'}
+2026-11-16T14:18:02.477622 | barrido | t1-t2=0.741s consultas=15 media=49.4ms max=98.5ms
+2026-11-16T14:18:03.180140 | tramos | barrido(t1-t2)=0.741 lecturaRES1(t3-t4)=0.330 lecturaRES2(t4-t5)=0.369 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=1.444
+2026-11-16T14:19:21.749710 | fpgautil: 'Time taken to load BIN is 294.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-11-16T14:19:26.610888 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dc', 'scpi_service': 'active'}
+2026-11-16T14:19:27.834995 | barrido | t1-t2=1.231s consultas=4 media=307.7ms max=309.5ms
+2026-11-16T14:19:28.582514 | tramos | barrido(t1-t2)=1.231 lecturaRES1(t3-t4)=0.350 lecturaRES2(t4-t5)=0.393 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=1.976
+2026-11-16T14:19:38.181012 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dc', 'scpi_service': 'active'}
+2026-11-16T14:19:39.039222 | barrido | t1-t2=0.858s consultas=4 media=214.4ms max=307.5ms
+2026-11-16T14:19:39.785448 | tramos | barrido(t1-t2)=0.858 lecturaRES1(t3-t4)=0.356 lecturaRES2(t4-t5)=0.390 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=1.604
+2026-11-16T14:19:50.331516 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b8', 'scpi_service': 'active'}
+2026-11-16T14:19:52.111497 | barrido | t1-t2=1.780s consultas=6 media=296.6ms max=307.6ms
+2026-11-16T14:19:52.826860 | tramos | barrido(t1-t2)=1.780 lecturaRES1(t3-t4)=0.344 lecturaRES2(t4-t5)=0.369 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.495
+2026-11-16T14:20:01.330985 | inicio | {'LED0': '0', 'LED1': '1', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000001b8', 'scpi_service': 'active'}
+2026-11-16T14:20:03.170421 | barrido | t1-t2=1.838s consultas=8 media=229.8ms max=307.5ms
+2026-11-16T14:20:03.876487 | tramos | barrido(t1-t2)=1.838 lecturaRES1(t3-t4)=0.325 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=2.545
