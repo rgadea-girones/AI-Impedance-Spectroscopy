@@ -113,21 +113,24 @@ class LogicPanel(QtWidgets.QWidget, Ui_PanelPrincipal):
         self.radioButton_shunt_fijo.toggled.connect(self.comboBox_shunt_fijo.setEnabled)
         self.radioButton_shunt_fijo_4p.toggled.connect(self.comboBox_shunt_fijo_4p.setEnabled)
 
-        # Selección de Modelo (2P / 4P) en conexión
-        self.bg_modelo = Rbutton_group([self.radioButton_modelo_2p, self.radioButton_modelo_4p])
+        # Los dos modelos 4P comparten la pestaña de configuración.
+        self.bg_modelo = Rbutton_group([self.radioButton_modelo_2p, self.radioButton_modelo_4p,
+                                        self.radioButton_modelo_4p_configurable])
         def on_modelo_cambiado(btn):
             idx = self.bg_modelo.id(btn)
-            if idx in (0, 1):
-                self.tab_config.setCurrentIndex(idx)
+            if idx in (0, 1, 2):
+                self.tab_config.setCurrentIndex(0 if idx == 0 else 1)
                 self.sd.def_cfg['modelo']['value'] = idx
         self.bg_modelo.buttonClicked.connect(on_modelo_cambiado)
 
         def on_tab_cambiado(idx):
             if idx == 0:
                 self.radioButton_modelo_2p.setChecked(True)
+                self.sd.def_cfg['modelo']['value'] = 0
             elif idx == 1:
-                self.radioButton_modelo_4p.setChecked(True)
-            self.sd.def_cfg['modelo']['value'] = idx
+                if self.bg_modelo.checkedId() not in (1, 2):
+                    self.radioButton_modelo_4p.setChecked(True)
+                self.sd.def_cfg['modelo']['value'] = self.bg_modelo.checkedId()
         self.tab_config.currentChanged.connect(on_tab_cambiado)
         
         self.bg_config_cal = Rbutton_group([self.radioButton_config_cal_1, self.radioButton_config_cal_2])
@@ -214,6 +217,7 @@ class LogicPanel(QtWidgets.QWidget, Ui_PanelPrincipal):
 
         ########### Controls Defaults ############
         self.be.default_data()
+        on_modelo_cambiado(self.bg_modelo.checkedButton())
 
 
         ############# Function to Widget assignment
@@ -294,7 +298,7 @@ class LogicPanel(QtWidgets.QWidget, Ui_PanelPrincipal):
 
     # Autoshunt (2P) only works with a fixed frequency range; lock those fields
     def sincronizar_bloqueo_autoshunt(self, *_):
-        autoshunt = self.radioButton_autoshunt.isChecked()
+        autoshunt = self.radioButton_modelo_2p.isChecked() and self.radioButton_autoshunt.isChecked()
         for nombre, valor in self.autoshunt_fijos.items():
             widget = getattr(self, nombre)
             widget.setReadOnly(autoshunt)

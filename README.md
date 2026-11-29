@@ -45,3 +45,19 @@ systemctl start redpitaya_scpi &
      a) Necesito saber la IP porque es el único argumento que necesita la aplicación python denominada miopatia.py para ser lanzada
      
      b) Si todo ha sido correcto se abrirá el entorno para el manejo de la placa
+
+### Modelo 4P configurable
+
+Selecciona «4P configurable» para compartir la configuración y la fase de 4P,
+pero compensar el módulo por década de frecuencia en vez de por índices fijos.
+Los límites superiores de cada década (100, 1.000, 10.000 y 100.000 Hz) son
+inclusivos. Se usan los valores de decimales y shunt de 4P, sin corrección de
+saltos, tanto en barrido simple como de ida y vuelta.
+
+La aplicación no instala el generador de incrementos de la Red Pitaya. En
+ambos modos de barrido, el modelo 4P configurable ejecuta `raf_incr_writer_sweep.good`;
+los modelos 2P y 4P ejecutan `raf_incr_writer_sweep`. Es necesario que el generador
+y el bitstream utilizados por la placa sean
+compatibles con la codificación de décadas de
+`PROGRAMAS_C_REDPITAYA/incr_writer_sweep_avanzado_def.cpp`. El respaldo local
+actual no incorpora esos bits de década.

@@ -68,7 +68,7 @@ class ConfiguracionMixin(object):
     def _configurar_shunt(self):
         """Despacha la configuración del shunt según el modelo (2P o 4P)."""
         modelo = int(self.sd.def_cfg.get('modelo', {}).get('value', 0))
-        if modelo == 1:
+        if modelo in (1, 2):
             self._configurar_shunt_4p()
         else:
             self._configurar_shunt_2p()
@@ -129,7 +129,9 @@ class ConfiguracionMixin(object):
                 try:
                     veamos = self._get_ssh()
                     veamos.cwd.chdir("/root/nuevas_aplicaciones_2026")
-                    cmd = "./raf_incr_writer_sweep {:.6f} {:.6f} {} {} {:.6f} {}".format(f1, f2, modo, num_puntos, fm, "on")
+                    modelo = int(self.sd.def_cfg.get('modelo', {}).get('value', 0))
+                    ejecutable = "raf_incr_writer_sweep.good" if modelo == 2 else "raf_incr_writer_sweep"
+                    cmd = "./{} {:.6f} {:.6f} {} {} {:.6f} {}".format(ejecutable, f1, f2, modo, num_puntos, fm, "on")
                     primer_fallo = None
                     for intento in range(2):  # la primera llamada tras arrancar la app puede fallar; se reintenta una vez
                         try:
@@ -354,7 +356,9 @@ class ConfiguracionMixin(object):
                 try:
                     veamos = self._get_ssh()
                     veamos.cwd.chdir("/root/nuevas_aplicaciones_2026")
-                    cmd = "./raf_incr_writer_sweep {:.6f} {:.6f} {} {} {:.6f} {}".format(f1, f2, modo, num_puntos, fm, "off")
+                    modelo = int(self.sd.def_cfg.get('modelo', {}).get('value', 0))
+                    ejecutable = "raf_incr_writer_sweep.good" if modelo == 2 else "raf_incr_writer_sweep"
+                    cmd = "./{} {:.6f} {:.6f} {} {} {:.6f} {}".format(ejecutable, f1, f2, modo, num_puntos, fm, "off")
                     primer_fallo = None
                     for intento in range(2):  # la primera llamada tras arrancar la app puede fallar; se reintenta una vez
                         try:

@@ -100,7 +100,10 @@ class VISA(ConfiguracionMixin, CalibracionMixin):
             self._socket.connect((host, port))
             modelo = int(self.sd.def_cfg.get('modelo', {}).get('value', 0))
             if modelo == 1:
-                bitstream = "/root/nuevas_imagenes_fpga/ciaico_4p_version6r.bin"
+                bitstream = "/root/nuevas_imagenes_fpga/ciaico_4p_version7.bin"
+                self.dv.append_plus("Cargando bitstream 4 Puntas (4P)...")
+            elif modelo ==2:
+                bitstream = "/root/nuevas_imagenes_fpga/ciaico_4p_version8c.bin"
                 self.dv.append_plus("Cargando bitstream 4 Puntas (4P)...")
             else:
                 bitstream = "/root/nuevas_imagenes_fpga/ciaico_2p_version5.bin"
@@ -598,6 +601,42 @@ class VISA(ConfiguracionMixin, CalibracionMixin):
                          else (val*self._resistencia_shunt_fija())/(1<<self.numero_decimales[5])
                          for i, val in enumerate(my_array[0:muestras])])  
 
+    def _compensar_decimales_4p_paranuevo_modelo(self, my_array, muestras):
+        """Escala cada muestra segun su decada de frecuencia, sin corregir saltos."""
+        frecuencias = np.asarray(self.frecuencias[:muestras])
+        valores = np.asarray(my_array[:muestras])
+        if len(frecuencias) != muestras or len(valores) != muestras:
+            raise ValueError("El numero de frecuencias y muestras no coincide")
+        if np.any(~np.isfinite(frecuencias)) or np.any((frecuencias < 10) | (frecuencias > 1000000)):
+            raise ValueError("Frecuencia fuera del rango codificable [10 Hz, 1 MHz]")
+
+        decadas = np.searchsorted([100, 1000, 10000, 100000], frecuencias, side='left')
+        indices = 5 - decadas
+        indices = np.concatenate((indices[1:], indices[-1:]))
+        decimales = np.asarray(self.numero_decimales)[indices]
+        modo_shunt = int(self.sd.def_cfg.get('modo_shunt', {}).get('value', 0))
+        if modo_shunt == 1:
+            shunt = self._resistencia_shunt_fija()
+        else:
+            shunt = np.asarray(self.shunt_4p)[indices]
+        return valores * shunt / np.exp2(decimales)
+    
+    def _compensar_decimales_4p_paranuevo_modelo_mala_idea(self, my_array, muestras):
+        """Z por tramos con la compensacion de autoshunt: la FPGA cambia de resistencia en las muestras 20, 70, 120 y 170."""
+        idea1=(my_array[20]*self._resistencia_shunt_fija())/(1<<self.numero_decimales[4])  -(my_array[19]*self._resistencia_shunt_fija())/(1<<self.numero_decimales[5])
+        idea2=(my_array[70]*self._resistencia_shunt_fija())/(1<<self.numero_decimales[3])  -(my_array[69]*self._resistencia_shunt_fija())/(1<<self.numero_decimales[4])
+        idea3=(my_array[120]*self._resistencia_shunt_fija())/(1<<self.numero_decimales[2])  -(my_array[119]*self._resistencia_shunt_fija())/(1<<self.numero_decimales[3])
+        idea4=(my_array[170]*self._resistencia_shunt_fija())/(1<<self.numero_decimales[1])  -(my_array[169]*self._resistencia_shunt_fija())/(1<<self.numero_decimales[2])
+        return np.array([(val*self._resistencia_shunt_fija())/(1<<self.numero_decimales[5]) if i < 19
+                            else (val*self._resistencia_shunt_fija())/(1<<self.numero_decimales[4])  if 20 <= i < 70
+                            else (val*self._resistencia_shunt_fija())/(1<<self.numero_decimales[3])  if 70 <= i < 120
+                            else (val*self._resistencia_shunt_fija())/(1<<self.numero_decimales[2])  if 120 <= i < 170
+                            else (val*self._resistencia_shunt_fija())/(1<<self.numero_decimales[1])  if 170 <= i < 270
+                            else (val*self._resistencia_shunt_fija())/(1<<self.numero_decimales[2])  if 270 <= i < 320
+                            else (val*self._resistencia_shunt_fija())/(1<<self.numero_decimales[3])  if 320 <= i < 370
+                            else (val*self._resistencia_shunt_fija())/(1<<self.numero_decimales[4])  if 370 <= i < 420
+                            else (val*self._resistencia_shunt_fija())/(1<<self.numero_decimales[5])
+                            for i, val in enumerate(my_array[0:muestras])])
     def _compensar_decimales_4p(self, my_array, muestras):
         """Z por tramos con la compensacion de autoshunt: la FPGA cambia de resistencia en las muestras 20, 70, 120 y 170."""
         idea1=(my_array[20]*self._resistencia_shunt_fija())/(1<<self.numero_decimales[4])  -(my_array[19]*self._resistencia_shunt_fija())/(1<<self.numero_decimales[5])
@@ -613,7 +652,8 @@ class VISA(ConfiguracionMixin, CalibracionMixin):
                             else (val*self._resistencia_shunt_fija())/(1<<self.numero_decimales[3])  if 320 <= i < 370
                             else (val*self._resistencia_shunt_fija())/(1<<self.numero_decimales[4])  if 370 <= i < 420
                             else (val*self._resistencia_shunt_fija())/(1<<self.numero_decimales[5])
-                            for i, val in enumerate(my_array[0:muestras])])      
+                            for i, val in enumerate(my_array[0:muestras])])
+
 
     def _procesar_modulo_2p(self, my_array, muestras):
         """Cálculo de módulo Z para 2 puntas (2P)."""
@@ -636,6 +676,8 @@ class VISA(ConfiguracionMixin, CalibracionMixin):
     def _procesar_modulo(self, my_array, muestras):
         """Despacha el cálculo del módulo Z según el modelo seleccionado (2P o 4P)."""
         modelo = int(self.sd.def_cfg.get('modelo', {}).get('value', 0))
+        if modelo == 2:
+            return self._compensar_decimales_4p_paranuevo_modelo(my_array, muestras)
         if modelo == 1:
             return self._procesar_modulo_4p(my_array, muestras)
         return self._procesar_modulo_2p(my_array, muestras)
@@ -673,7 +715,7 @@ class VISA(ConfiguracionMixin, CalibracionMixin):
     def _procesar_fase(self, my_array2, muestras):
         """Despacha el cálculo de la fase según el modelo seleccionado (2P o 4P)."""
         modelo = int(self.sd.def_cfg.get('modelo', {}).get('value', 0))
-        if modelo == 1:
+        if modelo in (1, 2):
             return self._procesar_fase_4p(my_array2, muestras)
         return self._procesar_fase_2p(my_array2, muestras)
 
