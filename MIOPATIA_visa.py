@@ -15,6 +15,7 @@ from plumbum import SshMachine
 from plumbum.machines.paramiko_machine import ParamikoMachine
 from MIOPATIA_visa_configuracion import ConfiguracionMixin
 from MIOPATIA_visa_calibracion import CalibracionMixin
+from panel_secciones import DEFECTO, REGISTROS, empaquetar, desempaquetar, resistencia_shunt
 
 
 
@@ -28,6 +29,9 @@ class VISA(ConfiguracionMixin, CalibracionMixin):
         self.muestras=None
         self.shunt=None
         self.shunt_4p=None
+        # Ultimos vectores escritos en la FPGA (modelo 3); por defecto, los del case original
+        self.vectores_secciones=[empaquetar(*v) for v in DEFECTO]
+        self.proveedor_secciones=None  # callable que devuelve los 5 vectores de la pestaña Secciones
         self.numero_decimales=None
 
         # Visa initializationg
@@ -105,6 +109,9 @@ class VISA(ConfiguracionMixin, CalibracionMixin):
             elif modelo ==2:
                 bitstream = "/root/nuevas_imagenes_fpga/ciaico_4p_version8c.bin"
                 self.dv.append_plus("Cargando bitstream 4 Puntas (4P)...")
+            elif modelo == 3:
+                bitstream = "/root/nuevas_imagenes_fpga/ciaico_4p_version8cc.bin"
+                self.dv.append_plus("Cargando bitstream 4 Puntas configurable plus...")
             else:
                 bitstream = "/root/nuevas_imagenes_fpga/ciaico_2p_version5.bin"
                 self.dv.append_plus("Cargando bitstream 2 Puntas (2P)...")
@@ -120,6 +127,11 @@ class VISA(ConfiguracionMixin, CalibracionMixin):
             with open("diagnostico_fpga.txt", "a", encoding="utf-8") as f:
                 f.write(f"{datetime.now().isoformat()} | fpgautil: {salida_fpgautil!r} | estado: {estado_fpga!r}\n")
             print('conexion establecida con redpitaya')
+            if modelo == 3:
+                # El bitstream recien cargado tiene los registros en su estado de reset: se parte de los valores por defecto (consolidados o los del case original).
+                # La escritura se hace al final de config_measurement, porque los comandos SOUR/OUTPUT del servidor SCPI reescriben esos registros del generador.
+                self._secciones_en_fpga = None
+                self.vectores_secciones = list(self.proveedor_secciones() if self.proveedor_secciones else [empaquetar(*v) for v in DEFECTO])
             self.dv.append_plus("CONECTADO a redpitaya ="+ str(host))  
             self.tx_txt('DIG:PIN LED0,0')
             self.config_measurement()
@@ -151,6 +163,32 @@ class VISA(ConfiguracionMixin, CalibracionMixin):
             except Exception:
                 pass
             self._ssh = None
+
+    def config_measurement(self):
+        super().config_measurement()
+        if int(self.sd.def_cfg.get('modelo', {}).get('value', 0)) == 3:
+            # Cada monitor es una llamada SSH: solo se reescribe tras conectar o si los vectores han cambiado
+            if getattr(self, "_secciones_en_fpga", None) == self.vectores_secciones:
+                return
+            leidos = self.escribir_secciones(REGISTROS, self.vectores_secciones)
+            self.dv.append_plus("Secciones escritas: " + ", ".join(f"0x{v:08X}" for v in self.vectores_secciones))
+            if leidos != self.vectores_secciones:
+                self.dv.append_plus("AVISO: relectura de los registros distinta de lo escrito: " +
+                                    ", ".join("?" if v is None else f"0x{v:08X}" for v in leidos))
+
+    def escribir_secciones(self, direcciones, vectores):
+        """Escribe con monitor un vector de 32 bits por sección en su registro y devuelve la relectura."""
+        veamos = self._get_ssh()
+        leidos = []
+        for d, v in zip(direcciones, vectores):
+            veamos["monitor"](f"0x{d:08X}", f"0x{v & 0xFFFFFFFF:08X}")
+            try:
+                leidos.append(int(veamos["monitor"](f"0x{d:08X}").strip().split()[-1], 0))
+            except Exception:
+                leidos.append(None)
+        self.vectores_secciones = [int(v) for v in vectores]
+        self._secciones_en_fpga = list(self.vectores_secciones)
+        return leidos
 
     def rx_txt(self, chunksize = 4096):
         """Receive text string and return it after removing the delimiter."""
@@ -541,7 +579,11 @@ class VISA(ConfiguracionMixin, CalibracionMixin):
     def _registrar_tramos(self, t1, t2, t3, t4, t5, t10, t11):
         """Diagnostico: tiempo de cada tramo de la medida, para localizar las medidas lentas."""
         with open("diagnostico_fpga.txt", "a", encoding="utf-8") as f:
-            f.write(f"{datetime.now().isoformat()} | tramos | barrido(t1-t2)={t2-t1:.3f} "
+            modelo = self.sd.def_cfg.get('modelo', {}).get('value')
+            freq = np.asarray(getattr(self.sd, 'freq', []))
+            rango = f"{freq.min():.4g}-{freq.max():.4g}Hz" if freq.size else "?"
+            f.write(f"{datetime.now().isoformat()} | tramos | modelo={modelo} puntos={freq.size} rango={rango} "
+                    f"| barrido(t1-t2)={t2-t1:.3f} "
                     f"lecturaRES1(t3-t4)={t4-t3:.3f} lecturaRES2(t4-t5)={t5-t4:.3f} "
                     f"calculo(t5-t10)={t10-t5:.3f} final(t10-t11)={t11-t10:.3f} total={t11-t1:.3f}\n")
 
@@ -601,8 +643,17 @@ class VISA(ConfiguracionMixin, CalibracionMixin):
                          else (val*self._resistencia_shunt_fija())/(1<<self.numero_decimales[5])
                          for i, val in enumerate(my_array[0:muestras])])  
 
-    def _compensar_decimales_4p_paranuevo_modelo(self, my_array, muestras):
+    def _tablas_secciones(self):
+        """(shunt_4p, numero_decimales) con el indexado de _compensar_decimales_4p_paranuevo_modelo
+        (indice 5 = decada mas baja, indice 1 = la mas alta) a partir de los vectores escritos en la FPGA."""
+        secciones = [desempaquetar(v) for v in self.vectores_secciones]
+        shunt = [2000.0] + [resistencia_shunt(s[0]) for s in reversed(secciones)]
+        decimales = [0] + [s[3] for s in reversed(secciones)]
+        return shunt, decimales
+
+    def _compensar_decimales_4p_paranuevo_modelo(self, my_array, muestras, tablas=None):
         """Escala cada muestra segun su decada de frecuencia, sin corregir saltos."""
+        shunt_4p, numero_decimales = tablas if tablas else (self.shunt_4p, self.numero_decimales)
         frecuencias = np.asarray(self.frecuencias[:muestras])
         valores = np.asarray(my_array[:muestras])
         if len(frecuencias) != muestras or len(valores) != muestras:
@@ -613,12 +664,12 @@ class VISA(ConfiguracionMixin, CalibracionMixin):
         decadas = np.searchsorted([100, 1000, 10000, 100000], frecuencias, side='left')
         indices = 5 - decadas
         indices = np.concatenate((indices[1:], indices[-1:]))
-        decimales = np.asarray(self.numero_decimales)[indices]
+        decimales = np.asarray(numero_decimales)[indices]
         modo_shunt = int(self.sd.def_cfg.get('modo_shunt', {}).get('value', 0))
         if modo_shunt == 1:
             shunt = self._resistencia_shunt_fija()
         else:
-            shunt = np.asarray(self.shunt_4p)[indices]
+            shunt = np.asarray(shunt_4p)[indices]
         return valores * shunt / np.exp2(decimales)
     
     def _compensar_decimales_4p_paranuevo_modelo_mala_idea(self, my_array, muestras):
@@ -676,6 +727,8 @@ class VISA(ConfiguracionMixin, CalibracionMixin):
     def _procesar_modulo(self, my_array, muestras):
         """Despacha el cálculo del módulo Z según el modelo seleccionado (2P o 4P)."""
         modelo = int(self.sd.def_cfg.get('modelo', {}).get('value', 0))
+        if modelo == 3:
+            return self._compensar_decimales_4p_paranuevo_modelo(my_array, muestras, self._tablas_secciones())
         if modelo == 2:
             return self._compensar_decimales_4p_paranuevo_modelo(my_array, muestras)
         if modelo == 1:
@@ -715,7 +768,7 @@ class VISA(ConfiguracionMixin, CalibracionMixin):
     def _procesar_fase(self, my_array2, muestras):
         """Despacha el cálculo de la fase según el modelo seleccionado (2P o 4P)."""
         modelo = int(self.sd.def_cfg.get('modelo', {}).get('value', 0))
-        if modelo in (1, 2):
+        if modelo in (1, 2, 3):
             return self._procesar_fase_4p(my_array2, muestras)
         return self._procesar_fase_2p(my_array2, muestras)
 

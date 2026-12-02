@@ -1,4 +1,4 @@
-import sys
+﻿import sys
 import os
 import warnings
 import numpy as np
@@ -22,6 +22,7 @@ from PySide6.QtWidgets import QMessageBox
 from collections import OrderedDict
 import ctypes
 from MIOPATIA_visa import VISA
+from panel_secciones import SeccionesPanel, SHUNT_FIJO
 from MIOPATIA_data import DATA
 from MIOPATIA_BE import BACK_END
 from MIOPATIA_BE import BROWSERS
@@ -115,10 +116,15 @@ class LogicPanel(QtWidgets.QWidget, Ui_PanelPrincipal):
 
         # Los dos modelos 4P comparten la pestaña de configuración.
         self.bg_modelo = Rbutton_group([self.radioButton_modelo_2p, self.radioButton_modelo_4p,
-                                        self.radioButton_modelo_4p_configurable])
+                                        self.radioButton_modelo_4p_configurable,
+                                        self.radioButton_modelo_4p_plus])
+        # setTabVisible(False) de qfluentwidgets desplaza la pestaña actual; se oculta el item directamente
+        def mostrar_tab_secciones(visible):
+            self.tab_config.tabBar.tabItem(2).setVisible(visible)
         def on_modelo_cambiado(btn):
             idx = self.bg_modelo.id(btn)
-            if idx in (0, 1, 2):
+            if idx in (0, 1, 2, 3):
+                mostrar_tab_secciones(idx == 3)
                 self.tab_config.setCurrentIndex(0 if idx == 0 else 1)
                 self.sd.def_cfg['modelo']['value'] = idx
         self.bg_modelo.buttonClicked.connect(on_modelo_cambiado)
@@ -128,10 +134,36 @@ class LogicPanel(QtWidgets.QWidget, Ui_PanelPrincipal):
                 self.radioButton_modelo_2p.setChecked(True)
                 self.sd.def_cfg['modelo']['value'] = 0
             elif idx == 1:
-                if self.bg_modelo.checkedId() not in (1, 2):
+                if self.bg_modelo.checkedId() not in (1, 2, 3):
                     self.radioButton_modelo_4p.setChecked(True)
                 self.sd.def_cfg['modelo']['value'] = self.bg_modelo.checkedId()
         self.tab_config.currentChanged.connect(on_tab_cambiado)
+
+        # Pestaña independiente: configuración por década (tipo ecualizador)
+        self.tab_secciones = SeccionesPanel()
+        self.tab_config.addTab(self.tab_secciones, "Secciones")
+        mostrar_tab_secciones(self.radioButton_modelo_4p_plus.isChecked())
+        def escribir_secciones(direcciones, vectores):
+            try:
+                leidos = self.vi.escribir_secciones(direcciones, vectores)
+                texto = "Vectores escritos: " + ", ".join(f"0x{v:08X}" for v in vectores)
+                if leidos != list(vectores):
+                    texto += "\n\nAVISO, relectura distinta: " + ", ".join("?" if v is None else f"0x{v:08X}" for v in leidos)
+                QMessageBox.information(self, "Secciones", texto)
+            except Exception as e:
+                QMessageBox.warning(self, "Secciones", f"Error al escribir: {e}")
+        self.tab_secciones.escribir.connect(escribir_secciones)
+        self.vi.proveedor_secciones = self.tab_secciones.vectores_defecto
+
+        # Shunt fijo (4P): fija y bloquea los sliders de shunt de las 5 secciones
+        def sincronizar_shunt_secciones(*_):
+            if self.radioButton_shunt_fijo_4p.isChecked():
+                self.tab_secciones.fijar_shunt(SHUNT_FIJO[self.comboBox_shunt_fijo_4p.currentIndex()])
+            else:
+                self.tab_secciones.fijar_shunt(None)
+        self.radioButton_shunt_fijo_4p.toggled.connect(sincronizar_shunt_secciones)
+        self.comboBox_shunt_fijo_4p.currentIndexChanged.connect(sincronizar_shunt_secciones)
+        sincronizar_shunt_secciones()
         
         self.bg_config_cal = Rbutton_group([self.radioButton_config_cal_1, self.radioButton_config_cal_2])
         self.bg_pto_cal    = Rbutton_group([self.radioButton_pto_cal_medidor, self.radioButton_pto_cal_usuario])
