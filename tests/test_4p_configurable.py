@@ -97,11 +97,50 @@ class CompensacionConfigurableTests(unittest.TestCase):
                         self.assertTrue(any(c.startswith('./' + ejecutable + ' ') and c.endswith(' ' + argumento)
                                             for c in comandos), comandos)
 
+    def test_altas_frecuencias_se_envia_en_ambos_barridos(self):
+        ssh = MagicMock()
+        ssh.__getitem__.return_value.return_value = 'OK'
+        self.visa.dv = MagicMock()
+        with patch.object(self.visa, '_get_ssh', return_value=ssh), \
+             patch.object(self.visa, 'tx_txt') as enviar, patch.object(self.visa, 'rx_txt', return_value='0'):
+            for barrido in (0, 1):
+                for estado in (0, 1):
+                    with self.subTest(barrido=barrido, estado=estado):
+                        self.visa.sd.def_cfg['modo_barrido']['value'] = barrido
+                        self.visa.sd.def_cfg['filtro_senales']['value'] = estado
+                        enviar.reset_mock()
+                        self.visa.config_measurement()
+                        enviar.assert_any_call('DIG:PIN LED4,' + str(estado))
+
 
 class SeleccionModeloTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.app = QApplication.instance() or QApplication([])
+
+    def test_altas_frecuencias_inicia_off_y_se_sincroniza(self):
+        datos = crear_datos()
+        datos.def_cfg['filtro_senales']['value'] = 1
+
+        def iniciar_visa(visa, sd, dv):
+            visa.sd, visa.dv, visa._socket, visa._ssh = sd, dv, None, None
+
+        with patch.object(VISA, '__init__', iniciar_visa), patch('MIOPATIA_BE.DB') as db:
+            db.return_value.chequea_ultimos.return_value = (0, 0)
+            panel = LogicPanel(datos)
+            self.assertEqual(panel.groupBox_filtro.title(), 'ALTAS FRECUENCIAS')
+            self.assertEqual(panel.groupBox_filtro_4p.title(), 'ALTAS FRECUENCIAS')
+            self.assertEqual(datos.def_cfg['filtro_senales']['value'], 0)
+            self.assertTrue(panel.radioButton_filtro_OFF.isChecked())
+            self.assertTrue(panel.radioButton_filtro_OFF_4p.isChecked())
+
+            panel.radioButton_filtro_ON_4p.click()
+            self.assertEqual(datos.def_cfg['filtro_senales']['value'], 1)
+            self.assertTrue(panel.radioButton_filtro_ON.isChecked())
+            panel.radioButton_filtro_OFF.click()
+            self.assertEqual(datos.def_cfg['filtro_senales']['value'], 0)
+            self.assertTrue(panel.radioButton_filtro_OFF_4p.isChecked())
+            panel.close()
 
     def test_seleccion_y_restauracion_comparten_pestana(self):
         datos = crear_datos()

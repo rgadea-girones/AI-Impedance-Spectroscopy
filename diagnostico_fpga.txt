@@ -3442,3 +3442,57 @@
 2026-12-02T18:03:32.768430 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dc', 'scpi_service': 'active'}
 2026-12-02T18:03:33.559572 | barrido | t1-t2=0.790s consultas=5 media=158.0ms max=287.1ms
 2026-12-02T18:03:34.322902 | tramos | modelo=3 puntos=220 rango=40.03-1e+06Hz | barrido(t1-t2)=0.790 lecturaRES1(t3-t4)=0.342 lecturaRES2(t4-t5)=0.420 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=1.553
+2026-12-03T14:41:17.809973 | fpgautil: 'Time taken to load BIN is 294.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-12-03T14:41:25.488664 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '0', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dc', 'scpi_service': 'active'}
+2026-12-03T14:41:26.721889 | barrido | t1-t2=1.233s consultas=4 media=308.2ms max=311.1ms
+2026-12-03T14:41:27.538828 | tramos | modelo=3 puntos=220 rango=40.03-1e+06Hz | barrido(t1-t2)=1.233 lecturaRES1(t3-t4)=0.399 lecturaRES2(t4-t5)=0.416 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.050
+2026-12-03T14:41:40.538834 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '0', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dc', 'scpi_service': 'active'}
+2026-12-03T14:41:41.768834 | barrido | t1-t2=1.232s consultas=6 media=205.4ms max=310.1ms
+2026-12-03T14:41:42.492780 | tramos | modelo=3 puntos=220 rango=40.03-1e+06Hz | barrido(t1-t2)=1.232 lecturaRES1(t3-t4)=0.341 lecturaRES2(t4-t5)=0.379 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=1.954
+2026-12-03T14:41:58.281057 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '0', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dc', 'scpi_service': 'active'}
+2026-12-03T14:41:59.022940 | barrido | t1-t2=0.741s consultas=3 media=247.1ms max=380.6ms
+2026-12-03T14:41:59.730712 | tramos | modelo=3 puntos=220 rango=40.03-1e+06Hz | barrido(t1-t2)=0.741 lecturaRES1(t3-t4)=0.332 lecturaRES2(t4-t5)=0.380 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=1.455
+2026-12-03T14:42:09.399000 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dc', 'scpi_service': 'active'}
+2026-12-03T14:42:10.639424 | barrido | t1-t2=1.241s consultas=5 media=248.1ms max=318.8ms
+2026-12-03T14:42:12.501331 | tramos | modelo=3 puntos=220 rango=40.03-1e+06Hz | barrido(t1-t2)=1.241 lecturaRES1(t3-t4)=1.481 lecturaRES2(t4-t5)=0.379 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=3.103
+2026-12-03T14:42:19.534439 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dc', 'scpi_service': 'active'}
+2026-12-03T14:42:20.774127 | barrido | t1-t2=1.240s consultas=4 media=309.9ms max=318.0ms
+2026-12-03T14:42:21.498421 | tramos | modelo=3 puntos=220 rango=40.03-1e+06Hz | barrido(t1-t2)=1.240 lecturaRES1(t3-t4)=0.343 lecturaRES2(t4-t5)=0.379 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=1.964
+2026-12-03T14:42:45.745477 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dc', 'scpi_service': 'active'}
+2026-12-03T14:42:46.485211 | barrido | t1-t2=0.739s consultas=15 media=49.3ms max=100.3ms
+2026-12-03T14:42:47.221131 | tramos | modelo=3 puntos=220 rango=40.03-1e+06Hz | barrido(t1-t2)=0.739 lecturaRES1(t3-t4)=0.334 lecturaRES2(t4-t5)=0.401 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=1.475
+2026-12-03T17:42:24.343784 | fpgautil: 'Time taken to load BIN is 293.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-12-03T17:42:42.738329 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dc', 'scpi_service': 'active'}
+2026-12-03T17:42:43.764996 | barrido | t1-t2=1.026s consultas=4 media=256.6ms max=307.1ms
+2026-12-03T17:42:45.840800 | tramos | modelo=3 puntos=220 rango=40.03-1e+06Hz | barrido(t1-t2)=1.026 lecturaRES1(t3-t4)=0.556 lecturaRES2(t4-t5)=1.523 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=3.107
+2026-12-03T17:43:04.332050 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dc', 'scpi_service': 'active'}
+2026-12-03T17:43:05.576980 | barrido | t1-t2=1.244s consultas=4 media=311.0ms max=322.1ms
+2026-12-03T17:43:06.313176 | tramos | modelo=3 puntos=220 rango=40.03-1e+06Hz | barrido(t1-t2)=1.244 lecturaRES1(t3-t4)=0.328 lecturaRES2(t4-t5)=0.409 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=1.983
+2026-12-03T18:01:18.983105 | fpgautil: 'Time taken to load BIN is 292.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-12-03T18:01:30.667718 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dc', 'scpi_service': 'active'}
+2026-12-03T18:01:31.806118 | barrido | t1-t2=1.138s consultas=4 media=284.4ms max=307.4ms
+2026-12-03T18:01:32.517059 | tramos | modelo=3 puntos=220 rango=40.03-1e+06Hz | barrido(t1-t2)=1.138 lecturaRES1(t3-t4)=0.335 lecturaRES2(t4-t5)=0.382 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=1.855
+2026-12-03T18:01:45.308814 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dc', 'scpi_service': 'active'}
+2026-12-03T18:01:46.300723 | barrido | t1-t2=0.992s consultas=4 media=247.9ms max=321.0ms
+2026-12-03T18:01:47.018240 | tramos | modelo=3 puntos=220 rango=40.03-1e+06Hz | barrido(t1-t2)=0.992 lecturaRES1(t3-t4)=0.331 lecturaRES2(t4-t5)=0.390 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=1.714
+2026-12-03T18:01:53.598614 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dc', 'scpi_service': 'active'}
+2026-12-03T18:01:54.837806 | barrido | t1-t2=1.247s consultas=4 media=311.7ms max=325.0ms
+2026-12-03T18:01:56.129324 | tramos | modelo=3 puntos=220 rango=40.03-1e+06Hz | barrido(t1-t2)=1.247 lecturaRES1(t3-t4)=0.505 lecturaRES2(t4-t5)=0.778 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.532
+2026-12-03T18:02:18.178098 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dc', 'scpi_service': 'active'}
+2026-12-03T18:02:19.421390 | barrido | t1-t2=1.243s consultas=6 media=207.2ms max=307.5ms
+2026-12-03T18:02:20.122508 | tramos | modelo=3 puntos=220 rango=40.03-1e+06Hz | barrido(t1-t2)=1.243 lecturaRES1(t3-t4)=0.330 lecturaRES2(t4-t5)=0.369 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=1.944
+2026-12-04T12:31:36.216992 | fpgautil: 'Time taken to load BIN is 294.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-12-04T12:31:41.239536 | fpgautil: 'Time taken to load BIN is 293.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-12-04T12:31:49.371623 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dc', 'scpi_service': 'active'}
+2026-12-04T12:31:50.508999 | barrido | t1-t2=1.137s consultas=4 media=284.3ms max=307.2ms
+2026-12-04T12:31:52.692181 | tramos | modelo=3 puntos=220 rango=40.03-1e+06Hz | barrido(t1-t2)=1.137 lecturaRES1(t3-t4)=0.961 lecturaRES2(t4-t5)=1.231 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=3.332
+2026-12-04T12:32:20.600643 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dc', 'scpi_service': 'active'}
+2026-12-04T12:32:21.700176 | barrido | t1-t2=1.098s consultas=4 media=274.6ms max=317.2ms
+2026-12-04T12:32:22.444371 | tramos | modelo=3 puntos=220 rango=40.03-1e+06Hz | barrido(t1-t2)=1.098 lecturaRES1(t3-t4)=0.347 lecturaRES2(t4-t5)=0.397 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=1.844
+2026-12-04T12:32:38.428641 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dc', 'scpi_service': 'active'}
+2026-12-04T12:32:39.655311 | barrido | t1-t2=1.227s consultas=4 media=306.8ms max=307.3ms
+2026-12-04T12:32:40.363872 | tramos | modelo=3 puntos=220 rango=40.03-1e+06Hz | barrido(t1-t2)=1.227 lecturaRES1(t3-t4)=0.335 lecturaRES2(t4-t5)=0.379 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=1.944
+2026-12-04T12:33:06.900065 | fpgautil: 'Time taken to load BIN is 292.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-12-04T12:33:12.005020 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dc', 'scpi_service': 'active'}
+2026-12-04T12:33:13.137643 | barrido | t1-t2=1.132s consultas=4 media=282.9ms max=307.2ms
+2026-12-04T12:33:13.877096 | tramos | modelo=2 puntos=220 rango=40.03-1e+06Hz | barrido(t1-t2)=1.132 lecturaRES1(t3-t4)=0.352 lecturaRES2(t4-t5)=0.388 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=1.873

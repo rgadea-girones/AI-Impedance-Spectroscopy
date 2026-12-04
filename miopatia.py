@@ -248,6 +248,7 @@ class LogicPanel(QtWidgets.QWidget, Ui_PanelPrincipal):
                          )
 
         ########### Controls Defaults ############
+        self.sd.def_cfg['filtro_senales']['value'] = 0
         self.be.default_data()
         on_modelo_cambiado(self.bg_modelo.checkedButton())
 

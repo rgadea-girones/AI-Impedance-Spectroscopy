@@ -107,8 +107,8 @@ class ConfiguracionMixin(object):
                 self.tx_txt('DIG:PIN LED'+str(2)+','+str(0))  # 1->debugueo memoria de incrementos   0->no debugueo
                 shunt_fijo_val = 1 if int(self.sd.def_cfg.get('modo_shunt', {}).get('value', 0)) == 1 else 0
                 self.tx_txt('DIG:PIN LED3,' + str(shunt_fijo_val))  # 0-> autoshunt (defecto), 1-> shunt fijo
-                filtro_val = int(self.sd.def_cfg.get('filtro_senales', {}).get('value', 1))
-                self.tx_txt('DIG:PIN LED4,' + str(filtro_val))  # 1-> filtros on, 0-> filtros bypaseados
+                filtro_val = int(self.sd.def_cfg.get('filtro_senales', {}).get('value', 0))
+                self.tx_txt('DIG:PIN LED4,' + str(filtro_val))  # 0: OFF, 1: ON (altas frecuencias)
 
                 self.tx_txt('SOUR1:FUNC ARBITRARY')
             except BrokenPipeError:
@@ -335,8 +335,8 @@ class ConfiguracionMixin(object):
                 self.tx_txt('DIG:PIN LED'+str(2)+','+str(0))  # 1->debugueo memoria de incrementos   0->no debugueo
                 shunt_fijo_val = 1 if int(self.sd.def_cfg.get('modo_shunt', {}).get('value', 0)) == 1 else 0
                 self.tx_txt('DIG:PIN LED3,' + str(shunt_fijo_val))  # 0-> autoshunt (defecto), 1-> shunt fijo
-                filtro_val = int(self.sd.def_cfg.get('filtro_senales', {}).get('value', 1))
-                self.tx_txt('DIG:PIN LED4,' + str(filtro_val))  # 1-> filtros on, 0-> filtros bypaseados
+                filtro_val = int(self.sd.def_cfg.get('filtro_senales', {}).get('value', 0))
+                self.tx_txt('DIG:PIN LED4,' + str(filtro_val))  # 0: OFF, 1: ON (altas frecuencias)
 
                 self.tx_txt('SOUR1:FUNC ARBITRARY')
             except BrokenPipeError:

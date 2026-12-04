@@ -1136,7 +1136,7 @@ class Ui_Form(object):
         self.n_ciclos.setText("")
         self.label_58.setText(QCoreApplication.translate("Form", u"n\u00ba ciclos [0-10]", None))
 
-        self.groupBox_filtro.setTitle(QCoreApplication.translate("Form", u"Filtro de se\u00f1ales", None))
+        self.groupBox_filtro.setTitle(QCoreApplication.translate("Form", u"ALTAS FRECUENCIAS", None))
         self.radioButton_filtro_OFF.setText(QCoreApplication.translate("Form", u"OFF", None))
         self.radioButton_filtro_ON.setText(QCoreApplication.translate("Form", u"ON", None))
 
@@ -1162,7 +1162,7 @@ class Ui_Form(object):
         self.n_ciclos_4p.setText("")
         self.label_58_4p.setText(QCoreApplication.translate("Form", u"n\u00ba ciclos [0-10]", None))
 
-        self.groupBox_filtro_4p.setTitle(QCoreApplication.translate("Form", u"Filtro de se\u00f1ales", None))
+        self.groupBox_filtro_4p.setTitle(QCoreApplication.translate("Form", u"ALTAS FRECUENCIAS", None))
         self.radioButton_filtro_OFF_4p.setText(QCoreApplication.translate("Form", u"OFF", None))
         self.radioButton_filtro_ON_4p.setText(QCoreApplication.translate("Form", u"ON", None))
 
