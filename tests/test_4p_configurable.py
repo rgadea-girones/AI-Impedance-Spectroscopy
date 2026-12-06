@@ -1,6 +1,6 @@
 import os
 import unittest
-from unittest.mock import MagicMock, patch
+from unittest.mock import MagicMock, mock_open, patch
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
@@ -10,6 +10,7 @@ from PySide6.QtWidgets import QApplication
 from MIOPATIA_data import DATA
 from MIOPATIA_visa import VISA
 from miopatia import LogicPanel
+from panel_secciones import DEFECTO, SeccionesPanel, desempaquetar
 
 
 def crear_datos():
@@ -111,6 +112,67 @@ class CompensacionConfigurableTests(unittest.TestCase):
                         enviar.reset_mock()
                         self.visa.config_measurement()
                         enviar.assert_any_call('DIG:PIN LED4,' + str(estado))
+
+
+class SeccionesCiclosTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.app = QApplication.instance() or QApplication([])
+
+    def test_ciclos_reales_y_vectores_conservan_codificacion(self):
+        with patch('panel_secciones.cargar_defectos', return_value=list(DEFECTO)):
+            panel = SeccionesPanel()
+        try:
+            for reales, registro in ((1, 1023), (2, 0), (3, 1), (513, 511)):
+                with self.subTest(reales=reales):
+                    panel.sliders[0][1].setValue(reales)
+                    self.assertEqual(panel.etiquetas[0][1].text(), str(reales))
+                    self.assertIn(f'C{reales} ', panel.ax.texts[0].get_text())
+                    self.assertEqual(panel.valores()[0][1], registro)
+                    self.assertEqual(desempaquetar(panel.vectores()[0])[1], registro)
+            self.assertEqual(panel.sliders[0][1].minimum(), 1)
+            self.assertEqual(panel.sliders[0][1].maximum(), 513)
+            panel.cargar_defecto()
+            self.assertEqual(panel.etiquetas[0][1].text(), '1')
+            self.assertEqual(panel.valores()[0][1], 1023)
+        finally:
+            panel.close()
+
+    def test_defecto_invalido_avisa_y_conserva_los_demas_parametros(self):
+        defectos = list(DEFECTO)
+        defectos[0] = (5, 512, 7, 8)
+        with patch('panel_secciones.cargar_defectos', return_value=defectos), \
+             patch('panel_secciones.QtWidgets.QMessageBox.warning') as aviso:
+            panel = SeccionesPanel()
+        try:
+            aviso.assert_called_once()
+            self.assertEqual(panel.valores()[0], [5, 1023, 7, 8])
+            self.assertEqual(panel.etiquetas[0][1].text(), '1')
+        finally:
+            panel.close()
+
+    def test_consolidar_y_enviar_conservan_valor_del_registro(self):
+        with patch('panel_secciones.cargar_defectos', return_value=list(DEFECTO)):
+            panel = SeccionesPanel()
+        try:
+            panel.sliders[0][1].setValue(1)
+            panel.sliders[1][1].setValue(513)
+            with patch('builtins.open', mock_open()), \
+                 patch('panel_secciones.json.dump') as guardar, \
+                 patch('panel_secciones.QtWidgets.QMessageBox.information'):
+                panel.consolidar()
+            guardados = guardar.call_args.args[0]
+            self.assertEqual([guardados[0][1], guardados[1][1]], [1023, 511])
+            enviados = []
+            panel.escribir.connect(lambda direcciones, vectores: enviados.extend(vectores))
+            panel._enviar()
+            self.assertEqual([desempaquetar(v)[1] for v in enviados[:2]], [1023, 511])
+            panel.sliders[0][1].setValue(2)
+            panel.cargar_defecto()
+            self.assertEqual(panel.sliders[0][1].value(), 1)
+            self.assertEqual(panel.sliders[1][1].value(), 513)
+        finally:
+            panel.close()
 
 
 class SeleccionModeloTests(unittest.TestCase):

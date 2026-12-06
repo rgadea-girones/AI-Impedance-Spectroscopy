@@ -29,6 +29,24 @@ BASE_ASG = 0x40200000
 REGISTROS = [BASE_ASG + o for o in (0x40, 0x48, 0x6C, 0x74, 0x7C)]
 
 
+def ciclos_reales(registro):
+    """Convierte el valor del registro al número de ciclos realizado."""
+    if registro == 1023:
+        return 1
+    if 0 <= registro <= 511:
+        return registro + 2
+    raise ValueError(f"Valor de ciclos no válido: {registro}")
+
+
+def registro_ciclos(ciclos):
+    """Convierte los ciclos reales al valor del registro."""
+    if ciclos == 1:
+        return 1023
+    if 2 <= ciclos <= 513:
+        return ciclos - 2
+    raise ValueError(f"Número de ciclos no válido: {ciclos}")
+
+
 def empaquetar(shunt, ciclos, anchura, decimales):
     """Devuelve el vector de 32 bits (28 bits usados) de una sección."""
     v = 0
@@ -67,6 +85,17 @@ class SeccionesPanel(QtWidgets.QWidget):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.defecto = cargar_defectos()
+        invalidas = [i for i, valores in enumerate(self.defecto)
+                     if valores[1] != 1023 and not 0 <= valores[1] <= 511]
+        if invalidas:
+            for i in invalidas:
+                shunt, _, anchura, decimales = self.defecto[i]
+                self.defecto[i] = (shunt, DEFECTO[i][1], anchura, decimales)
+            nombres = ", ".join(NOMBRES[i] for i in invalidas)
+            QtWidgets.QMessageBox.warning(
+                self, "Secciones",
+                f"Valores de ciclos no válidos en: {nombres}. "
+                "Se usarán los ciclos de fábrica en esas secciones; el archivo guardado no se ha modificado.")
         self.sliders = []
         self.etiquetas = []
 
@@ -87,10 +116,13 @@ class SeccionesPanel(QtWidgets.QWidget):
             col_s, col_e = [], []
             for p, (nom, maximo, _) in enumerate(PARAMS):
                 s = QtWidgets.QSlider(QtCore.Qt.Vertical)
-                s.setRange(0, maximo)
-                s.setValue(self.defecto[c][p])
+                if nom == "ciclos":
+                    s.setRange(1, 513)
+                else:
+                    s.setRange(0, maximo)
+                s.setValue(ciclos_reales(self.defecto[c][p]) if nom == "ciclos" else self.defecto[c][p])
                 s.setMinimumHeight(70)
-                s.setToolTip(nom)
+                s.setToolTip("ciclos reales (1-513)" if nom == "ciclos" else nom)
                 s.setFixedWidth(20)
                 s.valueChanged.connect(self.actualizar)
                 e = QtWidgets.QLabel()
@@ -113,7 +145,7 @@ class SeccionesPanel(QtWidgets.QWidget):
         self.hex_label = QtWidgets.QLabel()
         self.hex_label.setWordWrap(True)
         self.hex_label.setStyleSheet("font-family:Consolas;font-size:7pt")
-        leyenda = QtWidgets.QLabel("S = shunt   C = ciclos   A = anchura   D = decimales")
+        leyenda = QtWidgets.QLabel("S = shunt   C = ciclos reales   A = anchura   D = decimales")
         leyenda.setStyleSheet("font-size:7pt;color:gray")
         leyenda.setWordWrap(True)
         btn_def = QtWidgets.QPushButton("Por defecto")
@@ -154,7 +186,8 @@ class SeccionesPanel(QtWidgets.QWidget):
         self.actualizar()
 
     def valores(self):
-        return [[s.value() for s in col] for col in self.sliders]
+        return [[col[0].value(), registro_ciclos(col[1].value()),
+                 col[2].value(), col[3].value()] for col in self.sliders]
 
     def vectores(self):
         return [empaquetar(*v) for v in self.valores()]
@@ -194,10 +227,10 @@ class SeccionesPanel(QtWidgets.QWidget):
 
     def cargar_defecto(self):
         for col, vals in zip(self.sliders, self.defecto):
-            for s, v in zip(col, vals):
+            for p, (s, v) in enumerate(zip(col, vals)):
                 if s.isEnabled() or s is not col[0]:
                     s.blockSignals(True)
-                    s.setValue(v)
+                    s.setValue(ciclos_reales(v) if p == 1 else v)
                     s.blockSignals(False)
         self.actualizar()
 
@@ -205,7 +238,8 @@ class SeccionesPanel(QtWidgets.QWidget):
         vals = self.valores()
         for c, v in enumerate(vals):
             self.etiquetas[c][0].setText(f"{v[0]:04b}")
-            for p in (1, 2, 3):
+            self.etiquetas[c][1].setText(str(ciclos_reales(v[1])))
+            for p in (2, 3):
                 self.etiquetas[c][p].setText(str(v[p]))
         self.hex_label.setText("  ".join(f"S{i}[0x{REGISTROS[i]:08X}]=0x{x:08X}" for i, x in enumerate(self.vectores())))
         self._dibujar(vals)
@@ -215,7 +249,7 @@ class SeccionesPanel(QtWidgets.QWidget):
         ax.clear()
         for c, v in enumerate(vals):
             ax.axvspan(c, c + 1, color=COLORES[c], alpha=0.35)
-            ax.text(c + 0.5, 0.5, f"{v[0]:04b}\nC{v[1]} A{v[2]}\nD{v[3]}",
+            ax.text(c + 0.5, 0.5, f"{v[0]:04b}\nC{ciclos_reales(v[1])} A{v[2]}\nD{v[3]}",
                     ha="center", va="center", fontsize=6)
         ax.set_xlim(0, 5)
         ax.set_ylim(0, 1)

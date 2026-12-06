@@ -3660,3 +3660,25 @@
 2026-12-06T12:22:46.045053 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dc', 'scpi_service': 'active'}
 2026-12-06T12:22:46.782054 | barrido | t1-t2=0.736s consultas=15 media=49.1ms max=98.0ms
 2026-12-06T12:22:47.528425 | tramos | modelo=3 puntos=220 rango=40.03-1e+06Hz | barrido(t1-t2)=0.736 lecturaRES1(t3-t4)=0.355 lecturaRES2(t4-t5)=0.390 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=1.483
+2026-12-06T13:05:45.631119 | fpgautil: 'Time taken to load BIN is 294.000000 Milli Seconds\n\rBIN FILE loaded through FPGA manager successfully\n\r' | estado: 'operating'
+2026-12-06T13:06:03.397773 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dc', 'scpi_service': 'active'}
+2026-12-06T13:06:04.561682 | barrido | t1-t2=1.174s consultas=5 media=234.8ms max=307.4ms
+2026-12-06T13:06:05.324586 | tramos | modelo=3 puntos=220 rango=40.03-1e+06Hz | barrido(t1-t2)=1.174 lecturaRES1(t3-t4)=0.349 lecturaRES2(t4-t5)=0.402 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=1.927
+2026-12-06T13:06:15.081288 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dc', 'scpi_service': 'active'}
+2026-12-06T13:06:16.307767 | barrido | t1-t2=1.228s consultas=4 media=306.9ms max=309.2ms
+2026-12-06T13:06:17.025633 | tramos | modelo=3 puntos=220 rango=40.03-1e+06Hz | barrido(t1-t2)=1.228 lecturaRES1(t3-t4)=0.334 lecturaRES2(t4-t5)=0.381 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=1.945
+2026-12-06T13:06:27.221325 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dc', 'scpi_service': 'active'}
+2026-12-06T13:06:27.965461 | barrido | t1-t2=0.744s consultas=15 media=49.6ms max=102.4ms
+2026-12-06T13:06:28.674597 | tramos | modelo=3 puntos=220 rango=40.03-1e+06Hz | barrido(t1-t2)=0.744 lecturaRES1(t3-t4)=0.329 lecturaRES2(t4-t5)=0.379 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=1.453
+2026-12-06T13:07:15.069916 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dc', 'scpi_service': 'active'}
+2026-12-06T13:07:16.651019 | barrido | t1-t2=1.580s consultas=6 media=263.4ms max=307.5ms
+2026-12-06T13:07:17.370192 | tramos | modelo=3 puntos=220 rango=40.03-1e+06Hz | barrido(t1-t2)=1.580 lecturaRES1(t3-t4)=0.352 lecturaRES2(t4-t5)=0.369 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=2.304
+2026-12-06T13:07:59.217669 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '1', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dc', 'scpi_service': 'active'}
+2026-12-06T13:08:01.982628 | barrido | t1-t2=2.764s consultas=12 media=230.4ms max=355.1ms
+2026-12-06T13:08:02.715243 | tramos | modelo=3 puntos=220 rango=40.03-1e+06Hz | barrido(t1-t2)=2.764 lecturaRES1(t3-t4)=0.340 lecturaRES2(t4-t5)=0.390 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=3.496
+2026-12-06T13:08:30.540328 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dc', 'scpi_service': 'active'}
+2026-12-06T13:08:33.311888 | barrido | t1-t2=2.775s consultas=12 media=231.2ms max=307.6ms
+2026-12-06T13:08:34.069688 | tramos | modelo=3 puntos=220 rango=40.03-1e+06Hz | barrido(t1-t2)=2.775 lecturaRES1(t3-t4)=0.334 lecturaRES2(t4-t5)=0.417 calculo(t5-t10)=0.000 final(t10-t11)=0.000 total=3.528
+2026-12-06T13:09:32.586055 | inicio | {'LED0': '0', 'LED1': '0', 'LED2': '0', 'LED3': '1', 'LED4': '0', 'DIO7_P': '0', 'ERR': '0,"No error"', 'n_ciclos': '0x00000000', 'muestras': '0x000000dc', 'scpi_service': 'active'}
+2026-12-06T13:09:35.981829 | barrido | t1-t2=3.397s consultas=13 media=261.3ms max=324.5ms
+2026-12-06T13:09:36.681733 | tramos | modelo=3 puntos=220 rango=40.03-1e+06Hz | barrido(t1-t2)=3.397 lecturaRES1(t3-t4)=0.326 lecturaRES2(t4-t5)=0.378 calculo(t5-t10)=0.001 final(t10-t11)=0.000 total=4.104
