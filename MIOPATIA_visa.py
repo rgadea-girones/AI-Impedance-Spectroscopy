@@ -110,7 +110,7 @@ class VISA(ConfiguracionMixin, CalibracionMixin):
                 bitstream = "/root/nuevas_imagenes_fpga/ciaico_4p_version8c.bin"
                 self.dv.append_plus("Cargando bitstream 4 Puntas (4P)...")
             elif modelo == 3:
-                bitstream = "/root/nuevas_imagenes_fpga/ciaico_4p_version9cc.bin"
+                bitstream = "/root/nuevas_imagenes_fpga/ciaico_4p_version11cc.bin"
                 self.dv.append_plus("Cargando bitstream 4 Puntas configurable plus...")
             else:
                 bitstream = "/root/nuevas_imagenes_fpga/ciaico_2p_version5.bin"
