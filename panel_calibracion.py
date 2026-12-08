@@ -7,6 +7,7 @@ parámetros físicos, persistencia en JSON y comparación visual Cruda vs. Autoc
 
 from __future__ import annotations
 
+import csv
 import os
 import numpy as np
 from PySide6 import QtCore, QtWidgets
@@ -19,6 +20,7 @@ from matplotlib.figure import Figure
 from calibracion_analitica import (
     ARCHIVO_CALIBRACION_DEFECTO,
     BANCO_SHUNT_HARDWARE,
+    BANCO_SHUNT_SIMULACION_V4,
     ParametrosAFE,
     calibrar_k_adc_flash,
 )
@@ -163,11 +165,18 @@ class CalibracionPanel(QtWidgets.QWidget):
         self.btn_fabrica = QtWidgets.QPushButton("Valores de fábrica")
         self.btn_fabrica.clicked.connect(self.restaurar_fabrica)
 
+        self.btn_cargar_sim = QtWidgets.QPushButton("Probar con CSV simulación v4 (offline)")
+        self.btn_cargar_sim.setToolTip(
+            "Carga un CSV de simulación Symphony/Nettype v4 (con modulo_b y curva Golden) para probar sin Red Pitaya."
+        )
+        self.btn_cargar_sim.clicked.connect(self.cargar_simulacion_v4_dialogo)
+
         grid_btn.addWidget(self.btn_aplicar, 0, 0, 1, 2)
         grid_btn.addWidget(self.btn_consolidar, 1, 0)
         grid_btn.addWidget(self.btn_fabrica, 1, 1)
         grid_btn.addWidget(self.btn_cargar, 2, 0)
         grid_btn.addWidget(self.btn_guardar, 2, 1)
+        grid_btn.addWidget(self.btn_cargar_sim, 3, 0, 1, 2)
         lay_izq.addLayout(grid_btn)
         lay_izq.addStretch(1)
 
@@ -371,6 +380,85 @@ class CalibracionPanel(QtWidgets.QWidget):
             if len(getattr(self.sd, "freq", [])) > 0:
                 self.aplicar_a_medida_actual()
 
+    def cargar_simulacion_v4_csv(self, ruta: str, medida: int = 0) -> bool:
+        """Carga un CSV del banco de simulación v4 (sujeto 0 crudo + modulo_b + sujeto 2 Golden)."""
+        s0, s2 = [], []
+        with open(ruta, newline="", encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                if int(row.get("medida", -1)) != medida:
+                    continue
+                sujeto = int(row.get("sujeto", -1))
+                if sujeto == 0:
+                    s0.append(row)
+                elif sujeto == 2:
+                    s2.append(row)
+        if not s0:
+            return False
+
+        freq = np.array([float(r["frecuencia"]) for r in s0], dtype=float)
+        z_raw = np.array([float(r["modulo"]) for r in s0], dtype=float)
+        fase_raw_rad = np.deg2rad(np.array([float(r["fase"]) for r in s0], dtype=float))
+        mag_i_raw = np.array([float(r["modulo_b"]) for r in s0], dtype=float)
+
+        estados_sw = np.where(freq < 10000.0, 0b0001, np.where(freq < 100000.0, 0b0011, 0b0110))
+        shunt_eff = np.where(freq < 10000.0, 2000.0, np.where(freq < 100000.0, 667.67, 333.33))
+
+        self.sd.freq = freq
+        self.sd.Z_mod_raw = z_raw
+        self.sd.Z_fase_raw = fase_raw_rad
+        self.sd.Z_mod_data = z_raw.copy()
+        self.sd.Z_fase_data = fase_raw_rad.copy()
+        self.sd.estados_shunt_medida = estados_sw
+        self.sd.shunt_nominal_override = shunt_eff
+        self.sd.mag_i_raw = mag_i_raw if np.any(mag_i_raw > 0.0) else None
+
+        if s2:
+            mapa_g = {round(float(r["frecuencia"]), 3): (float(r["modulo"]), float(r["fase"])) for r in s2}
+            g_mag, g_fase = [], []
+            for f_hz in freq:
+                val = mapa_g.get(round(float(f_hz), 3))
+                if val is None:
+                    g_mag.append(np.nan)
+                    g_fase.append(np.nan)
+                else:
+                    g_mag.append(val[0])
+                    g_fase.append(np.deg2rad(val[1]))
+            self.sd.Z_mod_golden = np.array(g_mag, dtype=float)
+            self.sd.Z_fase_golden = np.array(g_fase, dtype=float)
+        else:
+            self.sd.Z_mod_golden = None
+            self.sd.Z_fase_golden = None
+
+        params = self.leer_params()
+        params.activa = True
+        params.usar_flash_r_contact = True
+        params.r_banco = BANCO_SHUNT_SIMULACION_V4
+        self.cargar_desde_params(params)
+        self.aplicar_a_medida_actual()
+        return True
+
+    def cargar_simulacion_v4_dialogo(self):
+        carpeta_sim = os.path.normpath(
+            os.path.join(
+                os.path.dirname(os.path.abspath(__file__)),
+                "..",
+                "concepto_correlacion_sympony_altas_frecuencias2_dispersiones",
+                "sim",
+                "resultados",
+            )
+        )
+        inicio = carpeta_sim if os.path.isdir(carpeta_sim) else ""
+        ruta, _ = QtWidgets.QFileDialog.getOpenFileName(
+            self, "Seleccionar CSV de simulación v4", inicio, "CSV (*.csv)"
+        )
+        if ruta and os.path.isfile(ruta):
+            if not self.cargar_simulacion_v4_csv(ruta):
+                QtWidgets.QMessageBox.warning(
+                    self,
+                    "Simulación v4",
+                    "El CSV seleccionado no tiene el formato esperado (columnas sujeto, medida, frecuencia, modulo, fase, modulo_b).",
+                )
+
     def actualizar_grafica(self):
         """Dibuja la comparativa Cruda vs. Autocalibrada (|Z| y Fase en grados)."""
         self.ax_mag.clear()
@@ -403,6 +491,14 @@ class CalibracionPanel(QtWidgets.QWidget):
         etiqueta = "Autocalibrada (inversión analítica)" if activa else "Activa (sin autocalibrar)"
         self.ax_mag.semilogx(freq, z_act, "-", color="#2563eb", linewidth=1.8, label=etiqueta)
         self.ax_fase.semilogx(freq, np.rad2deg(fase_act_rad), "-", color="#dc2626", linewidth=1.8, label=etiqueta)
+
+        z_gold = getattr(self.sd, "Z_mod_golden", None)
+        f_gold = getattr(self.sd, "Z_fase_golden", None)
+        if z_gold is not None and f_gold is not None and len(z_gold) == len(freq):
+            self.ax_mag.semilogx(freq, z_gold, ":", color="#16a34a", linewidth=2.0, label="Golden (referencia)")
+            self.ax_fase.semilogx(
+                freq, np.rad2deg(f_gold), ":", color="#16a34a", linewidth=2.0, label="Golden (referencia)"
+            )
 
         self.ax_mag.set_ylabel("|Z| (Ω)")
         self.ax_mag.set_title("Comparativa Espectro Crudo vs. Inversión Matemática")

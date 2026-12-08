@@ -251,6 +251,18 @@ class CalibracionIntegracionYUITests(unittest.TestCase):
         self.assertAlmostEqual(self.sd.calibracion_params.k_adc_flash, k_real, places=15)
         self.assertIn("6.4200e-10", panel.lbl_k_adc.text())
 
+    def test_cargar_simulacion_v4_en_panel_muestra_flash_y_golden(self):
+        if not os.path.isfile(CSV_SYMPHONY_V4):
+            self.skipTest(f"CSV de referencia v4 no encontrado: {CSV_SYMPHONY_V4}")
+        panel = CalibracionPanel(self.sd, visa=self.visa, backend=None)
+        ok = panel.cargar_simulacion_v4_csv(CSV_SYMPHONY_V4, medida=0)
+        self.assertTrue(ok)
+        self.assertTrue(panel.chk_activa.isChecked())
+        self.assertIsNotNone(self.sd.ultimo_resultado_cal)
+        self.assertEqual(self.sd.ultimo_resultado_cal.origen_r_contact, "flash")
+        self.assertIsNotNone(self.sd.Z_mod_golden)
+        self.assertEqual(len(self.sd.Z_mod_golden), len(self.sd.freq))
+
 
 if __name__ == "__main__":
     unittest.main()

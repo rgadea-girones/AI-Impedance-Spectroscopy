@@ -130,6 +130,9 @@ class CalibracionMixin(object):
         self.sd.Z_fase_raw = np.asarray(PHASE_sin_comprimir, dtype=float)[mascara_valida]
         self.sd.estados_shunt_medida = estados_base[mascara_valida]
         self.sd.mag_i_raw = None if mag_i_base is None else mag_i_base[mascara_valida]
+        self.sd.shunt_nominal_override = None
+        self.sd.Z_mod_golden = None
+        self.sd.Z_fase_golden = None
 
         # Sincronizar V_gen con la amplitud configurada en GUI para extracción Flash
         vosc = float(self.sd.def_cfg.get("vosc", {}).get("value", 0.5))
@@ -165,12 +168,17 @@ class CalibracionMixin(object):
             if mag_i_raw is not None and len(mag_i_raw) != len(freq):
                 mag_i_raw = None
 
+            shunt_override = getattr(self.sd, "shunt_nominal_override", None)
+            if shunt_override is not None and len(shunt_override) != len(freq):
+                shunt_override = None
+
             res = invertir_espectro_analitico(
                 freq_hz=freq,
                 z_mod_raw=z_raw,
                 z_fase_rad_raw=fase_raw,
                 estados_shunt=estados_sw,
                 params=params,
+                shunt_nominal_override=shunt_override,
                 mag_i_raw=mag_i_raw,
             )
             self.sd.ultimo_resultado_cal = res
