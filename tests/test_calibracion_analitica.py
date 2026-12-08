@@ -17,6 +17,7 @@ from calibracion_analitica import (
     ParametrosAFE,
     calcular_shunt_nominal,
     calcular_shunt_real,
+    calibrar_k_adc_flash,
     extraer_r_contact_flash,
     invertir_espectro_analitico,
     normalizar_fase_deg,
@@ -68,6 +69,30 @@ class CalibracionAnaliticaCoreTests(unittest.TestCase):
         self.assertAlmostEqual(normalizar_fase_deg(185.0), -175.0)
         self.assertAlmostEqual(normalizar_fase_deg(-185.0), 175.0)
         self.assertAlmostEqual(normalizar_fase_deg(-180.0), 180.0)
+
+    def test_calibrar_k_adc_flash_con_r11_1k(self):
+        # Simula una placa física cuyo factor real k_real difiere del valor nominal v4
+        k_real = 7.85e-10
+        params = ParametrosAFE(activa=True, v_gen_amp_v=0.5, r_in_tia_inv=50.0)
+        freq = np.array([40.0, 50.0, 63.0, 100.0, 1000.0])
+        r_patron = 1000.0  # R11 = 1 kOhm en AFE_ver05.kicad_sch
+        z_patron = np.full_like(freq, r_patron)
+        i_patron = params.v_gen_amp_v / (r_patron + params.r_in_tia_inv)
+        mag_i_patron = i_patron / (k_real * freq)
+
+        res = calibrar_k_adc_flash(freq, z_patron, mag_i_patron, r_patron_ohm=r_patron, params=params)
+        self.assertEqual(res.n_puntos, 3)
+        self.assertAlmostEqual(res.k_adc_flash, k_real, places=15)
+        self.assertAlmostEqual(res.r_contact_residual_ohm, 0.0, places=6)
+
+        # Con el k_adc_flash calibrado, al medir una muestra con R_contact = 150 kOhm debe extraer 150 kOhm exactos
+        params.k_adc_flash = res.k_adc_flash
+        r_tej = 20000.0
+        r_cont_true = 150000.0
+        i_muestra = params.v_gen_amp_v / (2.0 * r_cont_true + r_tej + params.r_in_tia_inv)
+        mag_i_muestra = i_muestra / (k_real * freq)
+        r_extraido = extraer_r_contact_flash(freq, np.full_like(freq, r_tej), mag_i_muestra, params)
+        self.assertAlmostEqual(r_extraido, r_cont_true, places=4)
 
     def test_json_roundtrip(self):
         params = ParametrosAFE(
@@ -205,6 +230,26 @@ class CalibracionIntegracionYUITests(unittest.TestCase):
         np.testing.assert_allclose(self.sd.Z_fase_data, fase_raw)
         np.testing.assert_allclose(self.sd.R_data, z_raw * np.cos(fase_raw))
         np.testing.assert_allclose(self.sd.X_data, z_raw * np.sin(fase_raw))
+
+    def test_boton_calibrar_flash_actualiza_k_en_panel(self):
+        k_real = 6.42e-10
+        freq = np.array([45.0, 60.0, 1000.0])
+        self.sd.freq = freq
+        self.sd.Z_mod_raw = np.array([1000.0, 1000.0, 1000.0])
+        self.sd.Z_fase_raw = np.zeros_like(freq)
+        self.sd.Z_mod_data = self.sd.Z_mod_raw.copy()
+        self.sd.Z_fase_data = self.sd.Z_fase_raw.copy()
+        self.sd.estados_shunt_medida = self.visa._estados_shunt_por_frecuencia(freq)
+        self.sd.def_cfg["vosc"]["value"] = 0.5
+        self.sd.mag_i_raw = (0.5 / 1050.0) / (k_real * freq)
+        self.sd.calibracion_params = ParametrosAFE(activa=True, r_in_tia_inv=50.0)
+
+        panel = CalibracionPanel(self.sd, visa=self.visa, backend=None)
+        self.assertAlmostEqual(panel.sp_r_patron.value(), 1000.0)
+        res = panel.calibrar_flash_con_patron(mostrar_dialogo=False)
+        self.assertIsNotNone(res)
+        self.assertAlmostEqual(self.sd.calibracion_params.k_adc_flash, k_real, places=15)
+        self.assertIn("6.4200e-10", panel.lbl_k_adc.text())
 
 
 if __name__ == "__main__":

@@ -20,6 +20,7 @@ from calibracion_analitica import (
     ARCHIVO_CALIBRACION_DEFECTO,
     BANCO_SHUNT_HARDWARE,
     ParametrosAFE,
+    calibrar_k_adc_flash,
 )
 
 
@@ -34,7 +35,7 @@ class CalibracionPanel(QtWidgets.QWidget):
         self.sd = data
         self.vi = visa
         self.be = backend
-        self._bloqueando_ui = False
+        self._bloqueando_ui = True
 
         if not hasattr(self.sd, "calibracion_params") or self.sd.calibracion_params is None:
             self.sd.calibracion_params = ParametrosAFE.cargar_json()
@@ -127,6 +128,21 @@ class CalibracionPanel(QtWidgets.QWidget):
         form_cont.addRow("R_contact manual/respaldo:", self.sp_r_contact)
         form_cont.addRow("C_p parásita contacto:", self.sp_c_p)
         form_cont.addRow("R_in TIA inversora:", self.sp_r_tia_inv)
+
+        # Calibración en banco de k_adc_flash usando la resistencia patrón (p. ej. R11 = 1 kΩ)
+        self.sp_r_patron = self._crear_spin(1.0, 1000000.0, 1, 100.0, "Ω")
+        self.sp_r_patron.setValue(1000.0)
+        self.sp_r_patron.setToolTip("Resistencia patrón conocida entre terminales (R11 = 1 kΩ en AFE_ver05).")
+        self.lbl_k_adc = QtWidgets.QLabel("5.234e-10")
+        self.lbl_k_adc.setStyleSheet("font-family: Consolas; font-weight: bold;")
+        self.btn_calibrar_flash = QtWidgets.QPushButton("Calibrar k_adc_flash con R patrón")
+        self.btn_calibrar_flash.setToolTip(
+            "Conecta R patrón (p. ej. R11 = 1 kΩ), realiza una medida con f < 80 Hz y pulsa este botón."
+        )
+        self.btn_calibrar_flash.clicked.connect(self.calibrar_flash_con_patron)
+        form_cont.addRow("R patrón (R11):", self.sp_r_patron)
+        form_cont.addRow("k_adc_flash activo:", self.lbl_k_adc)
+        form_cont.addRow(self.btn_calibrar_flash)
         lay_izq.addWidget(grp_cont)
 
         # Botones de acción
@@ -194,6 +210,7 @@ class CalibracionPanel(QtWidgets.QWidget):
         """Construye un `ParametrosAFE` con los valores actuales de la interfaz."""
         prev = getattr(self.sd, "calibracion_params", None)
         r_banco = prev.r_banco if isinstance(prev, ParametrosAFE) else BANCO_SHUNT_HARDWARE
+        k_adc_flash = prev.k_adc_flash if isinstance(prev, ParametrosAFE) else 5.234e-10
         vosc = float(self.sd.def_cfg.get("vosc", {}).get("value", 0.5)) if hasattr(self.sd, "def_cfg") and isinstance(self.sd.def_cfg, dict) else 0.5
         return ParametrosAFE(
             activa=self.chk_activa.isChecked(),
@@ -211,6 +228,7 @@ class CalibracionPanel(QtWidgets.QWidget):
             c_p=self.sp_c_p.value() * 1.0e-12,
             r_contact_manual=self.sp_r_contact.value() * 1.0e3,
             usar_flash_r_contact=self.chk_flash.isChecked(),
+            k_adc_flash=k_adc_flash,
             v_gen_amp_v=vosc,
             r_banco=r_banco,
         )
@@ -234,6 +252,7 @@ class CalibracionPanel(QtWidgets.QWidget):
             self.sp_r_contact.setValue(params.r_contact_manual / 1.0e3)
             self.sp_c_p.setValue(params.c_p / 1.0e-12)
             self.sp_r_tia_inv.setValue(params.r_in_tia_inv)
+            self.lbl_k_adc.setText(f"{params.k_adc_flash:.4e}")
             self.sd.calibracion_params = params
         finally:
             self._bloqueando_ui = False
@@ -272,6 +291,39 @@ class CalibracionPanel(QtWidgets.QWidget):
         self.lbl_estado.setStyleSheet(
             "padding: 6px; border-radius: 4px; background: #dcfce7; color: #166534; font-weight: bold;"
         )
+
+    def calibrar_flash_con_patron(self, mostrar_dialogo: bool = True):
+        """Calibra `k_adc_flash` a partir de la medida actual sobre una R patrón (p. ej. R11 = 1 kΩ)."""
+        params = self.leer_params()
+        r_patron = float(self.sp_r_patron.value())
+        try:
+            res = calibrar_k_adc_flash(
+                freq_hz=getattr(self.sd, "freq", []),
+                z_mod_raw=getattr(self.sd, "Z_mod_raw", []),
+                mag_i_raw=getattr(self.sd, "mag_i_raw", None),
+                r_patron_ohm=r_patron,
+                params=params,
+            )
+        except ValueError as exc:
+            if mostrar_dialogo:
+                QtWidgets.QMessageBox.warning(self, "Calibración Flash (k_adc_flash)", str(exc))
+            return None
+
+        params.k_adc_flash = res.k_adc_flash
+        self.cargar_desde_params(params)
+        if len(getattr(self.sd, "freq", [])) > 0:
+            self.aplicar_a_medida_actual()
+        if mostrar_dialogo:
+            QtWidgets.QMessageBox.information(
+                self,
+                "Calibración Flash completada",
+                f"k_adc_flash calibrado = {res.k_adc_flash:.6e}\n"
+                f"Puntos usados (< {params.f_max_flash_hz:.0f} Hz): {res.n_puntos}\n"
+                f"R patrón: {res.r_patron_ohm:.1f} Ω\n"
+                f"R_contact residual sobre patrón: {res.r_contact_residual_ohm:.1f} Ω\n\n"
+                "Pulsa 'Guardar como defecto' para conservar esta constante en futuras sesiones.",
+            )
+        return res
 
     def aplicar_a_medida_actual(self):
         """Aplica (o desactiva) la autocalibración sobre los datos actuales en memoria."""

@@ -175,6 +175,62 @@ def extraer_r_contact_flash(
     return max(0.0, (z_bucle - z[idx] - params.r_in_tia_inv) / 2.0)
 
 
+@dataclass
+class ResultadoCalibracionFlash:
+    """Resultado de calibrar `k_adc_flash` usando una resistencia patrón conocida (p. ej. R11 = 1 kΩ)."""
+
+    k_adc_flash: float
+    n_puntos: int
+    r_patron_ohm: float
+    r_contact_residual_ohm: float
+
+
+def calibrar_k_adc_flash(
+    freq_hz: Iterable[float],
+    z_mod_raw: Iterable[float],
+    mag_i_raw: Optional[Iterable[float]],
+    r_patron_ohm: float,
+    params: ParametrosAFE,
+) -> ResultadoCalibracionFlash:
+    """Calcula `k_adc_flash` midiendo una resistencia patrón conocida (R_contact ≈ 0).
+
+    En baja frecuencia (0 < f < params.f_max_flash_hz), la corriente esperada por el lazo es:
+        I_esp = V_gen / (R_patron + R_in_tia_inv)
+    y como I_shunt = mag_I_raw * k_adc_flash * f, se obtiene la mediana robusta:
+        k_adc_flash = median(I_esp / (mag_I_raw * f))
+    """
+    if r_patron_ohm <= 0.0:
+        raise ValueError("La resistencia patrón debe ser positiva (> 0 ohm)")
+    if mag_i_raw is None:
+        raise ValueError(
+            "La medida actual no contiene MODULOB (0x40230000). "
+            "Se necesita un bitstream con soporte de MODULOB para calibrar k_adc_flash."
+        )
+
+    f = np.asarray(freq_hz, dtype=float)
+    z = np.asarray(z_mod_raw, dtype=float)
+    mi = np.asarray(mag_i_raw, dtype=float)
+    mask = (f > 0.0) & (f < params.f_max_flash_hz) & (mi > 0.0) & np.isfinite(z) & np.isfinite(mi)
+    if not np.any(mask):
+        raise ValueError(
+            f"No hay puntos válidos por debajo de {params.f_max_flash_hz:.1f} Hz con MODULOB > 0."
+        )
+
+    z_bucle_esp = float(r_patron_ohm) + float(params.r_in_tia_inv)
+    i_esp = float(params.v_gen_amp_v) / z_bucle_esp
+    k_por_punto = i_esp / (mi[mask] * f[mask])
+    k_calibrado = float(np.median(k_por_punto))
+
+    params_tmp = ParametrosAFE.from_dict({**params.to_dict(), "k_adc_flash": k_calibrado})
+    r_res = extraer_r_contact_flash(f, z, mi, params_tmp)
+    return ResultadoCalibracionFlash(
+        k_adc_flash=k_calibrado,
+        n_puntos=int(np.sum(mask)),
+        r_patron_ohm=float(r_patron_ohm),
+        r_contact_residual_ohm=0.0 if r_res is None else float(r_res),
+    )
+
+
 def _r_contact_por_punto(
     freq_hz: np.ndarray,
     z_mod_raw: np.ndarray,
