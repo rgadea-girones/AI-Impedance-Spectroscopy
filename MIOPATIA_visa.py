@@ -1379,58 +1379,18 @@ class VISA(ConfiguracionMixin, CalibracionMixin):
 
                 # Enable output
                 iteracion=1
-                Z_sin_comprimir = self._procesar_modulo(my_array, muestras)
-                PHASE_sin_comprimir = self._procesar_fase(my_array2, muestras)
-                PHASE=np.ma.masked_where((Z_sin_comprimir==0.0),PHASE_sin_comprimir) 
-                self.sd.freq=np.ma.masked_where((Z_sin_comprimir==0.0),self.frecuencias) 
-                Z = np.ma.masked_where((Z_sin_comprimir==0.0),Z_sin_comprimir) 
-
-                ##ATENCION NO HAGO NINGUNA INTERPOLACION DE LOS DATOS, SOLO LOS COMPRIMO
-
-                prePHASE=PHASE.compressed()
-                self.sd.freq=self.sd.freq.compressed()
-                preZ = Z.compressed()
-
-                            # ahora aplico una forma de smooth; pero mejor hacerlo en la imagen , no sobre los datos
-                # if (smooth==0):
-                #     PHASE = np.cumsum(prePHASE, dtype=float)
-                #     Z=np.cumsum(preZ, dtype=float)
-                #     PHASE[k:] = PHASE[k:] - PHASE[:-k]
-                #     Z[k:] = Z[k:] - Z[:-k]
-                #     PHASE=PHASE[k - 1:] / k
-
-                #     Z=Z[k - 1:] / k
-                #     self.sd.freq=self.sd.freq[k-1:]
-                # else:
-                #     PHASE=prePHASE
-                # # self.sd.freq=frecuencias
-                #     Z = preZ
-
-                PHASE=prePHASE
-                Z=preZ
+                params_cal = getattr(self.sd, "calibracion_params", None)
+                modelo_act = int(self.sd.def_cfg.get('modelo', {}).get('value', 0))
+                buff_modb = None
+                if (params_cal is not None and params_cal.activa and params_cal.usar_flash_r_contact
+                        and modelo_act in (1, 2, 3)):
+                    n_modb = 512 if self.sd.def_cfg['modo_barrido']['value'] == 1 else 256
+                    buff_modb = self.leer_modulo_b_opcional(num_samples=n_modb, decimation=decimation)
 
                 t10=pc()
-                self.sd.R_data = Z*np.cos(PHASE*np.pi/180)
-                self.sd.X_data = Z*np.sin(PHASE*np.pi/180)
-
-                # Compute Err, Eri, Er_mod, Er_fase_data
-                # First create frequency array based on actual gui conditions
-                # The freq array will not be changed until next data acquisition even if GUI changes
-
-
-                complex_aux         = self.sd.R_data + self.sd.X_data*1j
-                self.sd.Z_mod_data  = Z
-                self.sd.Z_fase_data = PHASE
-                # las proximas lineas deben de descomentarse cuando haya eliminado los outliers
-                admitance_aux       = 1./complex_aux
-                G_data              = np.real(admitance_aux)
-                Cp_data             = np.imag(admitance_aux)/(2*np.pi*self.sd.freq)
-                self.sd.Err_data    = Cp_data/self.sd.Co
-                self.sd.Eri_data    = G_data/(self.sd.Co*(2*np.pi*self.sd.freq));
-                E_data              = self.sd.Err_data + -1*self.sd.Eri_data*1j;
-
-                self.sd.Er_mod_data  = np.abs(E_data);
-                self.sd.Er_fase_data = np.angle(E_data);
+                self._finalizar_medida_y_autocalibrar(
+                    my_array, my_array2, muestras, buff_modb=buff_modb, log=log
+                )
                 t11=pc()
 
                 total=t11-t1
@@ -1524,58 +1484,18 @@ class VISA(ConfiguracionMixin, CalibracionMixin):
 
                 # Enable output
                 iteracion=1
-                Z_sin_comprimir = self._procesar_modulo(my_array, muestras)
-                PHASE_sin_comprimir = self._procesar_fase(my_array2, muestras)
-                PHASE=np.ma.masked_where((Z_sin_comprimir==0.0),PHASE_sin_comprimir) 
-                self.sd.freq=np.ma.masked_where((Z_sin_comprimir==0.0),self.frecuencias) 
-                Z = np.ma.masked_where((Z_sin_comprimir==0.0),Z_sin_comprimir) 
-
-                ##ATENCION NO HAGO NINGUNA INTERPOLACION DE LOS DATOS, SOLO LOS COMPRIMO
-
-                prePHASE=PHASE.compressed()
-                self.sd.freq=self.sd.freq.compressed()
-                preZ = Z.compressed()
-
-                            # ahora aplico una forma de smooth; pero mejor hacerlo en la imagen , no sobre los datos
-                # if (smooth==0):
-                #     PHASE = np.cumsum(prePHASE, dtype=float)
-                #     Z=np.cumsum(preZ, dtype=float)
-                #     PHASE[k:] = PHASE[k:] - PHASE[:-k]
-                #     Z[k:] = Z[k:] - Z[:-k]
-                #     PHASE=PHASE[k - 1:] / k
-
-                #     Z=Z[k - 1:] / k
-                #     self.sd.freq=self.sd.freq[k-1:]
-                # else:
-                #     PHASE=prePHASE
-                # # self.sd.freq=frecuencias
-                #     Z = preZ
-
-                PHASE=prePHASE
-                Z=preZ
+                params_cal = getattr(self.sd, "calibracion_params", None)
+                modelo_act = int(self.sd.def_cfg.get('modelo', {}).get('value', 0))
+                buff_modb = None
+                if (params_cal is not None and params_cal.activa and params_cal.usar_flash_r_contact
+                        and modelo_act in (1, 2, 3)):
+                    n_modb = 512 if self.sd.def_cfg['modo_barrido']['value'] == 1 else 256
+                    buff_modb = self.leer_modulo_b_opcional(num_samples=n_modb, decimation=decimation)
 
                 t10=pc()
-                self.sd.R_data = Z*np.cos(PHASE*np.pi/180)
-                self.sd.X_data = Z*np.sin(PHASE*np.pi/180)
-
-                # Compute Err, Eri, Er_mod, Er_fase_data
-                # First create frequency array based on actual gui conditions
-                # The freq array will not be changed until next data acquisition even if GUI changes
-
-
-                complex_aux         = self.sd.R_data + self.sd.X_data*1j
-                self.sd.Z_mod_data  = Z
-                self.sd.Z_fase_data = PHASE
-                # las proximas lineas deben de descomentarse cuando haya eliminado los outliers
-                admitance_aux       = 1./complex_aux
-                G_data              = np.real(admitance_aux)
-                Cp_data             = np.imag(admitance_aux)/(2*np.pi*self.sd.freq)
-                self.sd.Err_data    = Cp_data/self.sd.Co
-                self.sd.Eri_data    = G_data/(self.sd.Co*(2*np.pi*self.sd.freq));
-                E_data              = self.sd.Err_data + -1*self.sd.Eri_data*1j;
-
-                self.sd.Er_mod_data  = np.abs(E_data);
-                self.sd.Er_fase_data = np.angle(E_data);
+                self._finalizar_medida_y_autocalibrar(
+                    my_array, my_array2, muestras, buff_modb=buff_modb, log=log
+                )
                 t11=pc()
                 total=t11-t1
                 self._registrar_tramos(t1, t2, t3, t4, t5, t10, t11)

@@ -1,0 +1,385 @@
+"""Panel gráfico de Autocalibración por Inversión Matemática (AFE 4P Kelvin).
+
+Sustituye la antigua pestaña de calibración GPIB del Agilent 4294A por una interfaz
+moderna en PySide6 orientada al AFE modular de Red Pitaya Gen 2, con edición de
+parámetros físicos, persistencia en JSON y comparación visual Cruda vs. Autocalibrada.
+"""
+
+from __future__ import annotations
+
+import os
+import numpy as np
+from PySide6 import QtCore, QtWidgets
+from matplotlib.backends.backend_qtagg import (
+    FigureCanvasQTAgg as FigureCanvas,
+    NavigationToolbar2QT as NavigationToolbar,
+)
+from matplotlib.figure import Figure
+
+from calibracion_analitica import (
+    ARCHIVO_CALIBRACION_DEFECTO,
+    BANCO_SHUNT_HARDWARE,
+    ParametrosAFE,
+)
+
+
+class CalibracionPanel(QtWidgets.QWidget):
+    """Subinterfaz de la pestaña 'Calibración' para inversión analítica 4P."""
+
+    calibracion_aplicada = QtCore.Signal()
+
+    def __init__(self, data, visa=None, backend=None, parent=None):
+        super().__init__(parent)
+        self.setObjectName("CalibracionPanel")
+        self.sd = data
+        self.vi = visa
+        self.be = backend
+        self._bloqueando_ui = False
+
+        if not hasattr(self.sd, "calibracion_params") or self.sd.calibracion_params is None:
+            self.sd.calibracion_params = ParametrosAFE.cargar_json()
+
+        self._construir_ui()
+        self.cargar_desde_params(self.sd.calibracion_params)
+        self.actualizar_grafica()
+
+    def _crear_spin(self, minimo, maximo, decimales, paso, sufijo=""):
+        sp = QtWidgets.QDoubleSpinBox()
+        sp.setRange(minimo, maximo)
+        sp.setDecimals(decimales)
+        sp.setSingleStep(paso)
+        if sufijo:
+            sp.setSuffix(f" {sufijo}")
+        sp.setMinimumWidth(120)
+        sp.valueChanged.connect(self._on_parametro_cambiado)
+        return sp
+
+    def _construir_ui(self):
+        layout_raiz = QtWidgets.QHBoxLayout(self)
+        layout_raiz.setContentsMargins(12, 12, 12, 12)
+        layout_raiz.setSpacing(12)
+
+        # ---- COLUMNA IZQUIERDA: controles y parámetros físicos ----
+        panel_izq = QtWidgets.QWidget()
+        lay_izq = QtWidgets.QVBoxLayout(panel_izq)
+        lay_izq.setContentsMargins(0, 0, 0, 0)
+        lay_izq.setSpacing(8)
+
+        titulo = QtWidgets.QLabel("Autocalibración por Inversión Matemática (4P Kelvin)")
+        titulo.setStyleSheet("font-size: 13pt; font-weight: bold;")
+        lay_izq.addWidget(titulo)
+
+        self.chk_activa = QtWidgets.QCheckBox("Activar autocalibración analítica en cada medida")
+        self.chk_activa.setStyleSheet("font-weight: bold; font-size: 10pt;")
+        self.chk_activa.stateChanged.connect(self._on_toggle_activa)
+        lay_izq.addWidget(self.chk_activa)
+
+        self.lbl_estado = QtWidgets.QLabel("Estado: Desactivada")
+        self.lbl_estado.setWordWrap(True)
+        self.lbl_estado.setStyleSheet(
+            "padding: 6px; border-radius: 4px; background: #f1f5f9; color: #334155;"
+        )
+        lay_izq.addWidget(self.lbl_estado)
+
+        # Grupo 1: INA AD8421
+        grp_ina = QtWidgets.QGroupBox("Etapa Tensión — INA (AD8421)")
+        form_ina = QtWidgets.QFormLayout(grp_ina)
+        self.sp_r_in_ina = self._crear_spin(0.001, 100.0, 3, 0.1, "TΩ")
+        self.sp_r_bias_ina = self._crear_spin(0.1, 10000.0, 2, 10.0, "MΩ")
+        self.sp_c_in_ina = self._crear_spin(0.0, 100.0, 2, 0.5, "pF")
+        form_ina.addRow("R_in diferencial:", self.sp_r_in_ina)
+        form_ina.addRow("R_bias a masa:", self.sp_r_bias_ina)
+        form_ina.addRow("C_in entrada INA:", self.sp_c_in_ina)
+        lay_izq.addWidget(grp_ina)
+
+        # Grupo 2: TIA AD844 + ADG4612 + ADC
+        grp_tia = QtWidgets.QGroupBox("Etapa Corriente — TIA (AD844) + ADG4612 + ADC")
+        form_tia = QtWidgets.QFormLayout(grp_tia)
+        self.sp_r_in_adc = self._crear_spin(0.01, 100.0, 3, 0.1, "MΩ")
+        self.sp_c_in_adc = self._crear_spin(0.0, 200.0, 2, 1.0, "pF")
+        self.sp_c_f = self._crear_spin(0.0, 100.0, 2, 0.5, "pF")
+        self.sp_c_leak = self._crear_spin(0.0, 100.0, 2, 0.5, "pF")
+        self.sp_r_sw_on = self._crear_spin(0.0, 100.0, 2, 0.5, "Ω")
+        self.sp_c_sw = self._crear_spin(0.0, 100.0, 2, 1.0, "pF")
+        self.sp_delay_ns = self._crear_spin(-200.0, 200.0, 2, 1.0, "ns")
+        form_tia.addRow("R_in ADC:", self.sp_r_in_adc)
+        form_tia.addRow("C_in ADC:", self.sp_c_in_adc)
+        form_tia.addRow("C_f nodo TZ:", self.sp_c_f)
+        form_tia.addRow("C_leak PCB/cable:", self.sp_c_leak)
+        form_tia.addRow("R_ON switch ADG4612:", self.sp_r_sw_on)
+        form_tia.addRow("C_sw por switch ON:", self.sp_c_sw)
+        form_tia.addRow("Compensación retardo:", self.sp_delay_ns)
+        lay_izq.addWidget(grp_tia)
+
+        # Grupo 3: Contactos Electrodo-Tejido
+        grp_cont = QtWidgets.QGroupBox("Contactos Electrodo–Tejido (De-embedding Fv)")
+        form_cont = QtWidgets.QFormLayout(grp_cont)
+        self.chk_flash = QtWidgets.QCheckBox("Extracción Flash automática (< 80 Hz si hay MODULOB)")
+        self.chk_flash.stateChanged.connect(self._on_parametro_cambiado)
+        form_cont.addRow(self.chk_flash)
+
+        self.sp_r_contact = self._crear_spin(0.0, 5000.0, 2, 5.0, "kΩ")
+        self.sp_r_contact.setToolTip(
+            "Valor usado en modo manual o como respaldo cuando el bitstream no expone MODULOB."
+        )
+        self.sp_c_p = self._crear_spin(0.0, 200.0, 2, 0.5, "pF")
+        self.sp_r_tia_inv = self._crear_spin(0.0, 500.0, 1, 5.0, "Ω")
+        form_cont.addRow("R_contact manual/respaldo:", self.sp_r_contact)
+        form_cont.addRow("C_p parásita contacto:", self.sp_c_p)
+        form_cont.addRow("R_in TIA inversora:", self.sp_r_tia_inv)
+        lay_izq.addWidget(grp_cont)
+
+        # Botones de acción
+        grid_btn = QtWidgets.QGridLayout()
+        self.btn_aplicar = QtWidgets.QPushButton("Aplicar a medida actual")
+        self.btn_aplicar.setMinimumHeight(34)
+        self.btn_aplicar.clicked.connect(self.aplicar_a_medida_actual)
+
+        self.btn_consolidar = QtWidgets.QPushButton("Guardar como defecto")
+        self.btn_consolidar.clicked.connect(self.guardar_defecto)
+
+        self.btn_cargar = QtWidgets.QPushButton("Cargar perfil (.json)")
+        self.btn_cargar.clicked.connect(self.cargar_perfil_dialogo)
+
+        self.btn_guardar = QtWidgets.QPushButton("Exportar perfil (.json)")
+        self.btn_guardar.clicked.connect(self.guardar_perfil_dialogo)
+
+        self.btn_fabrica = QtWidgets.QPushButton("Valores de fábrica")
+        self.btn_fabrica.clicked.connect(self.restaurar_fabrica)
+
+        grid_btn.addWidget(self.btn_aplicar, 0, 0, 1, 2)
+        grid_btn.addWidget(self.btn_consolidar, 1, 0)
+        grid_btn.addWidget(self.btn_fabrica, 1, 1)
+        grid_btn.addWidget(self.btn_cargar, 2, 0)
+        grid_btn.addWidget(self.btn_guardar, 2, 1)
+        lay_izq.addLayout(grid_btn)
+        lay_izq.addStretch(1)
+
+        scroll_izq = QtWidgets.QScrollArea()
+        scroll_izq.setWidgetResizable(True)
+        scroll_izq.setHorizontalScrollBarPolicy(QtCore.Qt.ScrollBarAlwaysOff)
+        scroll_izq.setWidget(panel_izq)
+        scroll_izq.setMinimumWidth(370)
+        scroll_izq.setMaximumWidth(450)
+        layout_raiz.addWidget(scroll_izq)
+
+        # ---- COLUMNA DERECHA: gráfica comparativa Cruda vs. Autocalibrada ----
+        panel_der = QtWidgets.QWidget()
+        lay_der = QtWidgets.QVBoxLayout(panel_der)
+        lay_der.setContentsMargins(0, 0, 0, 0)
+        lay_der.setSpacing(6)
+
+        self.fig = Figure(figsize=(6.5, 5.5), dpi=100)
+        self.canvas = FigureCanvas(self.fig)
+        self.toolbar = NavigationToolbar(self.canvas, panel_der)
+        self.ax_mag = self.fig.add_subplot(211)
+        self.ax_fase = self.fig.add_subplot(212, sharex=self.ax_mag)
+
+        lay_der.addWidget(self.toolbar)
+        lay_der.addWidget(self.canvas, stretch=1)
+
+        self.lbl_resumen = QtWidgets.QLabel(
+            "Realiza o carga una medida para comparar el espectro crudo frente a la inversión analítica."
+        )
+        self.lbl_resumen.setWordWrap(True)
+        self.lbl_resumen.setStyleSheet(
+            "font-family: Consolas; font-size: 8.5pt; padding: 6px; "
+            "background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 4px;"
+        )
+        lay_der.addWidget(self.lbl_resumen)
+
+        layout_raiz.addWidget(panel_der, stretch=1)
+
+    def leer_params(self) -> ParametrosAFE:
+        """Construye un `ParametrosAFE` con los valores actuales de la interfaz."""
+        prev = getattr(self.sd, "calibracion_params", None)
+        r_banco = prev.r_banco if isinstance(prev, ParametrosAFE) else BANCO_SHUNT_HARDWARE
+        vosc = float(self.sd.def_cfg.get("vosc", {}).get("value", 0.5)) if hasattr(self.sd, "def_cfg") and isinstance(self.sd.def_cfg, dict) else 0.5
+        return ParametrosAFE(
+            activa=self.chk_activa.isChecked(),
+            r_in_ina=self.sp_r_in_ina.value() * 1.0e12,
+            r_bias_ina=self.sp_r_bias_ina.value() * 1.0e6,
+            c_in_ina=self.sp_c_in_ina.value() * 1.0e-12,
+            r_in_adc=self.sp_r_in_adc.value() * 1.0e6,
+            c_in_adc=self.sp_c_in_adc.value() * 1.0e-12,
+            c_f=self.sp_c_f.value() * 1.0e-12,
+            c_leak=self.sp_c_leak.value() * 1.0e-12,
+            r_sw_on=self.sp_r_sw_on.value(),
+            c_sw=self.sp_c_sw.value() * 1.0e-12,
+            r_in_tia_inv=self.sp_r_tia_inv.value(),
+            delay_ns=self.sp_delay_ns.value(),
+            c_p=self.sp_c_p.value() * 1.0e-12,
+            r_contact_manual=self.sp_r_contact.value() * 1.0e3,
+            usar_flash_r_contact=self.chk_flash.isChecked(),
+            v_gen_amp_v=vosc,
+            r_banco=r_banco,
+        )
+
+    def cargar_desde_params(self, params: ParametrosAFE) -> None:
+        """Sincroniza los controles de la UI con un objeto `ParametrosAFE`."""
+        self._bloqueando_ui = True
+        try:
+            self.chk_activa.setChecked(bool(params.activa))
+            self.sp_r_in_ina.setValue(params.r_in_ina / 1.0e12)
+            self.sp_r_bias_ina.setValue(params.r_bias_ina / 1.0e6)
+            self.sp_c_in_ina.setValue(params.c_in_ina / 1.0e-12)
+            self.sp_r_in_adc.setValue(params.r_in_adc / 1.0e6)
+            self.sp_c_in_adc.setValue(params.c_in_adc / 1.0e-12)
+            self.sp_c_f.setValue(params.c_f / 1.0e-12)
+            self.sp_c_leak.setValue(params.c_leak / 1.0e-12)
+            self.sp_r_sw_on.setValue(params.r_sw_on)
+            self.sp_c_sw.setValue(params.c_sw / 1.0e-12)
+            self.sp_delay_ns.setValue(params.delay_ns)
+            self.chk_flash.setChecked(bool(params.usar_flash_r_contact))
+            self.sp_r_contact.setValue(params.r_contact_manual / 1.0e3)
+            self.sp_c_p.setValue(params.c_p / 1.0e-12)
+            self.sp_r_tia_inv.setValue(params.r_in_tia_inv)
+            self.sd.calibracion_params = params
+        finally:
+            self._bloqueando_ui = False
+        self._refrescar_estado()
+
+    def _on_parametro_cambiado(self, *_):
+        if self._bloqueando_ui:
+            return
+        self.sd.calibracion_params = self.leer_params()
+        self._refrescar_estado()
+
+    def _on_toggle_activa(self, *_):
+        if self._bloqueando_ui:
+            return
+        self.sd.calibracion_params = self.leer_params()
+        self._refrescar_estado()
+        if len(getattr(self.sd, "freq", [])) > 0:
+            self.aplicar_a_medida_actual()
+
+    def _refrescar_estado(self):
+        p = self.sd.calibracion_params
+        res = getattr(self.sd, "ultimo_resultado_cal", None)
+        if not p.activa:
+            self.lbl_estado.setText("Estado: Desactivada (se muestran medidas crudas)")
+            self.lbl_estado.setStyleSheet(
+                "padding: 6px; border-radius: 4px; background: #f1f5f9; color: #334155;"
+            )
+            return
+        if res is not None:
+            origen = "Flash (< 80 Hz)" if res.origen_r_contact == "flash" else "Manual"
+            texto = f"Estado: ACTIVA | R_contact = {res.r_contact_usado / 1e3:.2f} kΩ ({origen})"
+        else:
+            modo = "Flash auto (respaldo manual)" if p.usar_flash_r_contact else "Manual"
+            texto = f"Estado: ACTIVA | Modo R_contact: {modo} ({p.r_contact_manual / 1e3:.2f} kΩ)"
+        self.lbl_estado.setText(texto)
+        self.lbl_estado.setStyleSheet(
+            "padding: 6px; border-radius: 4px; background: #dcfce7; color: #166534; font-weight: bold;"
+        )
+
+    def aplicar_a_medida_actual(self):
+        """Aplica (o desactiva) la autocalibración sobre los datos actuales en memoria."""
+        self.sd.calibracion_params = self.leer_params()
+        if self.vi is not None and hasattr(self.vi, "aplicar_autocalibracion"):
+            self.vi.aplicar_autocalibracion(params=self.sd.calibracion_params)
+        self._refrescar_estado()
+        self.actualizar_grafica()
+        if self.be is not None and hasattr(self.be, "redraw_measure") and len(self.sd.freq) > 0:
+            self.be.redraw_measure()
+        self.calibracion_aplicada.emit()
+
+    def guardar_defecto(self):
+        params = self.leer_params()
+        self.sd.calibracion_params = params
+        params.guardar_json(ARCHIVO_CALIBRACION_DEFECTO)
+        QtWidgets.QMessageBox.information(
+            self,
+            "Calibración Analítica",
+            f"Parámetros guardados por defecto en:\n{ARCHIVO_CALIBRACION_DEFECTO}",
+        )
+
+    def restaurar_fabrica(self):
+        params = ParametrosAFE(activa=self.chk_activa.isChecked())
+        self.cargar_desde_params(params)
+        if len(getattr(self.sd, "freq", [])) > 0:
+            self.aplicar_a_medida_actual()
+
+    def guardar_perfil_dialogo(self):
+        ruta, _ = QtWidgets.QFileDialog.getSaveFileName(
+            self, "Exportar perfil de calibración analítica", "", "JSON (*.json)"
+        )
+        if ruta:
+            params = self.leer_params()
+            self.sd.calibracion_params = params
+            params.guardar_json(ruta)
+
+    def cargar_perfil_dialogo(self):
+        ruta, _ = QtWidgets.QFileDialog.getOpenFileName(
+            self, "Cargar perfil de calibración analítica", "", "JSON (*.json)"
+        )
+        if ruta and os.path.isfile(ruta):
+            params = ParametrosAFE.cargar_json(ruta)
+            self.cargar_desde_params(params)
+            if len(getattr(self.sd, "freq", [])) > 0:
+                self.aplicar_a_medida_actual()
+
+    def actualizar_grafica(self):
+        """Dibuja la comparativa Cruda vs. Autocalibrada (|Z| y Fase en grados)."""
+        self.ax_mag.clear()
+        self.ax_fase.clear()
+
+        freq = np.asarray(getattr(self.sd, "freq", []), dtype=float)
+        z_raw = np.asarray(getattr(self.sd, "Z_mod_raw", []), dtype=float)
+        fase_raw_rad = np.asarray(getattr(self.sd, "Z_fase_raw", []), dtype=float)
+        z_act = np.asarray(getattr(self.sd, "Z_mod_data", []), dtype=float)
+        fase_act_rad = np.asarray(getattr(self.sd, "Z_fase_data", []), dtype=float)
+
+        if len(freq) == 0 or len(z_act) != len(freq):
+            self.ax_mag.set_title("Módulo |Z| (Ω) — Sin medida cargada")
+            self.ax_fase.set_title("Fase (°)")
+            self.ax_mag.grid(True, alpha=0.3)
+            self.ax_fase.grid(True, alpha=0.3)
+            self.fig.tight_layout()
+            self.canvas.draw()
+            return
+
+        tiene_raw = len(z_raw) == len(freq) and len(fase_raw_rad) == len(freq)
+        activa = bool(self.sd.calibracion_params.activa)
+
+        if tiene_raw:
+            self.ax_mag.semilogx(freq, z_raw, "--", color="#64748b", linewidth=1.3, label="Cruda (raw)")
+            self.ax_fase.semilogx(
+                freq, np.rad2deg(fase_raw_rad), "--", color="#64748b", linewidth=1.3, label="Cruda (raw)"
+            )
+
+        etiqueta = "Autocalibrada (inversión analítica)" if activa else "Activa (sin autocalibrar)"
+        self.ax_mag.semilogx(freq, z_act, "-", color="#2563eb", linewidth=1.8, label=etiqueta)
+        self.ax_fase.semilogx(freq, np.rad2deg(fase_act_rad), "-", color="#dc2626", linewidth=1.8, label=etiqueta)
+
+        self.ax_mag.set_ylabel("|Z| (Ω)")
+        self.ax_mag.set_title("Comparativa Espectro Crudo vs. Inversión Matemática")
+        self.ax_mag.grid(True, which="both", alpha=0.3)
+        self.ax_mag.legend(loc="best", fontsize=8)
+
+        self.ax_fase.set_xlabel("Frecuencia (Hz)")
+        self.ax_fase.set_ylabel("Fase (°)")
+        self.ax_fase.grid(True, which="both", alpha=0.3)
+        self.ax_fase.legend(loc="best", fontsize=8)
+
+        self.fig.tight_layout()
+        self.canvas.draw()
+
+        # Resumen numérico en la frecuencia máxima del barrido
+        idx_max = int(np.argmax(freq))
+        f_max = freq[idx_max]
+        res = getattr(self.sd, "ultimo_resultado_cal", None)
+        if activa and tiene_raw and res is not None:
+            origen = "Flash" if res.origen_r_contact == "flash" else "Manual"
+            self.lbl_resumen.setText(
+                f"f_max = {f_max/1e3:.1f} kHz | "
+                f"|Z|: {z_raw[idx_max]:.1f} Ω -> {z_act[idx_max]:.1f} Ω | "
+                f"Fase: {np.rad2deg(fase_raw_rad[idx_max]):+.2f}° -> {np.rad2deg(fase_act_rad[idx_max]):+.2f}° | "
+                f"R_contact = {res.r_contact_usado/1e3:.2f} kΩ ({origen})"
+            )
+        else:
+            self.lbl_resumen.setText(
+                f"f_max = {f_max/1e3:.1f} kHz | |Z| = {z_act[idx_max]:.1f} Ω | "
+                f"Fase = {np.rad2deg(fase_act_rad[idx_max]):+.2f}° | Autocalibración desactivada"
+            )
+        self._refrescar_estado()

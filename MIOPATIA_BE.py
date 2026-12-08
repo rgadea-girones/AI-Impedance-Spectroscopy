@@ -32,6 +32,7 @@ class BACK_END(object):
         self.vi = visa
         self.dv = dataview
         self.flag = True
+        self.calibracion_panel = None
 
      # Controlled casting to avoid data intro errors. Read text or button_ID
     def value_control(self,objeto,limits=[0,1E12],type='int',qt_obj="QLineEdit"):
@@ -103,6 +104,8 @@ class BACK_END(object):
             self.dv.show_measurement(self.pw.comboBox_trazaA.currentIndex(),
                                     self.pw.comboBox_trazaB.currentIndex())
             self.pw.canvas1.draw()
+            if self.calibracion_panel is not None:
+                self.calibracion_panel.actualizar_grafica()
             self.pw.progressBar.setValue(100)
         self.pw.MEDIR.setEnabled(True)
         self.pw.CONEXION_1.setEnabled(True)
@@ -123,6 +126,10 @@ class BACK_END(object):
             self.sd.freq=rafa.Freq.to_numpy()
             self.sd.Z_mod_data=rafa.Z_mod.to_numpy()
             self.sd.Z_fase_data=rafa.Z_Fase.to_numpy()
+            self.sd.Z_mod_raw=self.sd.Z_mod_data.copy()
+            self.sd.Z_fase_raw=self.sd.Z_fase_data.copy()
+            self.sd.estados_shunt_medida=self.vi._estados_shunt_por_frecuencia(self.sd.freq)
+            self.sd.mag_i_raw=None
             self.sd.Err_data=rafa.Err.to_numpy()
             self.sd.Eri_data=rafa.Eri.to_numpy()
             self.sd.Er_mod_data=rafa.E_mod.to_numpy()
@@ -138,6 +145,8 @@ class BACK_END(object):
                               self.pw.comboBox_trazaB.currentIndex(),
                               data)
             self.pw.canvas2.draw()
+            if self.calibracion_panel is not None:
+                self.calibracion_panel.actualizar_grafica()
 
     def load_m_fit(self):
         self.dv.append_plus("CARGA MEDIDA")
@@ -589,61 +598,30 @@ class BACK_END(object):
 
 
     def go_cal(self):
-        self.dv.append_plus("CALIBRAR")
+        self.dv.append_plus("APLICAR AUTOCALIBRACIÓN ANALÍTICA")
         self.vi.config_calibration()
-        if (self.sd.def_cfg['conf_cal']['value'] == 0):
-            # Calibración CARGA - ABIERTO - CORTO
-            self.vi.cal_load_open_short()
-
-        elif (self.sd.def_cfg['conf_cal']['value'] == 1):
-            # Calibración ABIERTO - CORTO
-            self.vi.cal_open_short()
+        if self.calibracion_panel is not None:
+            self.calibracion_panel.aplicar_a_medida_actual()
+        else:
+            self.vi.aplicar_autocalibracion(log=self.dv.append_plus)
+            self.redraw_measure()
 
     def load_cal(self):
-        self.dv.append_plus("CARGAR CALIBRACIÓN")
-        file = self.sd.def_cfg['load_cal_file_name']
-        try:
-            data = pd.read_csv(file,header=0,
-                            names=['Freq','OPEN_R','OPEN_X','SHORT_R','SHORT_X',
-                                     'LOAD_R','LOAD_X'],
-                            delim_whitespace=True)
-        except:
-            self.dv.append_plus("Fichero no encontrado\n")
+        self.dv.append_plus("CARGAR PERFIL DE CALIBRACIÓN ANALÍTICA")
+        if self.calibracion_panel is not None:
+            self.calibracion_panel.cargar_perfil_dialogo()
         else:
+            file = self.sd.def_cfg['load_cal_file_name']
+            self.vi.load_calibration_json(file)
             self.dv.append_plus(file)
-            self.sd.COM_OPEN_data_R = data['OPEN_R']
-            self.sd.COM_OPEN_data_X = data['OPEN_X']
-            self.sd.COM_SHORT_data_R = data['SHORT_R']
-            self.sd.COM_SHORT_data_X = data['SHORT_X']
-            self.sd.COM_LOAD_data_R = data['LOAD_R']
-            self.sd.COM_LOAD_data_X = data['LOAD_X']
-
-            self.vi.send_calibration()
-
 
     def save_cal(self):
-        self.dv.append_plus("SALVAR CALIBRACIÓN")
-        self.vi.get_calibration()
-
-        file_save = self.sd.def_cfg['save_cal_file_name']
-        try:
-            print(len(self.sd.COM_OPEN_data_R))
-
-            data_array = np.concatenate([np.reshape(self.sd.freq,(-1,1)),
-                                         np.reshape(self.sd.COM_OPEN_data_R,(-1,1)),
-                                         np.reshape(self.sd.COM_OPEN_data_X,(-1,1)),
-                                         np.reshape(self.sd.COM_SHORT_data_R,(-1,1)),
-                                         np.reshape(self.sd.COM_SHORT_data_X,(-1,1)),
-                                         np.reshape(self.sd.COM_LOAD_data_R,(-1,1)),
-                                         np.reshape(self.sd.COM_LOAD_data_X,(-1,1))]
-                                         ,axis=1)
-            data_frame = pd.DataFrame(data_array,
-                                      columns=['Freq','OPEN_R','OPEN_X','SHORT_R','SHORT_X',
-                                               'LOAD_R','LOAD_X'])
-            data_frame.to_csv(file_save, sep=' ', index=False, float_format='%+13.6e',header=True)
-        except:
-            self.dv.append_plus("El fichero de calibración no se ha podido salvar\n")
+        self.dv.append_plus("GUARDAR PERFIL DE CALIBRACIÓN ANALÍTICA")
+        if self.calibracion_panel is not None:
+            self.calibracion_panel.guardar_perfil_dialogo()
         else:
+            file_save = self.sd.def_cfg['save_cal_file_name']
+            self.vi.save_calibration_json(file_save)
             self.dv.append_plus(file_save)
 
 

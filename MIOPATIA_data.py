@@ -3,6 +3,7 @@ import json
 import time
 from matplotlib.figure import Figure
 import numpy as np
+from calibracion_analitica import ParametrosAFE
 
 
 class DATA(object):
@@ -159,6 +160,12 @@ class DATA(object):
         self.freq            = np.array([])
         self.Z_mod_data      = np.array([])
         self.Z_fase_data     = np.array([])
+        self.Z_mod_raw       = np.array([])
+        self.Z_fase_raw      = np.array([])
+        self.estados_shunt_medida = np.array([], dtype=int)
+        self.mag_i_raw       = None
+        self.calibracion_params = ParametrosAFE.cargar_json()
+        self.ultimo_resultado_cal = None
         self.Err_data        = np.array([])
         self.Eri_data        = np.array([])
         self.Er_mod_data     = np.array([])

@@ -23,6 +23,7 @@ from collections import OrderedDict
 import ctypes
 from MIOPATIA_visa import VISA
 from panel_secciones import SeccionesPanel, SHUNT_FIJO
+from panel_calibracion import CalibracionPanel
 from MIOPATIA_data import DATA
 from MIOPATIA_BE import BACK_END
 from MIOPATIA_BE import BROWSERS
@@ -443,10 +444,12 @@ class MyApp(FluentWindow):
         self.setWindowTitle("Interfaz Redpitaya")
         
         self.panel = LogicPanel(data)
+        self.calibracion_panel = CalibracionPanel(data, self.panel.vi, self.panel.be)
+        self.panel.be.calibracion_panel = self.calibracion_panel
         self.config_panel = ConfigPanel(data)
 
         self.addSubInterface(self.panel.datos, FluentIcon.APPLICATION, "Medida")
-        self.addSubInterface(self.panel.calibracion, FluentIcon.SYNC, "Calibración")
+        self.addSubInterface(self.calibracion_panel, FluentIcon.SYNC, "Calibración")
         self.addSubInterface(self.panel.analisis, FluentIcon.DOCUMENT, "Análisis")
         self.addSubInterface(self.panel.fit, FluentIcon.EDIT, "Ajuste Gompertz")
         self.addSubInterface(self.config_panel, FluentIcon.SETTING, "Configuración", position=NavigationItemPosition.BOTTOM)
