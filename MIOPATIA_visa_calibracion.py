@@ -53,7 +53,7 @@ class CalibracionMixin(object):
             decadas = np.concatenate((decadas[1:], decadas[-1:]))
         return np.asarray(shunts_decada, dtype=int)[decadas]
 
-    def leer_modulo_b_opcional(self, num_samples: int, decimation: int = 1) -> np.ndarray | None:
+    def leer_modulo_b_opcional(self, num_samples: int, decimation: int = 1, log=None) -> np.ndarray | None:
         """Intenta leer MODULOB desde `0x40230000` si el bitstream Gen 2 lo soporta.
 
         Si el bitstream actual no expone este buffer (o devuelve todos ceros), devuelve None
@@ -63,13 +63,20 @@ class CalibracionMixin(object):
             return None
         try:
             buff = self.read_memory_direct_fast(address=ADDR_MODULOB_BUF, num_samples=num_samples)
-            arr = np.asarray(buff, dtype=float)
+            raw_int = np.asarray(buff, dtype=np.int32)
+            # MODULOB es un entero de 32 bits sin signo en FPGA
+            arr = raw_int.view(np.uint32).astype(float)
             if decimation > 1:
                 arr = arr[:-decimation:decimation]
             if arr.size == 0 or not np.any(arr > 0.0):
+                print("[MODULOB] 0x40230000 sin datos (>0): se usara R_contact manual")
+                if log is not None:
+                    log("MODULOB (0x40230000) vacío -> usando R_contact manual")
                 return None
+            print(f"[MODULOB] 0x40230000 OK: {arr.size} muestras, primeros 3={arr[:3].tolist()}")
             return arr
-        except Exception:
+        except Exception as exc:
+            print(f"[MODULOB] Error leyendo 0x40230000: {exc}")
             return None
 
     def _procesar_modulo_b(

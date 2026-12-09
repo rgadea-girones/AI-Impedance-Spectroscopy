@@ -110,7 +110,7 @@ class VISA(ConfiguracionMixin, CalibracionMixin):
                 bitstream = "/root/nuevas_imagenes_fpga/ciaico_4p_version8c.bin"
                 self.dv.append_plus("Cargando bitstream 4 Puntas (4P)...")
             elif modelo == 3:
-                bitstream = "/root/nuevas_imagenes_fpga/ciaico_4p_version11cc.bin"
+                bitstream = "/root/nuevas_imagenes_fpga/ciaico_4p_version12cc.bin"
                 self.dv.append_plus("Cargando bitstream 4 Puntas configurable plus...")
             else:
                 bitstream = "/root/nuevas_imagenes_fpga/ciaico_2p_version5.bin"
@@ -1379,13 +1379,11 @@ class VISA(ConfiguracionMixin, CalibracionMixin):
 
                 # Enable output
                 iteracion=1
-                params_cal = getattr(self.sd, "calibracion_params", None)
                 modelo_act = int(self.sd.def_cfg.get('modelo', {}).get('value', 0))
                 buff_modb = None
-                if (params_cal is not None and params_cal.activa and params_cal.usar_flash_r_contact
-                        and modelo_act in (1, 2, 3)):
+                if modelo_act == 3:
                     n_modb = 512 if self.sd.def_cfg['modo_barrido']['value'] == 1 else 256
-                    buff_modb = self.leer_modulo_b_opcional(num_samples=n_modb, decimation=decimation)
+                    buff_modb = self.leer_modulo_b_opcional(num_samples=n_modb, decimation=decimation, log=log)
 
                 t10=pc()
                 self._finalizar_medida_y_autocalibrar(
@@ -1484,13 +1482,11 @@ class VISA(ConfiguracionMixin, CalibracionMixin):
 
                 # Enable output
                 iteracion=1
-                params_cal = getattr(self.sd, "calibracion_params", None)
                 modelo_act = int(self.sd.def_cfg.get('modelo', {}).get('value', 0))
                 buff_modb = None
-                if (params_cal is not None and params_cal.activa and params_cal.usar_flash_r_contact
-                        and modelo_act in (1, 2, 3)):
+                if modelo_act == 3:
                     n_modb = 512 if self.sd.def_cfg['modo_barrido']['value'] == 1 else 256
-                    buff_modb = self.leer_modulo_b_opcional(num_samples=n_modb, decimation=decimation)
+                    buff_modb = self.leer_modulo_b_opcional(num_samples=n_modb, decimation=decimation, log=log)
 
                 t10=pc()
                 self._finalizar_medida_y_autocalibrar(
