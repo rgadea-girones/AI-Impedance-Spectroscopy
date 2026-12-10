@@ -26,6 +26,7 @@ from panel_secciones import SeccionesPanel, SHUNT_FIJO
 from panel_calibracion import CalibracionPanel
 from panel_medida import reorganizar_panel_medida
 from panel_analisis import reorganizar_panel_analisis
+from panel_gompertz import reorganizar_panel_gompertz
 from MIOPATIA_data import DATA
 from MIOPATIA_BE import BACK_END
 from MIOPATIA_BE import BROWSERS
@@ -168,9 +169,10 @@ class LogicPanel(QtWidgets.QWidget, Ui_PanelPrincipal):
         self.comboBox_shunt_fijo_4p.currentIndexChanged.connect(sincronizar_shunt_secciones)
         sincronizar_shunt_secciones()
 
-        # Reorganiza las pestañas Medida y Análisis con layouts modernos y responsive
+        # Reorganiza las pestañas Medida, Análisis y Ajuste Gompertz con layouts modernos y responsive
         reorganizar_panel_medida(self)
         reorganizar_panel_analisis(self)
+        reorganizar_panel_gompertz(self)
         
         self.bg_config_cal = Rbutton_group([self.radioButton_config_cal_1, self.radioButton_config_cal_2])
         self.bg_pto_cal    = Rbutton_group([self.radioButton_pto_cal_medidor, self.radioButton_pto_cal_usuario])
@@ -383,7 +385,7 @@ class LogicPanel(QtWidgets.QWidget, Ui_PanelPrincipal):
     def addmpl_3(self, fig):
         # Matplotlib constructor
         self.canvas3 = FigureCanvas(fig)
-        self.mpl_3.addWidget(self.canvas3)
+        self.mpl_3.addWidget(self.canvas3, stretch=1)
         self.canvas3.draw()
         self.toolbar = NavigationToolbar(self.canvas3, self.frame_5,
                                          coordinates=True)
