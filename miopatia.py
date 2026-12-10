@@ -24,6 +24,7 @@ import ctypes
 from MIOPATIA_visa import VISA
 from panel_secciones import SeccionesPanel, SHUNT_FIJO
 from panel_calibracion import CalibracionPanel
+from panel_medida import reorganizar_panel_medida
 from MIOPATIA_data import DATA
 from MIOPATIA_BE import BACK_END
 from MIOPATIA_BE import BROWSERS
@@ -165,6 +166,9 @@ class LogicPanel(QtWidgets.QWidget, Ui_PanelPrincipal):
         self.radioButton_shunt_fijo_4p.toggled.connect(sincronizar_shunt_secciones)
         self.comboBox_shunt_fijo_4p.currentIndexChanged.connect(sincronizar_shunt_secciones)
         sincronizar_shunt_secciones()
+
+        # Reorganiza la pestaña Medida con layouts modernos y responsive (mismo estilo que Calibración)
+        reorganizar_panel_medida(self)
         
         self.bg_config_cal = Rbutton_group([self.radioButton_config_cal_1, self.radioButton_config_cal_2])
         self.bg_pto_cal    = Rbutton_group([self.radioButton_pto_cal_medidor, self.radioButton_pto_cal_usuario])
@@ -344,7 +348,7 @@ class LogicPanel(QtWidgets.QWidget, Ui_PanelPrincipal):
     def addmpl_1(self, fig):
         # Matplotlib constructor
         self.canvas1 = FigureCanvas(fig)
-        self.mpl_1.addWidget(self.canvas1)
+        self.mpl_1.addWidget(self.canvas1, stretch=1)
         self.canvas1.show()
         self.toolbar = NavigationToolbar(self.canvas1, self.frame_2,
                                          coordinates=True)
@@ -361,7 +365,7 @@ class LogicPanel(QtWidgets.QWidget, Ui_PanelPrincipal):
     def addmpl_2(self, fig):
         # Matplotlib constructor
         self.canvas2 = FigureCanvas(fig)
-        self.mpl_2.addWidget(self.canvas2)
+        self.mpl_2.addWidget(self.canvas2, stretch=1)
         self.canvas2.draw()
         self.toolbar = NavigationToolbar(self.canvas2, self.frame_3,
                                          coordinates=True)
