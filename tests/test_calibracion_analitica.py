@@ -180,6 +180,54 @@ class CalibracionAnaliticaCoreTests(unittest.TestCase):
         self.assertLess(err_rel_mag, 0.005, f"Error relativo max en modulo: {err_rel_mag:.4%}")
         self.assertLess(err_abs_fase, 0.15, f"Error absoluto max en fase: {err_abs_fase:.3f} deg")
 
+    def test_preset_afe_ver06_y_validacion_cruzada_ltspice(self):
+        p06 = ParametrosAFE.preset_afe_ver06(activa=True, r_contact_manual=1000.0)
+        self.assertEqual(p06.perfil_hw, "afe_ver06")
+        self.assertAlmostEqual(p06.r_sw_on, 7.5)
+        self.assertAlmostEqual(p06.c_in_ina + p06.c_u8_off, 16.0e-12)
+        self.assertAlmostEqual(p06.c_in_adc, 0.0)
+        self.assertAlmostEqual(p06.c_f + p06.c_leak + p06.c_tz_base + p06.c_sw, 93.5e-12)
+        self.assertAlmostEqual(p06.f_p_ina_hz, 11.0e6)
+        self.assertAlmostEqual(p06.f_p_ad844_hz, 60.0e6)
+
+        csv_lt = os.path.normpath(
+            os.path.join(
+                os.path.dirname(os.path.abspath(__file__)),
+                "..", "..", "..", "sim_afe_ltspice", "results", "tabla_impedancia_reconstruida.csv",
+            )
+        )
+        if not os.path.isfile(csv_lt):
+            self.skipTest(f"CSV LTspice AFE_ver06 no encontrado: {csv_lt}")
+
+        sh_map = {"100": (0b0001, 100.0), "500": (0b0010, 500.0), "1k": (0b0100, 1000.0), "2k": (0b1000, 2000.0)}
+        freqs, z_raw, ph_raw, z_th, ph_th, sws, sh_eff = [], [], [], [], [], [], []
+        with open(csv_lt, newline="", encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                freqs.append(float(row["freq_Hz"]))
+                z_raw.append(float(row["Z_cruda_mag_Ohm"]))
+                ph_raw.append(float(row["Z_cruda_deg"]))
+                z_th.append(float(row["Z_teor_mag_Ohm"]))
+                ph_th.append(float(row["Z_teor_deg"]))
+                bit, rnom = sh_map[row["shunt_range"].strip()]
+                sws.append(bit)
+                # En run_afe_validation.py, Z_cruda ya incluye (rnom + 7.5), por eso override = rnom + 7.5
+                sh_eff.append(rnom + 7.5)
+
+        p06.usar_flash_r_contact = False
+        res = invertir_espectro_analitico(
+            freq_hz=np.array(freqs),
+            z_mod_raw=np.array(z_raw),
+            z_fase_rad_raw=np.deg2rad(np.array(ph_raw)),
+            estados_shunt=np.array(sws),
+            params=p06,
+            shunt_nominal_override=np.array(sh_eff),
+        )
+        err_ph_raw_1m = abs(ph_raw[-1] - ph_th[-1])
+        err_ph_inv_1m = abs(res.z_fase_deg_inv[-1] - ph_th[-1])
+        # A 1 MHz la fase cruda de LTspice tiene +5.22 deg de error; la inversión AFE_ver06 debe reducirlo drásticamente
+        self.assertLess(err_ph_inv_1m, err_ph_raw_1m * 0.4, f"Fase 1MHz: raw={err_ph_raw_1m:.2f} -> inv={err_ph_inv_1m:.2f}")
+        self.assertLess(err_ph_inv_1m, 2.0, f"Error fase residual 1 MHz demasiado alto: {err_ph_inv_1m:.2f} deg")
+
 
 class CalibracionIntegracionYUITests(unittest.TestCase):
     @classmethod
@@ -262,6 +310,22 @@ class CalibracionIntegracionYUITests(unittest.TestCase):
         self.assertEqual(self.sd.ultimo_resultado_cal.origen_r_contact, "flash")
         self.assertIsNotNone(self.sd.Z_mod_golden)
         self.assertEqual(len(self.sd.Z_mod_golden), len(self.sd.freq))
+
+    def test_panel_presets_afe_ver06_y_v4(self):
+        panel = CalibracionPanel(self.sd, visa=self.visa, backend=None)
+        panel.restaurar_fabrica()
+        self.assertEqual(self.sd.calibracion_params.perfil_hw, "afe_ver06")
+        self.assertAlmostEqual(panel.sp_r_sw_on.value(), 7.5)
+        self.assertAlmostEqual(panel.sp_c_u8_off.value(), 13.0)
+        self.assertAlmostEqual(panel.sp_c_tz_base.value(), 77.0)
+        self.assertAlmostEqual(panel.sp_f_p_ina.value(), 11.0)
+        self.assertAlmostEqual(panel.sp_f_p_ad844.value(), 60.0)
+
+        panel.restaurar_preset_v4()
+        self.assertEqual(self.sd.calibracion_params.perfil_hw, "symphony_v4")
+        self.assertAlmostEqual(panel.sp_r_sw_on.value(), 4.5)
+        self.assertAlmostEqual(panel.sp_c_u8_off.value(), 0.0)
+        self.assertAlmostEqual(panel.sp_c_in_adc.value(), 10.0)
 
 
 if __name__ == "__main__":

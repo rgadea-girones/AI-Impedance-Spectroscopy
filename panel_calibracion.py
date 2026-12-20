@@ -84,33 +84,52 @@ class CalibracionPanel(QtWidgets.QWidget):
         )
         lay_izq.addWidget(self.lbl_estado)
 
-        # Grupo 1: INA AD8421
-        grp_ina = QtWidgets.QGroupBox("Etapa Tensión — INA (AD8421)")
+        # Grupo 1: INA AD8421 + U8
+        grp_ina = QtWidgets.QGroupBox("Etapa Tensión — INA (AD8421) + Switch U8")
         form_ina = QtWidgets.QFormLayout(grp_ina)
         self.sp_r_in_ina = self._crear_spin(0.001, 100.0, 3, 0.1, "TΩ")
         self.sp_r_bias_ina = self._crear_spin(0.1, 10000.0, 2, 10.0, "MΩ")
         self.sp_c_in_ina = self._crear_spin(0.0, 100.0, 2, 0.5, "pF")
+        self.sp_c_u8_off = self._crear_spin(0.0, 100.0, 2, 0.5, "pF")
+        self.sp_c_u8_off.setToolTip(
+            "Capacitancia parásita OFF del switch U8 (ADG4612) sobre Sense+/Sense- (13 pF en AFE_ver06; 0 si no está montado)."
+        )
+        self.sp_f_p_ina = self._crear_spin(0.0, 200.0, 2, 1.0, "MHz")
+        self.sp_f_p_ina.setToolTip(
+            "Polo de retardo de grupo del AD8421 (11 MHz en AFE_ver06; 0 = ancho de banda ideal / v4)."
+        )
         form_ina.addRow("R_in diferencial:", self.sp_r_in_ina)
         form_ina.addRow("R_bias a masa:", self.sp_r_bias_ina)
         form_ina.addRow("C_in entrada INA:", self.sp_c_in_ina)
+        form_ina.addRow("C_u8_off (U8 Sense):", self.sp_c_u8_off)
+        form_ina.addRow("Polo f_p AD8421:", self.sp_f_p_ina)
         lay_izq.addWidget(grp_ina)
 
         # Grupo 2: TIA AD844 + ADG4612 + ADC
-        grp_tia = QtWidgets.QGroupBox("Etapa Corriente — TIA (AD844) + ADG4612 + ADC")
+        grp_tia = QtWidgets.QGroupBox("Etapa Corriente — TIA (AD844 TZ/OUT) + ADG4612")
         form_tia = QtWidgets.QFormLayout(grp_tia)
         self.sp_r_in_adc = self._crear_spin(0.01, 100.0, 3, 0.1, "MΩ")
         self.sp_c_in_adc = self._crear_spin(0.0, 200.0, 2, 1.0, "pF")
+        self.sp_c_in_adc.setToolTip("En AFE_ver06 pin 6 OUT aísla ADC2 del nodo TZ (0 pF); en v4/ver05 = 10 pF.")
         self.sp_c_f = self._crear_spin(0.0, 100.0, 2, 0.5, "pF")
         self.sp_c_leak = self._crear_spin(0.0, 100.0, 2, 0.5, "pF")
+        self.sp_c_tz_base = self._crear_spin(0.0, 300.0, 2, 1.0, "pF")
+        self.sp_c_tz_base.setToolTip(
+            "Capacitancia fija en nodo TZ por los canales OFF del multiplexor U2 ADG4612 (77 pF en AFE_ver06 -> 93.5 pF total con 1 sw ON)."
+        )
         self.sp_r_sw_on = self._crear_spin(0.0, 100.0, 2, 0.5, "Ω")
         self.sp_c_sw = self._crear_spin(0.0, 100.0, 2, 1.0, "pF")
+        self.sp_f_p_ad844 = self._crear_spin(0.0, 500.0, 1, 5.0, "MHz")
+        self.sp_f_p_ad844.setToolTip("Polo del buffer pin 6 OUT del AD844 (60 MHz en AFE_ver06; 0 = ideal / v4).")
         self.sp_delay_ns = self._crear_spin(-200.0, 200.0, 2, 1.0, "ns")
-        form_tia.addRow("R_in ADC:", self.sp_r_in_adc)
-        form_tia.addRow("C_in ADC:", self.sp_c_in_adc)
+        form_tia.addRow("R carga nodo TZ:", self.sp_r_in_adc)
+        form_tia.addRow("C_in ADC en TZ:", self.sp_c_in_adc)
         form_tia.addRow("C_f nodo TZ:", self.sp_c_f)
         form_tia.addRow("C_leak PCB/cable:", self.sp_c_leak)
+        form_tia.addRow("C_tz base U2 (OFF):", self.sp_c_tz_base)
         form_tia.addRow("R_ON switch ADG4612:", self.sp_r_sw_on)
         form_tia.addRow("C_sw por switch ON:", self.sp_c_sw)
+        form_tia.addRow("Polo f_p AD844:", self.sp_f_p_ad844)
         form_tia.addRow("Compensación retardo:", self.sp_delay_ns)
         lay_izq.addWidget(grp_tia)
 
@@ -134,7 +153,7 @@ class CalibracionPanel(QtWidgets.QWidget):
         # Calibración en banco de k_adc_flash usando la resistencia patrón (p. ej. R11 = 1 kΩ)
         self.sp_r_patron = self._crear_spin(1.0, 1000000.0, 1, 100.0, "Ω")
         self.sp_r_patron.setValue(1000.0)
-        self.sp_r_patron.setToolTip("Resistencia patrón conocida entre terminales (R11 = 1 kΩ en AFE_ver05).")
+        self.sp_r_patron.setToolTip("Resistencia patrón conocida entre terminales (R11 = 1 kΩ en AFE_ver06).")
         self.lbl_k_adc = QtWidgets.QLabel("5.234e-10")
         self.lbl_k_adc.setStyleSheet("font-family: Consolas; font-weight: bold;")
         self.btn_calibrar_flash = QtWidgets.QPushButton("Calibrar k_adc_flash con R patrón")
@@ -162,8 +181,13 @@ class CalibracionPanel(QtWidgets.QWidget):
         self.btn_guardar = QtWidgets.QPushButton("Exportar perfil (.json)")
         self.btn_guardar.clicked.connect(self.guardar_perfil_dialogo)
 
-        self.btn_fabrica = QtWidgets.QPushButton("Valores de fábrica")
+        self.btn_fabrica = QtWidgets.QPushButton("Preset AFE_ver06 (PCB)")
+        self.btn_fabrica.setToolTip("Carga los parámetros validados en LTspice 26.2 para AFE_ver06.kicad_sch (±9.09 V, TZ/OUT sep., U8 13 pF).")
         self.btn_fabrica.clicked.connect(self.restaurar_fabrica)
+
+        self.btn_preset_v4 = QtWidgets.QPushButton("Preset Sim. v4 / ver05")
+        self.btn_preset_v4.setToolTip("Carga los parámetros del banco de simulación Symphony/Nettype v4.")
+        self.btn_preset_v4.clicked.connect(self.restaurar_preset_v4)
 
         self.btn_cargar_sim = QtWidgets.QPushButton("Probar con CSV simulación v4 (offline)")
         self.btn_cargar_sim.setToolTip(
@@ -172,11 +196,12 @@ class CalibracionPanel(QtWidgets.QWidget):
         self.btn_cargar_sim.clicked.connect(self.cargar_simulacion_v4_dialogo)
 
         grid_btn.addWidget(self.btn_aplicar, 0, 0, 1, 2)
-        grid_btn.addWidget(self.btn_consolidar, 1, 0)
-        grid_btn.addWidget(self.btn_fabrica, 1, 1)
-        grid_btn.addWidget(self.btn_cargar, 2, 0)
-        grid_btn.addWidget(self.btn_guardar, 2, 1)
-        grid_btn.addWidget(self.btn_cargar_sim, 3, 0, 1, 2)
+        grid_btn.addWidget(self.btn_fabrica, 1, 0)
+        grid_btn.addWidget(self.btn_preset_v4, 1, 1)
+        grid_btn.addWidget(self.btn_consolidar, 2, 0, 1, 2)
+        grid_btn.addWidget(self.btn_cargar, 3, 0)
+        grid_btn.addWidget(self.btn_guardar, 3, 1)
+        grid_btn.addWidget(self.btn_cargar_sim, 4, 0, 1, 2)
         lay_izq.addLayout(grid_btn)
         lay_izq.addStretch(1)
 
@@ -220,18 +245,24 @@ class CalibracionPanel(QtWidgets.QWidget):
         prev = getattr(self.sd, "calibracion_params", None)
         r_banco = prev.r_banco if isinstance(prev, ParametrosAFE) else BANCO_SHUNT_HARDWARE
         k_adc_flash = prev.k_adc_flash if isinstance(prev, ParametrosAFE) else 5.234e-10
+        perfil_hw = prev.perfil_hw if isinstance(prev, ParametrosAFE) else "afe_ver06"
         vosc = float(self.sd.def_cfg.get("vosc", {}).get("value", 0.5)) if hasattr(self.sd, "def_cfg") and isinstance(self.sd.def_cfg, dict) else 0.5
         return ParametrosAFE(
             activa=self.chk_activa.isChecked(),
+            perfil_hw=perfil_hw,
             r_in_ina=self.sp_r_in_ina.value() * 1.0e12,
             r_bias_ina=self.sp_r_bias_ina.value() * 1.0e6,
             c_in_ina=self.sp_c_in_ina.value() * 1.0e-12,
+            c_u8_off=self.sp_c_u8_off.value() * 1.0e-12,
+            f_p_ina_hz=self.sp_f_p_ina.value() * 1.0e6,
             r_in_adc=self.sp_r_in_adc.value() * 1.0e6,
             c_in_adc=self.sp_c_in_adc.value() * 1.0e-12,
             c_f=self.sp_c_f.value() * 1.0e-12,
             c_leak=self.sp_c_leak.value() * 1.0e-12,
+            c_tz_base=self.sp_c_tz_base.value() * 1.0e-12,
             r_sw_on=self.sp_r_sw_on.value(),
             c_sw=self.sp_c_sw.value() * 1.0e-12,
+            f_p_ad844_hz=self.sp_f_p_ad844.value() * 1.0e6,
             r_in_tia_inv=self.sp_r_tia_inv.value(),
             delay_ns=self.sp_delay_ns.value(),
             c_p=self.sp_c_p.value() * 1.0e-12,
@@ -250,12 +281,16 @@ class CalibracionPanel(QtWidgets.QWidget):
             self.sp_r_in_ina.setValue(params.r_in_ina / 1.0e12)
             self.sp_r_bias_ina.setValue(params.r_bias_ina / 1.0e6)
             self.sp_c_in_ina.setValue(params.c_in_ina / 1.0e-12)
+            self.sp_c_u8_off.setValue(params.c_u8_off / 1.0e-12)
+            self.sp_f_p_ina.setValue(params.f_p_ina_hz / 1.0e6)
             self.sp_r_in_adc.setValue(params.r_in_adc / 1.0e6)
             self.sp_c_in_adc.setValue(params.c_in_adc / 1.0e-12)
             self.sp_c_f.setValue(params.c_f / 1.0e-12)
             self.sp_c_leak.setValue(params.c_leak / 1.0e-12)
+            self.sp_c_tz_base.setValue(params.c_tz_base / 1.0e-12)
             self.sp_r_sw_on.setValue(params.r_sw_on)
             self.sp_c_sw.setValue(params.c_sw / 1.0e-12)
+            self.sp_f_p_ad844.setValue(params.f_p_ad844_hz / 1.0e6)
             self.sp_delay_ns.setValue(params.delay_ns)
             self.chk_flash.setChecked(bool(params.usar_flash_r_contact))
             self.sp_r_contact.setValue(params.r_contact_manual / 1.0e3)
@@ -356,7 +391,13 @@ class CalibracionPanel(QtWidgets.QWidget):
         )
 
     def restaurar_fabrica(self):
-        params = ParametrosAFE(activa=self.chk_activa.isChecked())
+        params = ParametrosAFE.preset_afe_ver06(activa=self.chk_activa.isChecked())
+        self.cargar_desde_params(params)
+        if len(getattr(self.sd, "freq", [])) > 0:
+            self.aplicar_a_medida_actual()
+
+    def restaurar_preset_v4(self):
+        params = ParametrosAFE.preset_symphony_v4(activa=self.chk_activa.isChecked())
         self.cargar_desde_params(params)
         if len(getattr(self.sd, "freq", [])) > 0:
             self.aplicar_a_medida_actual()
@@ -429,10 +470,8 @@ class CalibracionPanel(QtWidgets.QWidget):
             self.sd.Z_mod_golden = None
             self.sd.Z_fase_golden = None
 
-        params = self.leer_params()
-        params.activa = True
+        params = ParametrosAFE.preset_symphony_v4(activa=True)
         params.usar_flash_r_contact = True
-        params.r_banco = BANCO_SHUNT_SIMULACION_V4
         self.cargar_desde_params(params)
         self.aplicar_a_medida_actual()
         return True
