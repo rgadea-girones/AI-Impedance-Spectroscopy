@@ -34,6 +34,8 @@ class CompensacionConfigurableTests(unittest.TestCase):
         self.visa.frecuencias = np.concatenate((frecuencias, frecuencias[::-1]))
         indices = np.array([5, 5, 4, 4, 3, 3, 2, 2, 1, 1])
         indices = np.concatenate((indices, indices[::-1]))
+        # Desplazamiento de 1 muestra por retardo del pipeline de cambio de decada en FPGA
+        indices = np.concatenate((indices[1:], indices[-1:]))
         valores = np.arange(1, len(indices) + 1)
         decimales = np.array(self.visa.numero_decimales)[indices]
 
@@ -49,11 +51,17 @@ class CompensacionConfigurableTests(unittest.TestCase):
             with self.subTest(puntos=len(frecuencias)):
                 self.visa.frecuencias = frecuencias
                 valores = np.ones(len(frecuencias))
-                esperado = []
-                for frecuencia in frecuencias:
-                    indice = 5 if frecuencia <= 100 else 4 if frecuencia <= 1000 else (
+                indices = [
+                    5 if frecuencia <= 100 else 4 if frecuencia <= 1000 else (
                         3 if frecuencia <= 10000 else 2 if frecuencia <= 100000 else 1)
-                    esperado.append(self.visa.shunt_4p[indice] / 2**self.visa.numero_decimales[indice])
+                    for frecuencia in frecuencias
+                ]
+                # Desplazamiento de 1 muestra por retardo del pipeline de cambio de decada en FPGA
+                indices = indices[1:] + indices[-1:]
+                esperado = [
+                    self.visa.shunt_4p[indice] / 2**self.visa.numero_decimales[indice]
+                    for indice in indices
+                ]
                 np.testing.assert_allclose(self.visa._procesar_modulo(valores, len(valores)), esperado)
 
     def test_rechaza_frecuencias_o_muestras_invalidas(self):
