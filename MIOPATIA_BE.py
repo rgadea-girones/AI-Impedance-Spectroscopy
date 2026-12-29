@@ -33,6 +33,7 @@ class BACK_END(object):
         self.dv = dataview
         self.flag = True
         self.calibracion_panel = None
+        self.edge_ai_panel = None
 
      # Controlled casting to avoid data intro errors. Read text or button_ID
     def value_control(self,objeto,limits=[0,1E12],type='int',qt_obj="QLineEdit"):
@@ -106,6 +107,8 @@ class BACK_END(object):
             self.pw.canvas1.draw()
             if self.calibracion_panel is not None:
                 self.calibracion_panel.actualizar_grafica()
+            if self.edge_ai_panel is not None:
+                self.edge_ai_panel.on_nueva_medida()
             self.pw.progressBar.setValue(100)
         self.pw.MEDIR.setEnabled(True)
         self.pw.CONEXION_1.setEnabled(True)
@@ -147,6 +150,8 @@ class BACK_END(object):
             self.pw.canvas2.draw()
             if self.calibracion_panel is not None:
                 self.calibracion_panel.actualizar_grafica()
+            if self.edge_ai_panel is not None:
+                self.edge_ai_panel.on_nueva_medida()
 
     def load_m_fit(self):
         self.dv.append_plus("CARGA MEDIDA")

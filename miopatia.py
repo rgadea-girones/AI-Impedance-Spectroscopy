@@ -24,6 +24,7 @@ import ctypes
 from MIOPATIA_visa import VISA
 from panel_secciones import SeccionesPanel, SHUNT_FIJO
 from panel_calibracion import CalibracionPanel
+from panel_edge_ai import EdgeAIPanel
 from panel_medida import reorganizar_panel_medida
 from panel_analisis import reorganizar_panel_analisis
 from panel_gompertz import reorganizar_panel_gompertz
@@ -454,12 +455,15 @@ class MyApp(FluentWindow):
         self.panel = LogicPanel(data)
         self.calibracion_panel = CalibracionPanel(data, self.panel.vi, self.panel.be)
         self.panel.be.calibracion_panel = self.calibracion_panel
+        self.edge_ai_panel = EdgeAIPanel(data, self.panel.vi, self.panel.be)
+        self.panel.be.edge_ai_panel = self.edge_ai_panel
         self.config_panel = ConfigPanel(data)
 
         self.addSubInterface(self.panel.datos, FluentIcon.APPLICATION, "Medida")
         self.addSubInterface(self.calibracion_panel, FluentIcon.SYNC, "Calibración")
         self.addSubInterface(self.panel.analisis, FluentIcon.DOCUMENT, "Análisis")
         self.addSubInterface(self.panel.fit, FluentIcon.EDIT, "Ajuste Gompertz")
+        self.addSubInterface(self.edge_ai_panel, FluentIcon.ROBOT, "IA / Edge")
         self.addSubInterface(self.config_panel, FluentIcon.SETTING, "Configuración", position=NavigationItemPosition.BOTTOM)
         self.showFullScreen()
 
